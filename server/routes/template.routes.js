@@ -1,0 +1,23 @@
+const express = require('express');
+const {
+  getAllTemplates,
+  getTemplateById,
+  submitTemplate,
+  getUserSubmissions
+} = require('../controllers/template.controller');
+const { isAuthenticated } = require('../middlewares/auth.middleware');
+
+const router = express.Router();
+// Get all templates
+router.get('/', getAllTemplates);
+
+// Get a single template
+router.get('/:id', getTemplateById);
+
+// Submit a filled template
+router.post('/:id/submit',isAuthenticated, submitTemplate);
+
+// Get all submissions by a user
+router.get('/user/:userId', getUserSubmissions);
+
+module.exports = router;
