@@ -1,30 +1,176 @@
 @import "tailwindcss";
 
 @layer components {
-  .hero-title {
-    @apply text-5xl font-extrabold mb-4 text-blue-700 leading-tight;
+  /* Navbar - Cool gradient accents */
+  .navbar {
+    /* Slightly cooler base background */
+    @apply bg-white shadow-sm px-6 py-3 border-b border-slate-100;
   }
-  .bg-gray-50 {
-    @apply !bg-gray-50;
+
+  .navbar-logo {
+    /* Cyan to Blue gradient */
+    @apply text-3xl font-bold bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent tracking-wide cursor-pointer;
+  }
+
+  .navbar-status {
+    /* Light blue background derived from gradient */
+    @apply flex-1 text-center text-slate-600 font-medium text-sm bg-blue-50 p-1 rounded-md shadow-inner sticky top-0 z-10;
+    height: 30px;
+    line-height: 20px;
+    animation: slideIn 1s ease-out forwards;
+  }
+
+  /* Keyframes remain unchanged */
+  @keyframes slideIn {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  .navbar-buttons {
+    @apply flex space-x-3 items-center;
+  }
+
+  .navbar-button {
+    /* Cyan to Blue gradient button */
+    @apply text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 px-4 py-1 rounded-md text-sm transition-all duration-200 ease-in-out shadow-sm;
+  }
+
+  .navbar-button-outline {
+    /* Cool outline derived from gradient */
+    @apply border border-cyan-400 text-blue-600 hover:bg-cyan-50/70 px-4 py-1 rounded-md text-sm transition-all duration-200 ease-in-out;
+  }
+
+  /* Hero Section - Enhanced cool gradient background */
+  .hero-section {
+    /* Subtle cool gradient background: Light Blue to White/Slate */
+    @apply min-h-screen bg-gradient-to-br from-blue-50 to-white flex flex-col md:flex-row items-center justify-between px-8 md:px-20 py-16;
+  }
+
+  .hero-text {
+    @apply max-w-xl;
+  }
+
+  .hero-heading {
+    @apply text-5xl font-extrabold text-slate-800 leading-tight mb-4;
+    span {
+      /* Cyan to Blue gradient text */
+      @apply bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent;
+    }
   }
 
   .hero-subtext {
-    @apply text-lg text-gray-600 max-w-2xl mb-8;
+    @apply text-lg text-slate-600/90 mb-6;
   }
 
-  .primary-btn {
-    @apply px-6 py-3 text-lg bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg;
+  .hero-btn {
+    /* Cyan to Blue gradient button */
+    @apply px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white text-lg rounded-xl shadow-lg transition-all duration-300 ease-in-out;
   }
 
-  .feature-card {
-    @apply bg-blue-50 p-6 rounded-xl shadow-md;
+  /* Template Card - Subtle cool accents */
+  .template-card {
+    /* Hover border derived from gradient */
+    @apply bg-white p-4 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 ease-in-out border border-slate-100 hover:border-cyan-200;
+    /* Optional: subtle gradient background on hover */
+    /* @apply hover:bg-gradient-to-tr hover:from-white hover:to-blue-50; */
   }
 
-  .feature-title {
-    @apply text-xl font-semibold mb-2;
+  .template-btn {
+    /* Cyan to Blue gradient button */
+    @apply px-5 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white rounded-md transition-all duration-200 ease-in-out shadow-sm;
   }
 
-  .feature-text {
-    @apply text-gray-600;
+  /* How Section - Cool gradient indicators */
+  .how-card {
+    @apply bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 ease-in-out text-center border border-slate-100;
+  }
+
+  .step-number {
+    /* Cyan to Blue gradient */
+    @apply w-12 h-12 mx-auto mb-4 flex items-center justify-center bg-gradient-to-br from-cyan-400 to-blue-500 text-white rounded-full text-lg font-bold transition-transform duration-200 ease-in-out shadow-md; /* Added shadow */
+  }
+
+  .step-title {
+    @apply text-xl font-semibold mb-2 text-slate-700;
+  }
+
+  .step-text {
+    @apply text-slate-600/90;
+  }
+
+  /* Footer Styles */
+  .footer {
+    /* Slightly cooler background */
+    @apply bg-slate-50 border-t border-slate-100 py-12 px-6;
+  }
+
+  .footer-container {
+    @apply max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left;
+  }
+
+  .footer-brand {
+    /* Cyan to Blue gradient */
+    @apply text-2xl font-bold bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent mb-3;
+  }
+
+  .footer-description {
+    @apply text-slate-600/90 text-sm leading-relaxed;
+  }
+
+  .footer-section-title {
+    @apply text-slate-700 font-medium text-lg mb-4;
+  }
+
+  .footer-links {
+    @apply space-y-2.5;
+  }
+
+  .footer-link {
+    /* Cool hover text color */
+    @apply text-slate-600 hover:text-cyan-600 transition-colors duration-200 text-sm;
+  }
+
+  .footer-copyright {
+    @apply text-center text-xs text-slate-400 mt-10;
+  }
+
+  /* Scrollbar remains unchanged */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer utilities {
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fadeInUp {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0; /* Start hidden */
+  }
+  /* Optional: Add delays if needed */
+  .animation-delay-200 {
+    animation-delay: 0.2s;
+  }
+  .animation-delay-400 {
+    animation-delay: 0.4s;
+  }
+  .animation-delay-600 {
+    animation-delay: 0.6s;
   }
 }
