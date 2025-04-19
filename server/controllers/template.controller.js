@@ -1,4 +1,5 @@
 const Template = require('../models/Template');
+const User = require('../models/Users');
 const TemplateSubmission = require('../models/TemplateSubmission');
 
 exports.getAllTemplates = async (req, res) => {
@@ -25,36 +26,33 @@ exports.getTemplateById = async (req, res) => {
 //==> purches logic is left
 exports.submitTemplate = async (req, res) => {
     try {
+
+        
         const fieldValues = req.body;
         const userId = req.user._id;
         // console.log("userId : ", userId)
         const { id: templateId } = req.params;
 
+        const template = await Template.findById(templateId);
+        if (!template) return res.status(404).json({ error: "Template not found" });
+
+        const user = await User.findById(userId);
+        console.log("User",user);
+        if (!user.purchasedTemplates.includes(templateId)) {
+          return res.status(403).json({ message: 'Template not purchased' });
+        }
+
         const existing = await TemplateSubmission.findOne({
             userId,
             templateId
         });
+
         if (existing) {
             return res.status(400).json({ message: 'You already submitted this template.' });
         }
 
-        const template = await Template.findById(templateId);
-        if (!template) return res.status(404).json({ error: "Template not found" });
-
         const now = new Date();
         const subscriptionEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
-        
-        //Payment logic
-        //   const access = await UserTemplateAccess.findOne({
-        //     userId: req.user._id,
-        //     templateId
-        //   });
-
-        //   if (!access) {
-        //     return res.status(403).json({ error: "You need to purchase this template first" });
-        //   }
-
-
         const errors = [];
 
         template.fields.forEach((field) => {

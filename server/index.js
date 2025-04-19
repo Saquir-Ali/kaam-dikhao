@@ -30,8 +30,9 @@ app.get('/', isAuthenticated , (req, res) => {
 app.use('/api/auth', require('./routes/auth.routes'));
 app.use('/api/admin' ,require('./routes/admin.routes'));
 app.use('/api/templates',require('./routes/template.routes'));
-app.use('/api/profile',require('./routes/profile.routes'))
-
+app.use('/api/profile',require('./routes/profile.routes'));
+app.use('/api/payment',require('./routes/payment.routes'));
+app.use('/api/webhook',require('./routes/webhook.routes'));
 
 // Port
 const PORT = process.env.PORT || 5000;
