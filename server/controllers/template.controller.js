@@ -1,4 +1,5 @@
 const Template = require('../models/Template');
+const User = require('../models/Users');
 const TemplateSubmission = require('../models/TemplateSubmission');
 
 exports.getAllTemplates = async (req, res) => {
@@ -20,35 +21,38 @@ exports.getTemplateById = async (req, res) => {
     }
 };
 
+
+// User will able to submit there information for particular template if user purchessed template 
+//==> purches logic is left
 exports.submitTemplate = async (req, res) => {
     try {
+
+        
         const fieldValues = req.body;
         const userId = req.user._id;
-        console.log("userId : ", userId)
+        // console.log("userId : ", userId)
         const { id: templateId } = req.params;
+
+        const template = await Template.findById(templateId);
+        if (!template) return res.status(404).json({ error: "Template not found" });
+
+        const user = await User.findById(userId);
+        console.log("User",user);
+        if (!user.purchasedTemplates.includes(templateId)) {
+          return res.status(403).json({ message: 'Template not purchased' });
+        }
 
         const existing = await TemplateSubmission.findOne({
             userId,
             templateId
         });
+
         if (existing) {
             return res.status(400).json({ message: 'You already submitted this template.' });
         }
 
-        const template = await Template.findById(templateId);
-        if (!template) return res.status(404).json({ error: "Template not found" });
-
-        //Payment logic
-        //   const access = await UserTemplateAccess.findOne({
-        //     userId: req.user._id,
-        //     templateId
-        //   });
-
-        //   if (!access) {
-        //     return res.status(403).json({ error: "You need to purchase this template first" });
-        //   }
-
-
+        const now = new Date();
+        const subscriptionEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
         const errors = [];
 
         template.fields.forEach((field) => {
@@ -77,10 +81,28 @@ exports.submitTemplate = async (req, res) => {
             return res.status(400).json({ errors });
         }
 
+        // Smart URI generation
+        let customURI = req.body.customURI;
+        if (!customURI) {
+            const user = req.user;
+            const username = user.username || user.email.split('@')[0];
+            const randomSuffix = Math.random().toString(36).substring(2, 6);
+            customURI = `${username}-${templateId.slice(-4)}-${randomSuffix}`;
+        }
+
+        // Ensure uniqueness
+        let existingURI = await TemplateSubmission.findOne({ customURI });
+        while (existingURI) {
+            customURI += '-' + Math.random().toString(36).substring(2, 4);
+            existingURI = await TemplateSubmission.findOne({ customURI });
+        }
+
         const submission = new TemplateSubmission({
             userId,
             templateId,
             fieldValues,
+            customURI,
+            subscriptionEnd
         });
 
         const saved = await submission.save();
@@ -102,3 +124,18 @@ exports.getUserSubmissions = async (req, res) => {
         res.status(500).json({ error: 'Error fetching submissions' });
     }
 };
+
+// This is used for dynamic template rendaring initailly user will fetch template and its corresponding fields with 
+// CustomURI then map it with template design and pass data as param in template so user will able see there portfolio
+exports.getByCustomURI = async (req, res) => {
+    const submission = await TemplateSubmission.findOne({ customURI: req.params.uri }).populate('templateId');
+  
+    // console.log(submission)
+    // Check if valid
+    if (!submission || new Date() > submission.subscriptionEnd) {
+      return res.status(403).send("Portfolio expired or not found");
+    }
+
+    res.status(200).json({ template: submission.templateId, data: submission.fieldValues });
+  };
+  

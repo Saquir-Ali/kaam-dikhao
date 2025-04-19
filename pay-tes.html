@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Test Razorpay Payment</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body>
+    <h2>Click below to pay test order</h2>
+    <button id="rzp-button">Pay Now</button>
+
+    <script>
+        var options = {
+            "key": "rzp_test_9oG4cWnIVJXs7x", // Replace with your test key
+            "order_id": "order_QKVXWjtlbr7T9X", // Replace with your test order ID
+            "amount": 1500, // Amount in paise (matches order)
+            "currency": "INR",
+            "name": "Test Merchant",
+            "description": "Test Transaction",
+            "handler": function (response) {
+                alert("Payment successful!\nPayment ID: " + response);
+                console.log("Full Response Object: ", response);
+                console.log("Payment ID: ", response.razorpay_payment_id);
+                console.log("Order ID: ", response.razorpay_order_id);
+                console.log("Signature: ", response.razorpay_signature);
+                console.log("Email: ", response.razorpay_email);
+                console.log("Contact: ", response.razorpay_contact);
+                console.log("Order Status: ", response.razorpay_order_status);
+            },
+            "prefill": {
+                "name": "Test User",
+                "email": "test@example.com",
+                "contact": "9999999999"
+            },
+            "theme": {
+                "color": "#3399cc"
+            }
+        };
+        var rzp = new Razorpay(options);
+        document.getElementById('rzp-button').onclick = function (e) {
+            rzp.open();
+            e.preventDefault();
+        };
+    </script>
+</body>
+
+</html>

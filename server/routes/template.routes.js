@@ -3,7 +3,8 @@ const {
   getAllTemplates,
   getTemplateById,
   submitTemplate,
-  getUserSubmissions
+  getUserSubmissions,
+  getByCustomURI
 } = require('../controllers/template.controller');
 const { isAuthenticated } = require('../middlewares/auth.middleware');
 
@@ -19,5 +20,8 @@ router.post('/:id/submit',isAuthenticated, submitTemplate);
 
 // Get all submissions by a user
 router.get('/user/:userId', getUserSubmissions);
+
+/// Get portfolio by CustomURI
+router.get('/u/:uri', getByCustomURI);
 
 module.exports = router;
