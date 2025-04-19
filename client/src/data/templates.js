@@ -1,23 +1,24 @@
-// export const templates = [
-//   {
-//     id: "1",
-//     name: "Minimal Portfolio",
-//     description: "A clean and simple portfolio template.",
-//     imageUrl: "https://placehold.co/400x300/EEE/31343C",
-//     features: "Responsive, Clean Design, Single Page",
-//   },
-//   {
-//     id: "2",
-//     name: "Creative Showcase",
-//     description: "A visually stunning template for creative professionals.",
-//     imageUrl: "https://placehold.co/400x300/EEE/31343C",
-//     features: "Image Gallery, Animations, Modern",
-//   },
-//   {
-//     id: "3",
-//     name: "Developer Portfolio",
-//     description: "A template for software developers.",
-//     imageUrl: "https://placehold.co/400x300/EEE/31343C",
-//     features: "Projects Section, Skills, Code Samples",
-//   },
-// ];
+export const TEMPLATES_DATA = [
+  {
+    id: 1,
+    image: "/templates/template1.png",
+    title: "Creative Designer",
+    alt: "Template 1",
+    category: "portfolio",
+  },
+  {
+    id: 2,
+    image: "/templates/template2.png",
+    title: "Minimal Portfolio",
+    alt: "Template 2",
+    category: "portfolio",
+  },
+  {
+    id: 3,
+    image: "/templates/template3.png",
+    title: "Professional Resume",
+    alt: "Template 3",
+    category: "resume",
+  },
+  // Add more templates as needed
+];

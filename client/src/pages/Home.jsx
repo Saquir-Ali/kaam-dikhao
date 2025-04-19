@@ -3,6 +3,9 @@ import heroImg from "../assets/hero-image5.png";
 // Make sure your CSS with Tailwind directives and custom classes is imported
 import "../index.css";
 import Navbar from "../components/Navbar";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import { TEMPLATES_DATA } from "../data/templates";
 
 export default function Home() {
   // Get current year for footer
@@ -40,62 +43,40 @@ export default function Home() {
       </section>
       {/* --- Template Card Section --- */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        {" "}
         <h2 className="text-4xl font-bold text-center text-slate-800 mb-12">
-          {" "}
           Choose Your{" "}
           <span className="bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
             Style
           </span>
         </h2>
-        <div className="flex space-x-6 overflow-x-auto scroll-smooth pb-6 px-2 md:grid md:grid-cols-3 md:gap-8 md:space-x-0 md:overflow-visible scroll-snap-type-x mandatory">
-          {/* Card 1  */}
-          <div className="template-card min-w-[300px] md:min-w-0 scroll-snap-align-center transform transition-all duration-300 ease-in-out hover:scale-[1.03] hover:shadow-xl hover:shadow-cyan-500/20">
-            <img
-              src="/templates/template11.png" // Ensure these paths are correct
-              alt="Creative Designer Template"
-              className="rounded-lg shadow-md mb-4 object-cover h-[220px] w-full" // Slightly larger image
-            />
-            <h3 className="text-xl font-semibold text-slate-800 mb-3">
-              Creative Designer
-            </h3>
-            <Link to="/create?template=1">
-              <button className="template-btn w-full">Use Template</button>
-            </Link>
-          </div>
 
-          {/* Card 2  */}
-          <div className="template-card min-w-[300px] md:min-w-0 scroll-snap-align-center transform transition-all duration-300 ease-in-out hover:scale-[1.03] hover:shadow-xl hover:shadow-blue-500/20">
-            {" "}
-            <img
-              src="/templates/template2.png" // Ensure these paths are correct
-              alt="Modern Developer Template"
-              className="rounded-lg shadow-md mb-4 object-cover h-[220px] w-full"
-            />
-            <h3 className="text-xl font-semibold text-slate-800 mb-3">
-              Modern Developer
-            </h3>
-            <Link to="/create?template=2">
-              <button className="template-btn w-full">Use Template</button>
-            </Link>
-          </div>
-
-          {/* Card 3  */}
-          <div className="template-card min-w-[300px] md:min-w-0 scroll-snap-align-center transform transition-all duration-300 ease-in-out hover:scale-[1.03] hover:shadow-xl hover:shadow-indigo-500/20">
-            {" "}
-            <img
-              src="/templates/template13.png" // Ensure these paths are correct
-              alt="Minimal Analyst Template"
-              className="rounded-lg shadow-md mb-4 object-cover h-[220px] w-full"
-            />
-            <h3 className="text-xl font-semibold text-slate-800 mb-3">
-              Minimal Analyst
-            </h3>
-            <Link to="/create?template=3">
-              <button className="template-btn w-full">Use Template</button>
-            </Link>
-          </div>
-        </div>
+        <Swiper
+          spaceBetween={20}
+          slidesPerView={1}
+          breakpoints={{
+            640: { slidesPerView: 1 },
+            768: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+          }}
+        >
+          {TEMPLATES_DATA.map((template) => (
+            <SwiperSlide key={template.id}>
+              <div className="template-card">
+                <img
+                  src={template.image}
+                  alt={template.alt}
+                  className="rounded-lg shadow-md mb-4 object-cover h-[220px] w-full"
+                />
+                <h3 className="text-xl font-semibold text-slate-800 mb-3">
+                  {template.title}
+                </h3>
+                <Link to={`/create?template=${template.id}`}>
+                  <button className="template-btn w-full">Use Template</button>
+                </Link>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
       </section>
       {/* --- How It Works Section --- */}
       <section className="bg-gradient-to-br from-slate-50 to-blue-50 py-20 px-6">
