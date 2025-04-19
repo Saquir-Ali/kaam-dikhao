@@ -1,8 +1,8 @@
-//Logic for dynamic rendering folio and preview one
-
 import React, { useEffect, useState, Suspense } from "react";
 import { useLocation } from "react-router-dom";
-import { templateMap } from "../config/templateConfig"; // We'll define this next
+import { templateMap } from "../config/templateConfig"; 
+import FormSection from "../components/FormSection";
+import PreviewSection from "../components/PreviewSection";
 
 export default function Create() {
   const query = new URLSearchParams(useLocation().search);
@@ -18,28 +18,12 @@ export default function Create() {
       setComponent(null);
     }
   }, [templateId]);
-
-  return (
-    <div className="p-4">
-      <Suspense fallback={<p>Loading template...</p>}>
-        {Component ? (
-          <Component />
-        ) : (
-          <p className="text-red-500">Template not found.</p>
-        )}
-      </Suspense>
-    </div>
+ 
+  return(
+  <div className="flex w-full h-screen">
+    <FormSection />
+    <PreviewSection Component={Component} />
+  </div>
   );
 }
 
-// import React from 'react'
-
-// const Create = () => {
-//   return (
-//     <div>
-//       <h1>Working</h1>
-//     </div>
-//   )
-// }
-
-// export default Create
