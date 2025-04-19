@@ -15,9 +15,7 @@ const defaultData = {
     { title: "My Site", description: "Awesome site!", link: "#" },
     { title: "Todo App", description: "With Firebase", link: "#" },
   ],
-  experience: [
-    { role: "Frontend Dev", company: "Tech Co", time: "2021-2023" },
-  ],
+  experience: [{ role: "Frontend Dev", company: "Tech Co", time: "2021-2023" }],
   social: {
     github: "https://github.com/mosin",
     linkedin: "https://linkedin.com/in/mosin",
@@ -31,7 +29,11 @@ export default function Template1({ data = {} }) {
   return (
     <>
       <Header name={finalData.fullName} title={finalData.title} />
-      <Hero name={finalData.fullName} title={finalData.title} bio={finalData.bio} />
+      <Hero
+        name={finalData.fullName}
+        title={finalData.title}
+        bio={finalData.bio}
+      />
       <Skills skills={finalData.skills} />
       <Projects projects={finalData.projects} />
       <Experience experience={finalData.experience} />
