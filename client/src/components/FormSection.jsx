@@ -1,11 +1,29 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { submitForm } from "../Actions/formsActions";
+import { toast } from "react-toastify";
 
 export default function FormSection({ formData, onChange }) {
-
+  
+  const dispatch =useDispatch();
   const { data: templateData } = useSelector((state) => state.template);
-  if (!templateData || !templateData.fields) {
-    return <div className="w-[30%] p-6 bg-white border-r">Loading form...</div>;
-  }
+
+  
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (templateData?._id) {
+      const resultAction = await dispatch(submitForm({ templateId: templateData._id, formData }));
+      console.log(resultAction);
+      if (submitForm.rejected.match(resultAction)) {
+        const errorMsg = resultAction.payload?.message;
+        toast.error(errorMsg);
+      } else {
+        const successMsg = resultAction.payload?.message;
+        toast.success(successMsg);
+      }
+    }
+  };
+  
+  
   const fields = templateData?.fields || [];
   const renderField = (field, index) => {
     const baseInputStyles =
@@ -66,10 +84,14 @@ export default function FormSection({ formData, onChange }) {
     }
   };
 
+  if (!templateData || !templateData.fields) {
+    return <div className="w-[30%] p-6 bg-white border-r">Loading form...</div>;
+  }
+
   return (
     <div className="w-[30%] p-6 bg-white shadow-md border-r border-gray-200 h-full overflow-y-auto">
       <h2 className="text-xl font-semibold text-gray-800 mb-6">Edit Portfolio</h2>
-      <form className="space-y-5">
+      <form  onSubmit={handleSubmit} className="space-y-5">
         {fields.map((field, index) => (
           <div key={index}>
             <label className="block text-sm font-medium text-gray-700 mb-1">

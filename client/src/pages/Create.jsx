@@ -22,12 +22,12 @@ export default function Create() {
       selected.import().then((mod) => setComponent(() => mod.default));
       // dispatch(fetchTemplateById(selected.id));
       dispatch(fetchTemplateById('6800d7b5055f271e92b5162a'));
-      console.log("📦 Template Data:", templateData);
     } else {
       setComponent(null);
     }
   }, [templateId]);
-
+  
+  console.log("📦 Template Data:", templateData);
   const handleChange = (fieldName, value) => {
     setFormData((prev) => ({ ...prev, [fieldName]: value }));
   };

@@ -3,6 +3,8 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Create from "./pages/Create";
 import View from "./pages/View";
+import { ToastContainer } from "react-toastify";
+import AuthForm from "./pages/Auth";
 
 export default function App() {
   return (
@@ -12,7 +14,10 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/create" element={<Create/>}/>
         <Route path="/view/:slug" element={<View />} />
+        <Route path="/login" element={<AuthForm/>}/>
+        <Route path="/signup" element={<AuthForm/>}/>
       </Routes>
+      <ToastContainer position="bottom-right" />
     </Router>
   );
 }
