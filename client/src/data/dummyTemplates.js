@@ -1,4 +1,4 @@
-export const TEMPLATES_DATA = [
+const templates = [
   {
     id: 1,
     image: "/templates/template1.png",
@@ -20,5 +20,7 @@ export const TEMPLATES_DATA = [
     alt: "Template 3",
     category: "resume",
   },
-  // Add more templates as needed
+  // Add more templates here later
 ];
+
+export default templates;

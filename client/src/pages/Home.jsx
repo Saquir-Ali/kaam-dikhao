@@ -3,9 +3,12 @@ import heroImg from "../assets/hero-image5.png";
 // Make sure your CSS with Tailwind directives and custom classes is imported
 import "../index.css";
 import Navbar from "../components/Navbar";
-import { Swiper, SwiperSlide } from "swiper/react";
+
 import "swiper/css";
-import { TEMPLATES_DATA } from "../data/templates";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+
+import templates from "../data/dummyTemplates"; // Adjust path if needed
 
 export default function Home() {
   // Get current year for footer
@@ -41,6 +44,7 @@ export default function Home() {
           className="hero-image w-full max-w-md lg:max-w-lg xl:max-w-xl mt-8 md:mt-0 rounded-xl shadow-2xl transform transition-transform duration-500 hover:scale-105 animate-fadeInUp animation-delay-600" // Enhanced image style + animation
         />
       </section>
+
       {/* --- Template Card Section --- */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <h2 className="text-4xl font-bold text-center text-slate-800 mb-12">
@@ -49,35 +53,47 @@ export default function Home() {
             Style
           </span>
         </h2>
-
-        <Swiper
-          spaceBetween={20}
-          slidesPerView={1}
-          breakpoints={{
-            640: { slidesPerView: 1 },
-            768: { slidesPerView: 2 },
-            1024: { slidesPerView: 3 },
-          }}
-        >
-          {TEMPLATES_DATA.map((template) => (
-            <SwiperSlide key={template.id}>
-              <div className="template-card">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {templates.map((template, index) => (
+            <div
+              className="template-card flex flex-col justify-between p-4 bg-white rounded-2xl shadow-md border"
+              key={index}
+            >
+              <div className="relative">
                 <img
                   src={template.image}
-                  alt={template.alt}
-                  className="rounded-lg shadow-md mb-4 object-cover h-[220px] w-full"
+                  alt={template.title}
+                  className="rounded-lg shadow-sm mb-4 object-cover h-[220px] w-full"
                 />
-                <h3 className="text-xl font-semibold text-slate-800 mb-3">
-                  {template.title}
-                </h3>
-                <Link to={`/create?template=${template.id}`}>
-                  <button className="template-btn w-full">Use Template</button>
+                <div className="absolute top-2 right-2 bg-pink-600 text-white text-xs font-semibold px-3 py-1 rounded-full shadow">
+                  ₹100 / 3 Months
+                </div>
+              </div>
+              <h3 className="text-xl font-semibold text-slate-800 mb-4">
+                {template.title}
+              </h3>
+              <div className="mt-auto flex justify-between gap-3">
+                <Link to={`/preview/template${template.id}`} className="w-1/3">
+                  <button className="template-btn w-full">Preview</button>
+                </Link>
+
+                <Link to={`/create?template=${template.id}`} className="w-2/3">
+                  <button className="template-btn w-full">
+                    Create Your Own
+                  </button>
                 </Link>
               </div>
-            </SwiperSlide>
+            </div>
           ))}
-        </Swiper>
+        </div>
+
+        <div className="text-center mt-12">
+          <Link to="/templates">
+            <button className="template-btn">View All Templates</button>
+          </Link>
+        </div>
       </section>
+
       {/* --- How It Works Section --- */}
       <section className="bg-gradient-to-br from-slate-50 to-blue-50 py-20 px-6">
         {" "}
