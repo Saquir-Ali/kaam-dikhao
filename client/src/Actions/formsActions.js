@@ -28,7 +28,8 @@ export const submitForm = createAsyncThunk(
       );
       return response.data;
     } catch (error) {
-    const errorMsg = error.response?.data?.message || "Form submission failed";
+      const errorMsg =
+        error.response?.data?.message || "Form submission failed";
       return rejectWithValue({ message: errorMsg });
     }
   }
