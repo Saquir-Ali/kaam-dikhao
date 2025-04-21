@@ -30,14 +30,12 @@ exports.submitTemplate = async (req, res) => {
         
         const fieldValues = req.body;
         const userId = req.user._id;
-        // console.log("userId : ", userId)
         const { id: templateId } = req.params;
 
         const template = await Template.findById(templateId);
         if (!template) return res.status(404).json({ error: "Template not found" });
 
         const user = await User.findById(userId);
-        console.log("User",user);
         if (!user.purchasedTemplates.includes(templateId)) {
           return res.status(403).json({ message: 'Template not purchased' });
         }
