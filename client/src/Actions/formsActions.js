@@ -18,13 +18,14 @@ export const submitForm = createAsyncThunk(
       }
 
       const response = await axios.post(
-        `http://192.168.4.68:5000/api/templates/${templateId}/submit`,
+        `http://localhost:5000/api/templates/${templateId}/submit`,
         dataToSubmit,
         {
           headers: {
             "Content-Type": "multipart/form-data",
           },
-        }
+          withCredentials: true 
+        },
       );
       return response.data;
     } catch (error) {

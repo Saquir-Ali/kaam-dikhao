@@ -3,17 +3,11 @@ import heroImg from "../assets/hero-image5.png";
 // Make sure your CSS with Tailwind directives and custom classes is imported
 import "../index.css";
 import Navbar from "../components/Navbar";
-
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-
-import templates from "../data/dummyTemplates"; // Adjust path if needed
+import templates from "../data/dummyTemplates";
 
 export default function Home() {
   // Get current year for footer
   const currentYear = new Date().getFullYear();
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-slate-50 to-white">
       {/* Navigation */}
