@@ -1,11 +1,11 @@
 // src/reducers/templateSlice.js
 import { createSlice } from "@reduxjs/toolkit";
-import { fetchTemplateById } from "../Actions/templateActions";
+import { fetchAllTemplate, fetchTemplateById } from "../Actions/templateActions";
 
 const templateSlice = createSlice({
   name: "template",
   initialState: {
-    data: null,
+    data: [],
     loading: false,
     error: null,
   },
@@ -23,7 +23,19 @@ const templateSlice = createSlice({
       .addCase(fetchTemplateById.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
-      });
+      })
+      .addCase(fetchAllTemplate.pending, (state) => {
+        state.loading = true,
+        state.error = null
+      })
+      .addCase(fetchAllTemplate.fulfilled,(state,action)=>{
+        state.loading=false;
+        state.data=action.payload;
+      })
+      .addCase(fetchAllTemplate.rejected,(state,action)=>{
+        state.loading=false;
+        state.error=action.payload;
+      })
   },
 });
 

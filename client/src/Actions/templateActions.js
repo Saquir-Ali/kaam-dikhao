@@ -1,5 +1,6 @@
 // src/actions/templateActions.js
 import { createAsyncThunk } from "@reduxjs/toolkit";
+import axios from "axios";
 
 // Thunk for fetching template by ID
 export const fetchTemplateById = createAsyncThunk(
@@ -15,3 +16,16 @@ export const fetchTemplateById = createAsyncThunk(
     }
   }
 );
+
+export const fetchAllTemplate = createAsyncThunk(
+  "template/allTemplate",
+  async (_, thunkAPI) => {
+    try {
+      const res = await axios.get(`http://localhost:5000/api/templates`);
+      return res.data;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.message);
+    }
+  }
+);
+
