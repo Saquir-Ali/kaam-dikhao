@@ -20,8 +20,7 @@ export default function Create() {
     const selected = templateMap[templateId];
     if (selected) {
       selected.import().then((mod) => setComponent(() => mod.default));
-      // dispatch(fetchTemplateById(selected.id));
-      dispatch(fetchTemplateById('6800d7b5055f271e92b5162a'));
+      dispatch(fetchTemplateById(templateId));
     } else {
       setComponent(null);
     }
@@ -37,7 +36,9 @@ export default function Create() {
       {loading && <p>Loading template...</p>}
       {error && <p>Error: {error}</p>}
       <FormSection formData={formData} onChange={handleChange}/>
+      <div className="w-2/3 p-4">
       <PreviewSection Component={Component} data={formData} />
+      </div>
     </div>
   );
 }

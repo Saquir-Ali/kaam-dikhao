@@ -9,6 +9,11 @@ const fieldSchema = new mongoose.Schema({
 }, { _id: false });
 
 const templateSchema = new mongoose.Schema({
+  templateId: {
+    type: String,
+    required: true,
+    unique: true,
+  },
   name: String,
   description: String,
   category: String,

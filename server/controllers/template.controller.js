@@ -13,7 +13,7 @@ exports.getAllTemplates = async (req, res) => {
 
 exports.getTemplateById = async (req, res) => {
     try {
-        const template = await Template.findById(req.params.id);
+        const template = await Template.findOne({ templateId: req.params.id });
         if (!template) return res.status(404).json({ error: 'Not found' });
         res.status(200).json(template);
     } catch (err) {

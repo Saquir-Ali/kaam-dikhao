@@ -21,10 +21,10 @@ export default function TemplateCard({ template }) {
       </h3>
       <p className="text-sm text-slate-600 mb-4">{template.description}</p>
       <div className="mt-auto flex justify-between gap-3">
-        <Link to={`/preview/template${template._id}`} className="w-1/3">
+        <Link to={`/preview/${template.templateId}`} className="w-1/3">
           <button className="template-btn w-full">Preview</button>
         </Link>
-        <Link to={`/create?template=${template._id}`} className="w-2/3">
+        <Link to={`/create?template=${template.templateId}`} className="w-2/3">
           <button className="template-btn w-full">Create Your Own</button>
         </Link>
       </div>
