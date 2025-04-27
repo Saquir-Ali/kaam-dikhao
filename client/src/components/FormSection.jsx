@@ -22,7 +22,7 @@ export default function FormSection({ formData, onChange }) {
       }
     }
   };
-  
+
   
   const fields = templateData?.fields || [];
   const renderField = (field, index) => {

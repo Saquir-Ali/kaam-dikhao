@@ -3,7 +3,7 @@ const User = require('../models/Users');
 
 exports.isAuthenticated = async (req, res, next) => {
   try {
-    const { token } = req.cookies;
+    const token  = req.cookies.token;
 
     if (!token) {
       return res.status(401).json({ message: "Please log in first" });

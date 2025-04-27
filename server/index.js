@@ -12,9 +12,12 @@ const app = express();
 connectDB();
 
 // Middlewares
-app.use(cors());
-app.use(express.json());
 app.use(cookieParser());
+app.use(cors({
+  origin: 'http://localhost:5173',
+  credentials: true
+}));
+app.use(express.json());
 
 // Sample route
 app.get('/', isAuthenticated , (req, res) => {
@@ -33,6 +36,7 @@ app.use('/api/templates',require('./routes/template.routes'));
 app.use('/api/profile',require('./routes/profile.routes'));
 app.use('/api/payment',require('./routes/payment.routes'));
 app.use('/api/webhook',require('./routes/webhook.routes'));
+app.use('/api/user',require('./routes/user.routes'))
 
 // Port
 const PORT = process.env.PORT || 5000;
