@@ -42,7 +42,6 @@ export const checkLogin = createAsyncThunk(
 
 export const logoutUser = createAsyncThunk('auth/logout', async (_, {rejectWithValue}) => {
   try {
-    console.log("Entered")
     await axios.get('http://localhost:5000/api/auth/logout', { withCredentials: true });
     return true;
   } catch (error) {

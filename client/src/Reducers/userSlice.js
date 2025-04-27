@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { getCurrentUser } from '../actions/userActions'; // assuming action is here
+import { getCurrentUser } from '../Actions/userAction';
 
 const userSlice = createSlice({
   name: 'user',

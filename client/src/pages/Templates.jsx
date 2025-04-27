@@ -20,7 +20,6 @@ export default function Templates() {
   }, [dispatch]);
 
   const { data, loading, error } = useSelector((state) => state.template);
-  console.log(data)
 
   // Filter once
   const freeTemplates = data?.filter((template) => template.price === 0) || [];

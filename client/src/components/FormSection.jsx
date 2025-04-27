@@ -1,18 +1,15 @@
 import { useDispatch, useSelector } from "react-redux";
 import { submitForm } from "../Actions/formsActions";
 import { toast } from "react-toastify";
-
+import { useEffect } from "react";
+import { getCurrentUser } from "../Actions/userAction";
 export default function FormSection({ formData, onChange }) {
-  
-  const dispatch =useDispatch();
+  const dispatch = useDispatch();
   const { data: templateData } = useSelector((state) => state.template);
-
-  
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (templateData?._id) {
       const resultAction = await dispatch(submitForm({ templateId: templateData._id, formData }));
-      console.log(resultAction);
       if (submitForm.rejected.match(resultAction)) {
         const errorMsg = resultAction.payload?.message;
         toast.error(errorMsg);
@@ -23,7 +20,13 @@ export default function FormSection({ formData, onChange }) {
     }
   };
 
-  
+  useEffect(() => {
+    dispatch(getCurrentUser());
+  }, []);
+
+  const user = useSelector((state) => state.user.user);
+  const isPurchased = user?.purchasedTemplates?.includes(templateData?._id);
+
   const fields = templateData?.fields || [];
   const renderField = (field, index) => {
     const baseInputStyles =
@@ -91,7 +94,7 @@ export default function FormSection({ formData, onChange }) {
   return (
     <div className="w-[30%] p-6 bg-white shadow-md border-r border-gray-200 h-full overflow-y-auto">
       <h2 className="text-xl font-semibold text-gray-800 mb-6">Edit Portfolio</h2>
-      <form  onSubmit={handleSubmit} className="space-y-5">
+      <form onSubmit={handleSubmit} className="space-y-5">
         {fields.map((field, index) => (
           <div key={index}>
             <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -101,12 +104,11 @@ export default function FormSection({ formData, onChange }) {
             {renderField(field, index)}
           </div>
         ))}
-
         <button
           type="submit"
           className="w-full px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition"
         >
-          Generate URI
+          {isPurchased  ? "Generate URI" :` ₹ ${templateData?.price} - Buy` }
         </button>
       </form>
     </div>

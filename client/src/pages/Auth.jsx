@@ -26,7 +26,6 @@ const AuthForm = () => {
         e.preventDefault();
         const action = isSignup ? registerUser : loginUser;
         const resultAction = await dispatch(action(formData));
-        console.log(resultAction)
         if (action.rejected.match(resultAction)) {
             toast.error(resultAction.payload);
         } else {

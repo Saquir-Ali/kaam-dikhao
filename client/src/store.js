@@ -3,11 +3,13 @@ import { configureStore } from '@reduxjs/toolkit';
 import templateReducer from '../src/Reducers/templateSlice'
 import formReducer from '../src/Reducers/formSlice'
 import authReducer from '../src/Reducers/authSlice'
+import userReducer from '../src/Reducers/userSlice'
 const store = configureStore({
   reducer: {
     template: templateReducer,
     form: formReducer,
-    auth :authReducer
+    auth :authReducer,
+    user :userReducer
   },
 });
 
