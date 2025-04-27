@@ -1,9 +1,9 @@
-import Header from "./components/Header";
-import Hero from "./components/Hero";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Experience from "./components/Experience";
-import Footer from "./components/Footer";
+import Header from "./src/components/Header";
+import Hero from "./src/components/Hero";
+import Skills from "./src/components/Skills";
+import Projects from "./src/components/Projects";
+import Experience from "./src/components/Experience";
+import Footer from "./src/components/Footer";
 
 const defaultData = {
   fullName: "Mosin Shaikh",
