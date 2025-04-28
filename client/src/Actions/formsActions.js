@@ -22,14 +22,17 @@ export const submitForm = createAsyncThunk(
         dataToSubmit,
         {
           headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
           },
-          withCredentials: true
+          withCredentials: true,
         }
       );
       return response.data;
     } catch (error) {
-      const errorMsg = (error.response?.data?.message || error.response?.data?.errors[0] || "Form submission failed");
+      const errorMsg =
+        error.response?.data?.message ||
+        error.response?.data?.errors[0] ||
+        "Form submission failed";
       return rejectWithValue({ message: errorMsg });
     }
   }

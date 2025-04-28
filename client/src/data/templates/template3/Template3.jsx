@@ -1,0 +1,100 @@
+import { useState, useEffect } from "react";
+import CodeBackground3 from "./src/components/CodeBackground3";
+import Header3 from "./src/components/Header3";
+import Hero3 from "./src/components/Hero3";
+import Skills3 from "./src/components/Skills3";
+import Projects3 from "./src/components/Projects3";
+import Experience3 from "./src/components/Experience3";
+import Footer3 from "./src/components/Footer3";
+
+const defaultData = {
+  fullName: "Dev Singh",
+  title: "Full Stack Developer",
+  bio: "Building scalable web applications with modern technologies. Passionate about clean code and intuitive UX.",
+  email: "dev@example.com",
+  skills: [
+    { name: "React", level: 90 },
+    { name: "Node.js", level: 85 },
+    { name: "TypeScript", level: 80 },
+    { name: "GraphQL", level: 75 },
+    { name: "AWS", level: 70 },
+    { name: "Docker", level: 65 },
+  ],
+  projects: [
+    {
+      title: "CodeCollab",
+      description: "Real-time collaborative code editor with video chat",
+      tags: ["React", "Node.js", "WebRTC"],
+      link: "#",
+      github: "#",
+    },
+    {
+      title: "DevDashboard",
+      description: "Personalized developer productivity dashboard",
+      tags: ["TypeScript", "Next.js", "Tailwind"],
+      link: "#",
+      github: "#",
+    },
+  ],
+  experience: [
+    {
+      role: "Senior Developer",
+      company: "TechCorp",
+      time: "2021-Present",
+      achievements: [
+        "Led migration to microservices architecture",
+        "Improved API response times by 40%",
+      ],
+    },
+    {
+      role: "Frontend Engineer",
+      company: "WebSolutions",
+      time: "2019-2021",
+      achievements: [
+        "Implemented design system used by 15+ products",
+        "Reduced bundle size by 30%",
+      ],
+    },
+  ],
+  social: {
+    github: "https://github.com/dev",
+    linkedin: "https://linkedin.com/in/dev",
+    twitter: "https://twitter.com/dev",
+    email: "dev@example.com",
+  },
+};
+
+export default function Template3({ data = {} }) {
+  const [darkMode, setDarkMode] = useState(false);
+  const finalData = { ...defaultData, ...data };
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [darkMode]);
+
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+      <CodeBackground3 />
+      <Header3
+        name={finalData.fullName}
+        darkMode={darkMode}
+        toggleDarkMode={() => setDarkMode(!darkMode)}
+      />
+      <main className="relative z-10">
+        <Hero3
+          name={finalData.fullName}
+          title={finalData.title}
+          bio={finalData.bio}
+        />
+        <Skills3 skills={finalData.skills} />
+        <Projects3 projects={finalData.projects} />
+        <Experience3 experience={finalData.experience} />
+      </main>
+      <Footer3 social={finalData.social} />
+    </div>
+  );
+}
