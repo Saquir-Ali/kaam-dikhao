@@ -4,7 +4,6 @@ import { toast } from "react-toastify";
 
 export const useFormSubmission = () => {
   const dispatch = useDispatch();
-console.log("called")
   const handleSubmit = async (templateId, formData) => {
     const result = await dispatch(submitForm({ templateId, formData }));
     if (submitForm.rejected.match(result)) {

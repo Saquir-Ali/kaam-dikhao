@@ -12,7 +12,7 @@ export default function FormSection({ formData, onChange }) {
   const dispatch = useDispatch();
   const [generatedUri, setGeneratedUri] = useState("This is URI");
 
-  const { data: templateData } = useSelector((state) => state.template);
+  const { current: templateData } = useSelector((state) => state.template);
   const user = useSelector((state) => state.user.user);
   const isPurchased = user?.purchasedTemplates?.includes(templateData?.templateId);
 

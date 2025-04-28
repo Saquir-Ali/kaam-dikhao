@@ -16,7 +16,9 @@ export default function Home() {
     dispatch(fetchAllTemplate());
   }, [dispatch])
 
-  const { data, loading, error } = useSelector((state) => state.template);
+  // const { data, loading, error } = useSelector((state) => state.template);
+  const { all , loading , error } = useSelector((state) => state.template);
+
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-slate-50 to-white">
@@ -24,7 +26,7 @@ export default function Home() {
       {/* --- Hero Section --- */}
       <HeroSection />
       {/* --- Template Card Section --- */}
-      <TemplateSection loading={loading} error={error} data={data} />
+      <TemplateSection loading={loading} error={error} data={all} />
       {/* --- How It Works Section --- */}
       <HowItWorks />
       {/* --- Footer --- */}

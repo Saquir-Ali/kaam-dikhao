@@ -1,5 +1,5 @@
 import React, { useEffect, useState, Suspense } from "react";
-import { useLocation } from "react-router-dom";
+import { data, useLocation } from "react-router-dom";
 import { templateMap } from "../config/templateConfig";
 import FormSection from "../components/FormSection";
 import PreviewSection from "../components/PreviewSection";
@@ -11,7 +11,7 @@ export default function Create() {
   const templateId = query.get("template");
 
   const dispatch = useDispatch();
-  const { data: templateData, loading, error } = useSelector((state) => state.template);
+  const { current: templateData, loading, error } = useSelector((state) => state.template);
 
   const [Component, setComponent] = useState(null);
   const [formData, setFormData] = useState({});
