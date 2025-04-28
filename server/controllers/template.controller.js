@@ -116,9 +116,8 @@ exports.submitTemplate = async (req, res) => {
 
 exports.getUserSubmissions = async (req, res) => {
     try {
-        const submissions = await TemplateSubmission.find({ userId: req.params.userId })
-            .populate('templateId', 'name previewUrl');
-
+        const submissions = await TemplateSubmission.find({ userId: req.user._id })
+        .populate('templateId', 'name previewUrl');
         res.status(200).json(submissions);
     } catch (err) {
         res.status(500).json({ error: 'Error fetching submissions' });
