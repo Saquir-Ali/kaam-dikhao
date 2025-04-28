@@ -8,8 +8,10 @@ export const useFormSubmission = () => {
     const result = await dispatch(submitForm({ templateId, formData }));
     if (submitForm.rejected.match(result)) {
       toast.error(result.payload?.message);
+      return null;
     } else {
       toast.success(result.payload?.message);
+      return result.payload?.data?.customURI; 
     }
   };
 
