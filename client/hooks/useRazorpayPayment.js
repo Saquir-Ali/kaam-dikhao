@@ -1,5 +1,5 @@
-import { createRazorpayOrder, verifyRazorpayPayment } from "../src/Actions/paymentActions";
-import { getCurrentUser } from "../src/Actions/userAction";
+import { createRazorpayOrder, verifyRazorpayPayment } from "../features/payment/paymentActions";
+import { getCurrentUser } from "../features/user/userAction";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 

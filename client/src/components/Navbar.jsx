@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import "../index.css";
 import { useDispatch, useSelector } from "react-redux";
-import { checkLogin, logoutUser } from "../Actions/authActions";
-import { logout } from "../Reducers/authSlice";
+import { checkLogin, logoutUser } from "../../features/authentication/authActions";
+import { logout } from "../../features/authentication/authSlice";
 
 export default function Navbar() {
   const usernames = ["'mosin'", "'paras'", "'shoaib'", "'saquir'", "'vishal'"];

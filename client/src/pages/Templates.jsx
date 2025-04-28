@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchAllTemplate } from "../Actions/templateActions";
+import { fetchAllTemplate } from "../../features/template/templateActions";
 import TemplateCard from "../components/TemplateCard";
 
 // Template List Components

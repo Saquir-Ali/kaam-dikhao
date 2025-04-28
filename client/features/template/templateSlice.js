@@ -1,5 +1,5 @@
 import { createSlice} from "@reduxjs/toolkit";
-import { fetchAllTemplate, fetchTemplateById } from "../Actions/templateActions";
+import { fetchAllTemplate, fetchTemplateById, fetchTemplateBySlug } from "../../features/template/templateActions";
 const templateSlice = createSlice({
   name: "template",
   initialState: {
@@ -39,6 +39,18 @@ const templateSlice = createSlice({
         state.current = action.payload;
       })
       .addCase(fetchTemplateById.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      .addCase(fetchTemplateBySlug.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchTemplateBySlug.fulfilled, (state, action) => {
+        state.loading = false;
+        state.current = action.payload;
+      })
+      .addCase(fetchTemplateBySlug.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       });

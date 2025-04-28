@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
-import { loginUser, registerUser } from '../Actions/authActions';
+import { loginUser, registerUser } from '../../features/authentication/authActions';
 
 const AuthForm = () => {
     const location = useLocation();

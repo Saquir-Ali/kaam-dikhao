@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { createRazorpayOrder, verifyRazorpayPayment } from "../Actions/paymentActions";
+import { createRazorpayOrder, verifyRazorpayPayment } from "../../features/payment/paymentActions";
 
 const initialState = {
   orderId: null,

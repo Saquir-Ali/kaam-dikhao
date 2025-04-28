@@ -1,12 +1,13 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Create from "./pages/Create";
-import View from "./pages/View";
+import View from "./pages/TemplateByCustomURI";
 import TemplatePreview from "./pages/TemplatePreview";
 import { ToastContainer } from "react-toastify";
 import AuthForm from "./pages/Auth";
 import Template2 from "./data/templates/template2/Template2";
 import Template3 from "./data/templates/template3/Template3";
+import TemplateByCustomURI from "./pages/TemplateByCustomURI";
 
 export default function App() {
   return (
@@ -14,7 +15,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/create" element={<Create />} />
-        <Route path="/view/:slug" element={<View />} />
+        <Route path="/portfolio/:slug" element={<TemplateByCustomURI />} />
         <Route path="/preview/:templateId" element={<TemplatePreview />} />
         <Route path="/login" element={<AuthForm />} />
         <Route path="/signup" element={<AuthForm />} />

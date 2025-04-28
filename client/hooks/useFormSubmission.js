@@ -1,4 +1,4 @@
-import { submitForm } from "../src/Actions/formsActions";
+import { submitForm } from "../features/form/formsActions";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 

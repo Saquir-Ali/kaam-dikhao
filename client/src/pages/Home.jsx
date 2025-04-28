@@ -3,7 +3,7 @@ import "../index.css";
 import Navbar from "../components/Navbar";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
-import { fetchAllTemplate } from "../Actions/templateActions";
+import { fetchAllTemplate } from "../../features/template/templateActions";
 import HeroSection from "../components/Home/HeroSection";
 import TemplateSection from "../components/Home/TemplateSection";
 import HowItWorks from "../components/Home/HowItWorks";

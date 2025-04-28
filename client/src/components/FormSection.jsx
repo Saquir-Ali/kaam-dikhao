@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useRazorpayPayment } from "../../hooks/useRazorpayPayment";
 import { useFormSubmission } from "../../hooks/useFormSubmission";
-import { getCurrentUser } from "../Actions/userAction";
+import { getCurrentUser } from "../../features/user/userAction";
 import { DynamicFormFields } from "./Form/DynamicFormFields";
 import { getUserSubmissions } from "../../features/submission/submissionActions";
 import { useGeneratedUri } from "../../hooks/useGeneratedUri";
@@ -71,7 +71,7 @@ export default function FormSection({ formData, onChange }) {
         <div className="mt-6 p-4 border border-green-300 rounded-md bg-green-50">
           <p className="text-sm text-green-800 font-medium mb-1">Your Portfolio Link:</p>
           <a
-            href={generatedUri}
+            href={`portfolio/${generatedUri}`}
             target="_blank"
             rel="noopener noreferrer"
             className="text-blue-600 hover:underline break-words"

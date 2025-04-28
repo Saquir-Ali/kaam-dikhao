@@ -4,7 +4,7 @@ import { templateMap } from "../config/templateConfig";
 import FormSection from "../components/FormSection";
 import PreviewSection from "../components/PreviewSection";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchTemplateById } from "../Actions/templateActions";
+import { fetchTemplateById } from "../../features/template/templateActions";
 
 export default function Create() {
   const query = new URLSearchParams(useLocation().search);

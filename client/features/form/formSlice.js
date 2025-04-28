@@ -1,6 +1,6 @@
 // src/reducers/formSlice.js
 import { createSlice } from "@reduxjs/toolkit";
-import { submitForm } from "../Actions/formsActions";
+import { submitForm } from "../../features/form/formsActions";
 
 const formSlice = createSlice({
   name: "form",
