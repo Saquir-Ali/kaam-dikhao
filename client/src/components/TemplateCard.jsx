@@ -8,7 +8,7 @@ export default function TemplateCard({ template }) {
     >
       <div className="relative">
         <img
-          src={template.previewUrl}
+          src={template.previewUrl?.secure_url}
           alt={template.name}
           className="rounded-lg shadow-sm mb-4 object-cover h-[220px] w-full"
         />

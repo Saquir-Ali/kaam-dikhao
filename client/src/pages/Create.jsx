@@ -25,8 +25,6 @@ export default function Create() {
       setComponent(null);
     }
   }, [templateId]);
-  
-  console.log("📦 Template Data:", templateData);
   const handleChange = (fieldName, value) => {
     setFormData((prev) => ({ ...prev, [fieldName]: value }));
   };
