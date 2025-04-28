@@ -7,8 +7,7 @@ const templateSubmissionSchema = new mongoose.Schema({
     required: true
   },
   templateId: { 
-    type: mongoose.Schema.Types.ObjectId, 
-    ref: 'Template' 
+    type: String, 
   },
   fieldValues: mongoose.Schema.Types.Mixed, // flexible!
   customURI: { 

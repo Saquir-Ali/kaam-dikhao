@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const purchaseSchema = new mongoose.Schema({
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-    template: { type: mongoose.Schema.Types.ObjectId, ref: 'Template' },
+    template: { type: String , require:true},
     razorpayOrderId: String,
     razorpayPaymentId: String,
     razorpaySignature: String,

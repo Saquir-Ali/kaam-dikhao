@@ -23,8 +23,7 @@ const userSchema = new mongoose.Schema({
   },
   purchasedTemplates: [
     {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Template',
+      type: String,
     }
   ],
   profile: {

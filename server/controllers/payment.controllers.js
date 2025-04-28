@@ -12,7 +12,7 @@ const razorpay = new Razorpay({
 
 exports.createOrder = async (req, res) => {
   const { templateId } = req.body;
-  const template = await Template.findById(templateId);
+  const template = await Template.findOne({ templateId: templateId });
 
   const options = {
     amount: template.price * 100,
@@ -27,7 +27,6 @@ exports.createOrder = async (req, res) => {
 exports.verifyPayment = async (req, res) => {
   const { razorpay_order_id, razorpay_payment_id, razorpay_signature, templateId } = req.body;
   const userId = req.user._id;
-//   console.log(userId);
 
   const generatedSignature = crypto.createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
     .update(`${razorpay_order_id}|${razorpay_payment_id}`)

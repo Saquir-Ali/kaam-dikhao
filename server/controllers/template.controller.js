@@ -32,7 +32,7 @@ exports.submitTemplate = async (req, res) => {
         const userId = req.user._id;
         const { id: templateId } = req.params;
 
-        const template = await Template.findById(templateId);
+        const template = await Template.findOne({templateId:templateId});
         if (!template) return res.status(404).json({ error: "Template not found" });
 
         const user = await User.findById(userId);
@@ -94,7 +94,6 @@ exports.submitTemplate = async (req, res) => {
             customURI += '-' + Math.random().toString(36).substring(2, 4);
             existingURI = await TemplateSubmission.findOne({ customURI });
         }
-
         const submission = new TemplateSubmission({
             userId,
             templateId,
@@ -104,7 +103,10 @@ exports.submitTemplate = async (req, res) => {
         });
 
         const saved = await submission.save();
-        res.status(201).json(saved);
+        res.status(201).json({
+            message: "Your portfolio is created!",
+            data: saved
+        });
     } catch (err) {
         console.error("Submit Error", err);
         res.status(500).json({ error: "Error submitting template" });
