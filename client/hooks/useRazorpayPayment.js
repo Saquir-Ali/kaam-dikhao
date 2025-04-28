@@ -1,0 +1,75 @@
+import { createRazorpayOrder, verifyRazorpayPayment } from "../src/Actions/paymentActions";
+import { getCurrentUser } from "../src/Actions/userAction";
+import { useDispatch } from "react-redux";
+import { toast } from "react-toastify";
+
+export const useRazorpayPayment = (templateData, user) => {
+  const dispatch = useDispatch();
+
+  const loadRazorpayScript = () => {
+    return new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.body.appendChild(script);
+    });
+  };
+
+  const handleBuy = async () => {
+    const isScriptLoaded = await loadRazorpayScript();
+    if (!isScriptLoaded) {
+      toast.error("Failed to load Razorpay");
+      return;
+    }
+
+    const result = await dispatch(
+      createRazorpayOrder({
+        amount: templateData.price * 100,
+        templateId: templateData.templateId,
+      })
+    );
+
+    if (createRazorpayOrder.fulfilled.match(result)) {
+      const orderId = result.payload.id;
+
+      const rzp = new window.Razorpay({
+        key: "rzp_test_9oG4cWnIVJXs7x",
+        amount: templateData.price * 100,
+        currency: "INR",
+        name: "Your App",
+        description: `Template: ${templateData.name}`,
+        order_id: orderId,
+        handler: async function (response) {
+          const verifyResult = await dispatch(
+            verifyRazorpayPayment({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              templateId: templateData.templateId,
+            })
+          );
+
+          if (verifyRazorpayPayment.fulfilled.match(verifyResult)) {
+            toast.success("Payment Successful! You can now generate your URI.");
+            dispatch(getCurrentUser());
+          } else {
+            toast.error(verifyResult.payload?.message || "Payment verification failed.");
+          }
+        },
+        prefill: {
+          name: user?.name,
+          email: user?.email,
+          contact: user?.contact || "9999999999",
+        },
+        theme: { color: "#3399cc" },
+      });
+
+      rzp.open();
+    } else {
+      toast.error(result.payload?.message || "Failed to initiate payment.");
+    }
+  };
+
+  return { handleBuy };
+};
