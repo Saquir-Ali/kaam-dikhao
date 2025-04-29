@@ -9,6 +9,7 @@ import Template2 from "./data/templates/template2/Template2";
 import Template3 from "./data/templates/template3/Template3";
 import Template4 from "./data/templates/template4/Template4";
 import TemplateByCustomURI from "./pages/TemplateByCustomURI";
+import Templates from "./pages/Templates";
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/template2" element={<Template2 />} />
         <Route path="/template3" element={<Template3 />} />
         <Route path="/template4" element={<Template4 />} />
+        <Route path="/templates" element={<Templates/>} />
       </Routes>
       <ToastContainer position="bottom-right" />
     </Router>
