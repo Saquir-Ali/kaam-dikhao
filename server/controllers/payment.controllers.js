@@ -15,7 +15,7 @@ exports.createOrder = async (req, res) => {
   const template = await Template.findOne({ templateId: templateId });
 
   const options = {
-    amount: template.price * 100,
+    amount: template.price +1 * 100,
     currency: 'INR',
     receipt: `rcpt_${Math.random()}`
   };

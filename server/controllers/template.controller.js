@@ -129,12 +129,26 @@ exports.getUserSubmissions = async (req, res) => {
 exports.getByCustomURI = async (req, res) => {
     const submission = await TemplateSubmission.findOne({ customURI: req.params.uri }).populate('templateId');
   
-    // console.log(submission)
-    // Check if valid
     if (!submission || new Date() > submission.subscriptionEnd) {
       return res.status(403).send("Portfolio expired or not found");
     }
 
-    res.status(200).json({ template: submission.templateId, data: submission.fieldValues });
+    const fieldValues = { ...submission.fieldValues };
+    // Auto-parse any stringified JSON fields
+    for (const key in fieldValues) {
+      const value = fieldValues[key];
+      if (typeof value === "string" && (value.startsWith("{") || value.startsWith("["))) {
+        try {
+          fieldValues[key] = JSON.parse(value);
+        } catch (err) {
+          console.warn(`Failed to parse field "${key}":`, err);
+          // Optional: handle error, fallback, or log it
+        }
+      }
+    }
+    res.status(200).json({ 
+      template: submission.templateId, 
+      data: fieldValues 
+    });
   };
   
