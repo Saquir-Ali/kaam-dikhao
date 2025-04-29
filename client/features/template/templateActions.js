@@ -29,3 +29,15 @@ export const fetchAllTemplate = createAsyncThunk(
   }
 );
 
+export const fetchTemplateBySlug = createAsyncThunk(
+  "template/fetchBySlug",
+  async (slug, thunkAPI) => {
+    try {
+      const res = await fetch(`http://localhost:5000/api/templates/u/${slug}`);
+      const json = await res.json();
+      return json;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.message);
+    }
+  }
+);

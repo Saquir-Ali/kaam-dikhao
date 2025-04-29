@@ -1,22 +1,34 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
-import "../index.css";
 import { useDispatch, useSelector } from "react-redux";
-import { checkLogin, logoutUser } from "../Actions/authActions";
-import { logout } from "../Reducers/authSlice";
+import {
+  checkLogin,
+  logoutUser,
+} from "../../../features/authentication/authActions";
+import "../../index.css";
 
 export default function Navbar() {
-  const usernames = ["'mosin'", "'paras'", "'shoaib'", "'saquir'", "'vishal'"];
-
   const dispatch = useDispatch();
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [status, setStatus] = useState("");
+  const user = useSelector((state) => state.auth.user);
 
+  const usernames = ["mosin", "paras", "shoaib", "saquir", "vishal"];
+  const [statusIndex, setStatusIndex] = useState(0);
+
+  const statusMessage = `${usernames[statusIndex]} created their portfolio...`;
+
+  // Check login status on initial mount
   useEffect(() => {
     dispatch(checkLogin());
-  }, []);
+  }, [dispatch]);
 
-  const user = useSelector((state) => state.auth.user);
+  // Rotate status message every 3 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setStatusIndex((prevIndex) => (prevIndex + 1) % usernames.length);
+    }, 3000);
+
+    return () => clearInterval(interval); // Clean up on unmount
+  }, []);
 
   const handleLogout = () => {
     dispatch(logoutUser());
@@ -24,31 +36,20 @@ export default function Navbar() {
     logout;
   };
 
-  // Update the status message every 5 seconds
-  useEffect(() => {
-    const timer = setInterval(() => {
-      // Cycle through the list of usernames
-      setStatus(`${usernames[currentIndex]} created their portfolio...`);
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % usernames.length); // Loop through the usernames
-    }, 5000);
-
-    return () => clearInterval(timer); // Cleanup on unmount
-  }, [currentIndex]); // Dependency on currentIndex to update the status
-
   return (
     <nav className="navbar">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Logo */}
         <h1 className="navbar-logo">Kaam Dikhao</h1>
 
-        {/* Real-time Status Bar */}
+        {/* Status Message */}
         <div className="navbar-status-container">
           <div className="navbar-status">
-            <span>{status}</span>
+            <span>{statusMessage}</span>
           </div>
         </div>
 
-        {/* Navbar Buttons */}
+        {/* Authentication Buttons */}
         <div className="navbar-buttons">
           {user ? (
             <button className="navbar-button-outline" onClick={handleLogout}>

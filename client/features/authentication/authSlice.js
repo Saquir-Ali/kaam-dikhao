@@ -1,6 +1,6 @@
 // src/features/auth/authSlice.js
 import { createSlice } from '@reduxjs/toolkit';
-import { checkLogin, loginUser, logoutUser, registerUser } from '../Actions/authActions';
+import { checkLogin, loginUser, logoutUser, registerUser } from './authActions';
 
 const initialState = {
   user: null,

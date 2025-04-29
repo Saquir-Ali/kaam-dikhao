@@ -1,29 +1,22 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchAllTemplate } from "../Actions/templateActions";
-import TemplateCard from "../components/TemplateCard";
-
-// Template List Components
-const TemplateList = ({ templates }) => (
-  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-    {templates.map((template) => (
-      <TemplateCard key={template._id} template={template} />
-    ))}
-  </div>
-);
+import { fetchAllTemplate } from "../../features/template/templateActions";
+import TemplateCard from "../components/Template/TemplateCard";
 
 export default function Templates() {
   const dispatch = useDispatch();
+  const { all = [], loading, error } = useSelector((state) => state.template);
 
   useEffect(() => {
     dispatch(fetchAllTemplate());
   }, [dispatch]);
 
-  const { data, loading, error } = useSelector((state) => state.template);
-
-  // Filter once
-  const freeTemplates = data?.filter((template) => template.price === 0) || [];
-  const paidTemplates = data?.filter((template) => template.price > 0) || [];
+  const { freeTemplates, paidTemplates } = useMemo(() => {
+    return {
+      freeTemplates: all.filter((t) => t.price === 0),
+      paidTemplates: all.filter((t) => t.price > 0),
+    };
+  }, [all]);
 
   return (
     <div className="py-16 px-4 sm:px-6 lg:px-8 bg-white min-h-screen">
@@ -35,7 +28,7 @@ export default function Templates() {
         <p className="text-center text-lg">Loading templates...</p>
       ) : error ? (
         <p className="text-center text-red-500">Error: {error}</p>
-      ) : data.length === 0 ? (
+      ) : all.length === 0 ? (
         <p className="text-center text-gray-600">No templates available.</p>
       ) : (
         <>
@@ -62,3 +55,11 @@ export default function Templates() {
   );
 }
 
+// Reusable Template List component
+const TemplateList = ({ templates }) => (
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    {templates.map((template) => (
+      <TemplateCard key={template._id} template={template} />
+    ))}
+  </div>
+);
