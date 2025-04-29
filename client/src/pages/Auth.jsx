@@ -2,7 +2,10 @@ import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
-import { loginUser, registerUser } from "../Actions/authActions";
+import {
+  loginUser,
+  registerUser,
+} from "../../features/authentication/authActions";
 import ParticleBackground from "../data/templates/template4/src/components/Particlebackground";
 import GlowEffect from "../data/templates/template4/src/components/GlowEffect";
 
