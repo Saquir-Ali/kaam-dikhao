@@ -21,7 +21,7 @@ export default function Navbar() {
   const handleLogout = () => {
     dispatch(logoutUser());
     //Logout reducer ki jarurat nai hai baad mai dekh te hai isko
-    logout
+    logout;
   };
 
   // Update the status message every 5 seconds
@@ -51,12 +51,14 @@ export default function Navbar() {
         {/* Navbar Buttons */}
         <div className="navbar-buttons">
           {user ? (
-            <button className="navbar-button-outline" onClick={handleLogout}>Logout</button>
+            <button className="navbar-button-outline" onClick={handleLogout}>
+              Logout
+            </button>
           ) : (
             <>
-              <Link to="/signup">
+              {/* <Link to="/signup">
                 <button className="navbar-button">Sign Up</button>
-              </Link>
+              </Link> */}
               <Link to="/login">
                 <button className="navbar-button-outline">Log In</button>
               </Link>
