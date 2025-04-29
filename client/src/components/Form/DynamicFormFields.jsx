@@ -1,75 +1,95 @@
+import { ProjectField } from "./ProjectField";
+import { SocialField } from "./SocialField";
+
 export const DynamicFormFields = ({ fields, formData, onChange }) => {
-    const baseInputStyles =
-      "mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500";
-  
-    const renderField = (field, index) => {
-      const handleInputChange = (e) => {
-        const { name, value, files, type } = e.target;
-        if (type === "file") {
-          const selected = field.type === "imageList" ? Array.from(files) : files[0];
-          onChange(name, selected);
-        } else {
-          onChange(name, value);
-        }
-      };
-  
-      switch (field.type) {
-        case "text":
-        case "url":
-          return (
-            <input
-              key={index}
-              type={field.type}
-              name={field.name}
-              required={field.required}
-              placeholder={field.label}
-              value={formData[field.name] || ""}
-              onChange={handleInputChange}
-              className={baseInputStyles}
-            />
-          );
-        case "textarea":
-          return (
-            <textarea
-              key={index}
-              name={field.name}
-              placeholder={field.label}
-              rows="4"
-              value={formData[field.name] || ""}
-              onChange={handleInputChange}
-              className={baseInputStyles}
-            />
-          );
-        case "image":
-        case "imageList":
-          return (
-            <input
-              key={index}
-              type="file"
-              accept="image/*"
-              name={field.name}
-              multiple={field.type === "imageList"}
-              onChange={handleInputChange}
-              className="mt-1 w-full text-sm"
-            />
-          );
-        default:
-          return null;
+  const baseInputStyles =
+    "mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500";
+  const renderField = (field, index) => {
+    const handleInputChange = (e) => {
+      const { name, value, files, type } = e.target;
+      if (type === "file") {
+        const selected = field.type === "imageList" ? Array.from(files) : files[0];
+        onChange(name, selected);
+      } else {
+        onChange(name, value);
       }
     };
-  
-    return (
-      <>
-        {fields.map((field, index) => (
-          <div key={index}>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              {field.label}
-              {field.required && <span className="text-red-500 ml-1">*</span>}
-            </label>
-            {renderField(field, index)}
+    switch (field.type) {
+      case "text":
+      case "url":
+        return (
+          <input
+            key={index}
+            type={field.type}
+            name={field.name}
+            required={field.required}
+            placeholder={field.label}
+            value={formData[field.name] || ""}
+            onChange={handleInputChange}
+            className={baseInputStyles}
+          />
+        );
+      case "textarea":
+        return (
+          <textarea
+            key={index}
+            name={field.name}
+            placeholder={field.label}
+            rows="4"
+            value={formData[field.name] || ""}
+            onChange={handleInputChange}
+            className={baseInputStyles}
+          />
+        );
+      case "image":
+      case "imageList":
+        return (
+          <input
+            key={index}
+            type="file"
+            accept="image/*"
+            name={field.name}
+            multiple={field.type === "imageList"}
+            onChange={handleInputChange}
+            className="mt-1 w-full text-sm"
+          />
+        );
+      case 'projects':
+        return (
+          <ProjectField
+            key={field.name}
+            name={field.name}
+            label={field.label}
+            value={formData[field.name] || []}
+            max={field.max}
+            onChange={(newValue) => onChange(field.name, newValue)}
+          />
+        );
+      case 'social':
+        return (
+          <div key={field.name} className="mt-4">
+            <SocialField
+              socialData={formData.social || {}} // Pass socialData
+              onChange={(updatedSocial) => onChange(field.name, updatedSocial)} // Pass onChange to update social fields
+              availableOptions={Object.keys(field.social || {})}
+              />
           </div>
-        ))}
-      </>
-    );
+        );
+      default:
+        return null;
+    }
   };
-  
+  return (
+    <>
+      {fields.map((field, index) => (
+        <div key={index}>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            {field.label}
+            {field.required && <span className="text-red-500 ml-1">*</span>}
+          </label>
+          {renderField(field, index)}
+        </div>
+      ))}
+    </>
+  );
+};

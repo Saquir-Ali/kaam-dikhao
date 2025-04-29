@@ -10,8 +10,11 @@ export const submitForm = createAsyncThunk(
 
       for (const key in formData) {
         const value = formData[key];
-        if (Array.isArray(value)) {
-          value.forEach((item) => dataToSubmit.append(key, item));
+        if (value instanceof File || value instanceof Blob) {
+          dataToSubmit.append(key, value);
+        } else if (Array.isArray(value) || typeof value === "object") {
+          // Convert arrays and objects (like social, projects) to JSON strings
+          dataToSubmit.append(key, JSON.stringify(value));
         } else {
           dataToSubmit.append(key, value);
         }
