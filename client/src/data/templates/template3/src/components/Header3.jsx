@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
-import { FiMoon, FiSun, FiCode } from "react-icons/fi";
-import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
+import { FiCode } from "react-icons/fi";
+import { FaGithub } from "react-icons/fa";
 
-const Header3 = ({ name, darkMode, toggleDarkMode }) => {
+const Header3 = ({ name, social }) => {
   const navItems = [
     { name: "Skills", href: "#skills" },
     { name: "Projects", href: "#projects" },
@@ -33,23 +33,13 @@ const Header3 = ({ name, darkMode, toggleDarkMode }) => {
         </nav>
 
         <div className="flex items-center space-x-4">
-          <button
-            onClick={toggleDarkMode}
-            className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-yellow-300 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
-            aria-label={
-              darkMode ? "Switch to light mode" : "Switch to dark mode"
-            }
-          >
-            {darkMode ? <FiSun size={18} /> : <FiMoon size={18} />}
-          </button>
-
-          {/* <a
-            href={social.github}
+          <a
+            href={social?.github}
             className="p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
             aria-label="GitHub"
           >
             <FaGithub size={18} />
-          </a> */}
+          </a>
         </div>
       </div>
     </header>
