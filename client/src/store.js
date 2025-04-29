@@ -6,6 +6,7 @@ import authReducer from '../features/authentication/authSlice'
 import userReducer from '../features/user/userSlice'
 import paymentReducer from '../features/payment/paymentSlice'
 import submissionReducer from '../features/submission/submissionSlice'
+
 const store = configureStore({
   reducer: {
     template: templateReducer,

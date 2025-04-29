@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import TemplateCard from "../TemplateCard";
+import TemplateCard from "../Template/TemplateCard";
 
 const TemplateSection = ({ loading, error, data }) => {
   return (

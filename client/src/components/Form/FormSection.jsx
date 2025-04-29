@@ -1,11 +1,11 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useRazorpayPayment } from "../../hooks/useRazorpayPayment";
-import { useFormSubmission } from "../../hooks/useFormSubmission";
-import { getCurrentUser } from "../../features/user/userAction";
-import { DynamicFormFields } from "./Form/DynamicFormFields";
-import { getUserSubmissions } from "../../features/submission/submissionActions";
-import { useGeneratedUri } from "../../hooks/useGeneratedUri";
+import { useRazorpayPayment } from "../../../hooks/useRazorpayPayment";
+import { useFormSubmission } from "../../../hooks/useFormSubmission";
+import { getCurrentUser } from "../../../features/user/userAction";
+import { DynamicFormFields } from "./DynamicFormFields";
+import { getUserSubmissions } from "../../../features/submission/submissionActions";
+import { useGeneratedUri } from "../../../hooks/useGeneratedUri";
 
 export default function FormSection({ formData, onChange }) {
   const dispatch = useDispatch();

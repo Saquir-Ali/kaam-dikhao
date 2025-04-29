@@ -1,25 +1,33 @@
 import { useParams } from "react-router-dom";
-import { templateMap } from "../config/templateConfig";
 import { useEffect, useState, Suspense } from "react";
-import { useDispatch } from "react-redux"; // Assuming you're using Redux
-import PreviewSection from "../components/PreviewSection";
+
+import { templateMap } from "../config/templateConfig";
+import PreviewSection from "../components/Template/PreviewSection";
 
 export default function TemplatePreview() {
   const { templateId } = useParams();
   const [Component, setComponent] = useState(null);
-  const dispatch = useDispatch();
 
   useEffect(() => {
-    const SelectedTemplate = templateMap[templateId];
+    if (!templateId) return;
 
-    if (SelectedTemplate) {
-      SelectedTemplate.import().then((mod) => {
-        setComponent(() => mod.default); // set dynamically loaded component
+    const selected = templateMap[templateId];
+    if (selected) {
+      selected.import().then((mod) => {
+        setComponent(() => mod.default);
       });
     } else {
       setComponent(null);
     }
-  }, [templateId, dispatch]);
+  }, [templateId]);
 
-  return (<PreviewSection Component={Component}/>);
+  if (!templateId) {
+    return <p className="p-4 text-red-500">Template ID is missing.</p>;
+  }
+
+  return (
+    <Suspense fallback={<p className="p-4">Loading template preview...</p>}>
+      <PreviewSection Component={Component} />
+    </Suspense>
+  );
 }
