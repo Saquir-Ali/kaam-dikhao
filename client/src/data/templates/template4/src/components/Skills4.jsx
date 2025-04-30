@@ -1,28 +1,23 @@
 import { motion } from "framer-motion";
 import { IconContext } from "react-icons";
-import {
-  SiReact,
-  SiTypescript,
-  SiNodedotjs,
-  SiGraphql,
-  SiNextdotjs,
-  SiKubernetes,
-  SiRust,
-  SiThreedotjs,
-} from "react-icons/si";
+import * as SiIcons from "react-icons/si";
 
-const iconMap = {
-  react: <SiReact />,
-  typescript: <SiTypescript />,
-  nodejs: <SiNodedotjs />,
-  graphql: <SiGraphql />,
-  nextjs: <SiNextdotjs />,
-  kubernetes: <SiKubernetes />,
-  rust: <SiRust />,
-  threejs: <SiThreedotjs />,
+const formatIconName = (skillName) => {
+  return (
+    "Si" +
+    skillName
+      .toLowerCase()
+      .replace(/\+/g, "plus")
+      .replace(/\./g, "dot")
+      .replace(/[^a-z0-9]/g, "") // remove non-alphanumerics
+      .replace(/(?:^|\s|_)([a-z])/g, (_, c) => c.toUpperCase())
+  );
 };
 
-const SkillCard = ({ name, level, icon }) => {
+const SkillCard = ({ name, level }) => {
+  const iconKey = formatIconName(name);
+  const IconComponent = SiIcons[iconKey];
+
   return (
     <motion.div
       className="bg-gray-900 rounded-lg p-6 border border-gray-800 hover:border-cyan-400/30 transition-colors"
@@ -35,7 +30,7 @@ const SkillCard = ({ name, level, icon }) => {
       <div className="flex items-center mb-4">
         <div className="p-3 rounded-lg bg-gray-800 mr-4 text-cyan-400">
           <IconContext.Provider value={{ size: "1.5em" }}>
-            {iconMap[icon]}
+            {IconComponent ? <IconComponent /> : <span>{"</>"}</span>}
           </IconContext.Provider>
         </div>
         <div>
@@ -78,7 +73,6 @@ const Skills4 = ({ skills = [] }) => {
               key={i}
               name={skill.name}
               level={skill.level}
-              icon={skill.icon}
             />
           ))}
         </div>

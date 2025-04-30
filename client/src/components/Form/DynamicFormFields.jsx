@@ -1,4 +1,5 @@
 import { ProjectField } from "./ProjectField";
+import { SkillField } from "./SkillsField";
 import { SocialField } from "./SocialField";
 
 export const DynamicFormFields = ({ fields, formData, onChange }) => {
@@ -72,8 +73,18 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
               socialData={formData.social || {}} // Pass socialData
               onChange={(updatedSocial) => onChange(field.name, updatedSocial)} // Pass onChange to update social fields
               availableOptions={Object.keys(field.social || {})}
-              />
+            />
           </div>
+        );
+      case "skills":
+        return (
+          <SkillField
+            key={field.name}
+            value={formData[field.name] || []}
+            showLevel={field.show_skills_level !== false}
+            max={field.max}
+            onChange={(newValue) => onChange(field.name, newValue)}
+          />
         );
       default:
         return null;

@@ -10,7 +10,14 @@ const defaultData = {
   title: "Creative Designer",
   bio: "Passionate about building beautiful and functional UIs.",
   email: "mosin@email.com",
-  skills: ["React", "Tailwind", "Node.js"],
+  skills: [
+    { name: "AWS", level: 70 },
+    { name: "Node.js", level: 85 },
+    { name: "TypeScript", level: 80 },
+    { name: "GraphQL", level: 75 },
+    { name: "AWS", level: 70 },
+    { name: "Docker", level: 65 },
+  ],
   projects: [
     { title: "My Site", description: "Awesome site!", link: "#" },
     { title: "Todo App", description: "With Firebase", link: "#" },
@@ -25,7 +32,6 @@ const defaultData = {
 
 export default function Template1({ data = {} }) {
   const finalData = { ...defaultData, ...data };
-
   return (
     <>
       <Header name={finalData.fullName} title={finalData.title} />

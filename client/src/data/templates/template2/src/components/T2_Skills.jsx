@@ -1,4 +1,3 @@
-// File: client/src/data/templates/template2/src/components/T2_Skills.jsx
 import React from "react";
 import { FaCheckCircle } from "react-icons/fa"; // Example icon
 
@@ -19,8 +18,8 @@ const T2_Skills = ({ skills = [] }) => (
             key={i}
             className="flex items-center bg-white text-cyan-700 px-5 py-2 rounded-lg shadow-md text-md font-medium border border-cyan-200"
           >
-            <FaCheckCircle className="mr-2 text-cyan-500" /> {/* Icon */}
-            {skill}
+            <FaCheckCircle className="mr-2 text-cyan-500" />
+            {skill.name}
           </span>
         ))}
       </div>

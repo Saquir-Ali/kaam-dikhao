@@ -10,7 +10,6 @@ export const SocialField = ({
       [key]: value,
     });
   };
-console.log( "socialData", socialData)
   const removeField = (keyToRemove) => {
     const updated = { ...socialData };
     delete updated[keyToRemove];

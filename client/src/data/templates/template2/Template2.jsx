@@ -14,7 +14,16 @@ const defaultData = {
   title: "Your Professional Title",
   bio: "A brief and engaging bio highlighting your passion and expertise.",
   email: "your.email@example.com",
-  skills: ["JavaScript", "React", "Next.js", "TailwindCSS", "Node.js"],
+  skills: [
+    { name: "React"},
+    { name: "TypeScript"},
+    { name: "Node.js"},
+    { name: "GraphQL"},
+    { name: "NextJS"},
+    { name: "Kubernetes"},
+    { name: "Rust"},
+    { name: "Three.js"},
+  ],
   projects: [
     {
       title: "Project Phoenix",

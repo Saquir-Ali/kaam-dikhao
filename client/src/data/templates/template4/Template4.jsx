@@ -15,14 +15,14 @@ const defaultData = {
   bio: "Crafting high-performance applications with cutting-edge technologies. Specializing in scalable architectures and immersive user experiences.",
   email: "alex@example.com",
   skills: [
-    { name: "React", level: 95, icon: "react" },
-    { name: "TypeScript", level: 90, icon: "typescript" },
-    { name: "Node.js", level: 88, icon: "nodejs" },
-    { name: "GraphQL", level: 85, icon: "graphql" },
-    { name: "NextJS", level: 80, icon: "nextjs" },
-    { name: "Kubernetes", level: 75, icon: "kubernetes" },
-    { name: "Rust", level: 70, icon: "rust" },
-    { name: "Three.js", level: 65, icon: "threejs" },
+    { name: "React", level: 95 },
+    { name: "TypeScript", level: 90 },
+    { name: "Node.js", level: 88 },
+    { name: "GraphQL", level: 85 },
+    { name: "NextJS", level: 80 },
+    { name: "Kubernetes", level: 75 },
+    { name: "Rust", level: 70 },
+    { name: "Three.js", level: 65 },
   ],
   projects: [
     {
