@@ -29,6 +29,20 @@ const projectSchema = new mongoose.Schema({
   image: imageSchema, // Image for the project
 }, { _id: false });
 
+//Skill Schema to store Schema 
+const skillSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true,
+  },
+  level: {
+    type: Number,
+    required: true,
+    min: 0,
+    max: 100,
+  },
+}, { _id: false }); // prevent Mongoose from adding an `_id` to each skill
+
 // Social Links Schema
 const socialSchema = new mongoose.Schema({
   github: {
@@ -52,15 +66,25 @@ const socialSchema = new mongoose.Schema({
 // Field Schema for dynamic form fields
 const fieldSchema = new mongoose.Schema({
   name: { type: String, required: true },
-  type: { type: String, enum: ['text', 'textarea', 'image', 'imageList', 'url', 'projects', 'social'], required: true },
+  type: { type: String, enum: ['text', 'textarea', 'image', 'imageList', 'url', 'projects', 'social','skills'], required: true },
   label: { type: String, required: true },
   required: { type: Boolean, default: false },
-  max: Number, // For lists or image limits
-  // For `image` type fields, store Cloudinary data
-  image: imageSchema, // Single image field for `image` type
-  projects: [projectSchema], // Array of projects for `projects` type
-  social: socialSchema, // Social links for `social` type
-  images: [imageSchema], // Array of images for `imageList` type
+  max: Number, 
+
+  image: imageSchema, 
+  projects: [projectSchema],
+  social: socialSchema, 
+  images: [imageSchema], 
+
+  skills: {
+    type: [skillSchema], 
+    default: [],
+  },
+  show_skills_level : {
+    type : Boolean,
+    default : true
+  } , 
+
 }, { _id: false });
 
 // Preview Image Schema for templates
