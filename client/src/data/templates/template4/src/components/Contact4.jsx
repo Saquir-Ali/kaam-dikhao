@@ -1,14 +1,19 @@
 import { motion } from "framer-motion";
-import { FiGithub, FiLinkedin, FiMail, FiTwitter } from "react-icons/fi";
-// import { FiMail, FiGithub, FiLinkedin, FiTwitter } from "react-icons/fi";
+import * as FiIcons from "react-icons/fi"; // Dynamic icon import
+import { FaLink } from "react-icons/fa"; // Fallback icon
+
+const platformIconMap = {
+  github: FiIcons.FiGithub,
+  linkedin: FiIcons.FiLinkedin,
+  twitter: FiIcons.FiTwitter,
+  email: FiIcons.FiMail,
+};
 
 const Contact4 = ({ social }) => {
-  const socialIcons = [
-    { icon: <FiGithub />, href: social.github, label: "GitHub" },
-    { icon: <FiLinkedin />, href: social.linkedin, label: "LinkedIn" },
-    { icon: <FiTwitter />, href: social.twitter, label: "Twitter" },
-    { icon: <FiMail />, href: `mailto:${social.email}`, label: "Email" },
-  ];
+  const renderIcon = (platform) => {
+    const key = platform.toLowerCase().trim();
+    return platformIconMap[key] || FaLink; // Return the icon or fallback icon
+  };
 
   return (
     <section id="contact" className="py-20 bg-gray-950">
@@ -37,7 +42,7 @@ const Contact4 = ({ social }) => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <FiMail className="mr-2" />
+              <FiIcons.FiMail className="mr-2" />
               Send Me A Message
             </motion.a>
           </div>
@@ -47,19 +52,24 @@ const Contact4 = ({ social }) => {
               Connect <span className="text-cyan-400">With Me</span>
             </h4>
             <div className="grid grid-cols-2 gap-4">
-              {socialIcons.map((item, i) => (
-                <motion.a
-                  key={i}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-3 p-4 bg-gray-900 rounded-lg border border-gray-800 hover:border-cyan-400/50 transition-colors"
-                  whileHover={{ y: -5 }}
-                >
-                  <span className="text-cyan-400 text-xl">{item.icon}</span>
-                  <span className="font-mono text-sm">{item.label}</span>
-                </motion.a>
-              ))}
+              {social.map((item, index) => {
+                const Icon = renderIcon(item.platform); // Dynamically choose icon
+                const href = item.platform.toLowerCase() === "email" ? `mailto:${item.url}` : item.url;
+
+                return (
+                  <motion.a
+                    key={index}
+                    href={href}
+                    target={item.platform === "email" ? "_self" : "_blank"}
+                    rel="noopener noreferrer"
+                    className="flex items-center space-x-3 p-4 bg-gray-900 rounded-lg border border-gray-800 hover:border-cyan-400/50 transition-colors"
+                    whileHover={{ y: -5 }}
+                  >
+                    <span className="text-cyan-400 text-xl">{<Icon />}</span>
+                    <span className="font-mono text-sm">{item.label}</span>
+                  </motion.a>
+                );
+              })}
             </div>
           </div>
         </motion.div>

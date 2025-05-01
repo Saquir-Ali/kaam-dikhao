@@ -71,9 +71,8 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
         return (
           <div key={field.name} className="mt-4">
             <SocialField
-              socialData={formData.social || {}} // Pass socialData
-              onChange={(updatedSocial) => onChange(field.name, updatedSocial)} // Pass onChange to update social fields
-              availableOptions={Object.keys(field.social || {})}
+              socialData={formData.social || []} // Pass socialData
+              onChange={(updatedSocial) => onChange(field.name, updatedSocial)} 
             />
           </div>
         );

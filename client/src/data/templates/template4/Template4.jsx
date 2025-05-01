@@ -73,12 +73,12 @@ const defaultData = {
       ],
     },
   ],
-  social: {
-    github: "https://github.com/alex",
-    linkedin: "https://linkedin.com/in/alex",
-    twitter: "https://twitter.com/alex",
-    email: "alex@example.com",
-  },
+  social : [
+    { platform: "github", url: "https://github.com/yourusername" },
+    { platform: "linkedin", url: "https://linkedin.com/in/yourusername" },
+    { platform: "email", url: "you@example.com" },
+    { platform: "twitter", url: "https://twitter.com/yourusername" },
+  ]
 };
 
 export default function Template4({ data = {} }) {

@@ -49,12 +49,12 @@ const defaultData = {
     },
     { role: "Web Developer", company: "Startup Hub", time: "2020-2022" },
   ],
-  social: {
-    github: "https://github.com/yourusername",
-    linkedin: "https://linkedin.com/in/yourusername",
-    email: "your.email@example.com",
-    // Add other social links if your data includes them
-  },
+  social: [
+    { platform: "github", url: "https://github.com/yourusername" },
+    { platform: "linkedin", url: "https://linkedin.com/in/yourusername" },
+    { platform: "email", url: "your.email@example.com" },
+  { platform: "twitter", url: "https://twitter.com/username" },
+  ],
 };
 
 export default function Template2({ data = {} }) {
