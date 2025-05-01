@@ -22,9 +22,13 @@ const projectSchema = new mongoose.Schema({
     type: String, // GitHub URL
     required: false
   },
-  liveUri: {
+  liveURI: {
     type: String, // Live URL
     required: false
+  },
+  tags :{
+    type : Array,
+    require:false
   },
   image: imageSchema, // Image for the project
 }, { _id: false });
