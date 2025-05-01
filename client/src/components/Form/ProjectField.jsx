@@ -130,6 +130,11 @@ export const ProjectField = ({ name, label, value, onChange, max }) => {
           + Add Project
         </button>
       )}
+      {value.length >= max && (
+        <p className="text-xs text-gray-500 mt-1">
+          Maximum of {max} projects reached.
+        </p>
+      )}
     </div>
   );
 };

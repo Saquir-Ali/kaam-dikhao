@@ -1,3 +1,4 @@
+import { ExperianceField } from "./ExperienceField";
 import { ProjectField } from "./ProjectField";
 import { SkillField } from "./SkillsField";
 import { SocialField } from "./SocialField";
@@ -86,6 +87,15 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
             onChange={(newValue) => onChange(field.name, newValue)}
           />
         );
+      case "experience" :
+        return (
+          <ExperianceField
+               key = {field.name}
+               value ={formData[field.name] || []}
+               max = {field.max}
+               onChange ={(newValue) => onChange(field.name , newValue)}
+          />
+        )
       default:
         return null;
     }
