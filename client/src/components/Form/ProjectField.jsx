@@ -9,7 +9,7 @@ export const ProjectField = ({ name, label, value, onChange, max }) => {
 
   const addProject = () => {
     if (value.length < max) {
-      onChange([...value, { title: "", description: "", github: "", liveUri: "" }]);
+      onChange([...value, { title: "", description: "", github: "", liveURI: "", tags: [] }]);
     }
   };
 
@@ -17,6 +17,29 @@ export const ProjectField = ({ name, label, value, onChange, max }) => {
     const updated = value.filter((_, i) => i !== index);
     onChange(updated);
   };
+
+  const handleTagInputChange = (index, tagValue) => {
+    const updated = [...value];
+    updated[index].newTag = tagValue;
+    onChange(updated);
+  };
+
+  const addTag = (index) => {
+    const updated = [...value];
+    const tag = updated[index].newTag?.trim();
+    if (tag && !updated[index].tags.includes(tag)) {
+      updated[index].tags.push(tag);
+    }
+    updated[index].newTag = "";
+    onChange(updated);
+  };
+
+  const removeTag = (projectIndex, tagIndex) => {
+    const updated = [...value];
+    updated[projectIndex].tags.splice(tagIndex, 1);
+    onChange(updated);
+  };
+
 
   return (
     <div className="space-y-3">
@@ -45,10 +68,50 @@ export const ProjectField = ({ name, label, value, onChange, max }) => {
           <input
             type="text"
             placeholder="Live Site URL"
-            value={project.liveUri}
-            onChange={(e) => handleChange(idx, "liveUri", e.target.value)}
+            value={project.liveURI}
+            onChange={(e) => handleChange(idx, "liveURI", e.target.value)}
             className="w-full border rounded px-2 py-1"
           />
+
+          {/* Tag input and list */}
+          <div>
+            <label className="block text-sm font-medium">Tags</label>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                placeholder="Add a tag"
+                value={project.newTag || ""}
+                onChange={(e) => handleTagInputChange(idx, e.target.value)}
+                className="flex-1 border rounded px-2 py-1"
+              />
+              <button
+                type="button"
+                onClick={() => addTag(idx)}
+                className="text-sm text-blue-600 hover:underline"
+              >
+                + Add Tag
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-2 mt-2">
+              {(project.tags || []).map((tag, tagIdx) => (
+                <span
+                  key={tagIdx}
+                  className="inline-flex items-center bg-gray-200 px-2 py-1 rounded-full text-sm"
+                >
+                  {tag}
+                  <button
+                    type="button"
+                    onClick={() => removeTag(idx, tagIdx)}
+                    className="ml-1 text-red-500 hover:text-red-700"
+                  >
+                    &times;
+                  </button>
+                </span>
+              ))}
+            </div>
+          </div>
+
+
           <button
             type="button"
             onClick={() => removeProject(idx)}
