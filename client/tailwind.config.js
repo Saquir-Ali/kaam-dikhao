@@ -7,7 +7,6 @@ export default {
   ],
   theme: {
     colors: {
-      // Ensure these colors are defined
       blue: {
         600: "rgb(37, 99, 235)",
         700: "rgb(29, 78, 216)",
@@ -19,7 +18,11 @@ export default {
       },
       white: "rgb(255, 255, 255)",
     },
-    extend: {},
+    extend: {
+      opacity: {
+        30: "0.3",
+      },
+    },
   },
   plugins: [],
 };
