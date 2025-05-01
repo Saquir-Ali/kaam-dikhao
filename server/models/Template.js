@@ -68,35 +68,21 @@ const skillSchema = new mongoose.Schema({
 
 // Social Links Schema
 const socialSchema = new mongoose.Schema({
-  github: {
-    type: String,
-    required: false,
-    default: ''
-  },
-  linkedin: {
-    type: String,
-    required: false,
-    default: ''
-  },
-  email: {
-    type: String,
-    required: false,
-    default: ''
-  },
-  // Add other social fields here as needed
+  platform: { type: String, required: true }, // e.g., "LinkedIn", "GitHub"
+  url: { type: String, required: true },
 }, { _id: false });
 
 // Field Schema for dynamic form fields
 const fieldSchema = new mongoose.Schema({
   name: { type: String, required: true },
-  type: { type: String, enum: ['text', 'textarea', 'image', 'imageList', 'url', 'projects', 'social','skills', 'experiance'], required: true },
+  type: { type: String, enum: ['text', 'textarea', 'image', 'imageList', 'url', 'projects', 'social','skills', 'experience'], required: true },
   label: { type: String, required: true },
   required: { type: Boolean, default: false },
   max: Number, 
 
   image: imageSchema, 
   projects: [projectSchema],
-  social: socialSchema, 
+  social: [socialSchema], 
   images: [imageSchema], 
 
   skills: {
@@ -108,7 +94,7 @@ const fieldSchema = new mongoose.Schema({
     default : true
   } , 
 
-  experiance :{
+  experience :{
     type : [experianceSchema],
     default :[]
   },
