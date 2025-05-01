@@ -8,6 +8,25 @@ const imageSchema = new mongoose.Schema({
   height: Number,     // Image height
 }, { _id: false });
 
+const experianceSchema = new mongoose.Schema({
+  role :{
+    type : String ,
+    require : true , 
+  },
+  company :{
+    type : String ,
+    require : true ,
+  },
+  time:{
+    type : String ,
+    require : true ,
+  },
+  achievements :{
+    type : Array,
+    require : true
+  }
+}, {_id : false});
+
 // Project Schema to store projects
 const projectSchema = new mongoose.Schema({
   title: {
@@ -70,7 +89,7 @@ const socialSchema = new mongoose.Schema({
 // Field Schema for dynamic form fields
 const fieldSchema = new mongoose.Schema({
   name: { type: String, required: true },
-  type: { type: String, enum: ['text', 'textarea', 'image', 'imageList', 'url', 'projects', 'social','skills'], required: true },
+  type: { type: String, enum: ['text', 'textarea', 'image', 'imageList', 'url', 'projects', 'social','skills', 'experiance'], required: true },
   label: { type: String, required: true },
   required: { type: Boolean, default: false },
   max: Number, 
@@ -88,6 +107,15 @@ const fieldSchema = new mongoose.Schema({
     type : Boolean,
     default : true
   } , 
+
+  experiance :{
+    type : [experianceSchema],
+    default :[]
+  },
+  show_experiance_achievements : {
+    type : Boolean,
+    default : true
+  }, 
 
 }, { _id: false });
 
