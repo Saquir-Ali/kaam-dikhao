@@ -1,0 +1,31 @@
+@layer components {
+  .how-card {
+    backdrop-filter: blur(var(--blur-md));
+    background: rgba(17, 24, 39, 0.5);
+    border: 1px solid rgba(31, 41, 55, 0.8);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+  .how-card:hover {
+    box-shadow: 0 4px 12px rgba(34, 211, 238, 0.3);
+  }
+  .step-number {
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+  }
+  .step-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+  }
+  .step-text {
+    font-size: 0.875rem;
+    color: #d1d5db;
+  }
+}

@@ -1,15 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  plugins: [react()],
-  css: {
-    postcss: "./postcss.config.js",
-  },
+  plugins: [react(), tailwindcss()],
   server: {
-    allowedHosts: ['c558-106-76-93-195.ngrok-free.app'],
-    host: '0.0.0.0',  // Expose the server to all network interfaces
-    port: 5173,        // Ensure it uses the correct port
+    allowedHosts: ["c558-106-76-93-195.ngrok-free.app"],
+    host: "0.0.0.0", // Expose the server to all network interfaces
+    port: 5173, // Ensure it uses the correct port
     // proxy: {
     //   '/api': {
     //     target: 'http://192.168.137.68:5000',  // Your backend server URL

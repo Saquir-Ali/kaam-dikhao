@@ -1,0 +1,36 @@
+@layer components {
+  .footer {
+    background: rgba(17, 24, 39, 0.8); /* Replaces bg-gray-950/80 */
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(17, 24, 39, 0.5);
+    padding: 3rem 1.5rem;
+  }
+  .footer-container {
+    @apply max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left;
+  }
+  .footer-brand {
+    @apply text-2xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-blue-500 bg-clip-text text-transparent mb-3;
+  }
+  .footer-description {
+    @apply text-gray-200 text-sm leading-relaxed;
+  }
+  .footer-section-title {
+    @apply text-white font-medium text-lg mb-4;
+  }
+  .footer-links {
+    @apply space-y-2.5;
+  }
+  .footer-link {
+    @apply text-gray-200 hover:text-cyan-400 transition-colors duration-200 text-sm;
+  }
+  .footer-copyright {
+    @apply text-center text-xs text-gray-400 mt-10;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

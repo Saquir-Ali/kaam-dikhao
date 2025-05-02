@@ -5,8 +5,7 @@ import {
   checkLogin,
   logoutUser,
 } from "../../../features/authentication/authActions";
-import "../../index.css";
-
+import "../../styles/index.css";
 export default function Navbar() {
   const dispatch = useDispatch();
   const user = useSelector((state) => state.auth.user);

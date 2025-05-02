@@ -1,0 +1,42 @@
+@layer components {
+  .template-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15),
+      inset 0 0 10px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+  }
+  .template-card:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2),
+      inset 0 0 15px rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+  }
+  .glass-btn-preview {
+    @apply px-4 py-2 text-white text-sm font-medium rounded-md transition-all duration-300;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  .glass-btn-preview:hover {
+    background: rgba(34, 211, 238, 0.1);
+    border-color: rgba(34, 211, 238, 0.3);
+    box-shadow: 0 4px 12px rgba(34, 211, 238, 0.2);
+  }
+  .glass-btn-create {
+    @apply px-4 py-2 text-white text-sm font-medium rounded-md transition-all duration-300;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  .glass-btn-create:hover {
+    background: rgba(34, 211, 238, 0.15);
+    border-color: rgba(34, 211, 238, 0.4);
+    box-shadow: 0 4px 12px rgba(34, 211, 238, 0.3);
+  }
+}

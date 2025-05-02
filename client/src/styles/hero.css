@@ -1,0 +1,35 @@
+@layer components {
+  /* Hero Section - Sci-fi aesthetic */
+  .hero-section {
+    @apply min-h-screen bg-transparent flex flex-col md:flex-row items-center justify-between px-8 md:px-20 py-16 relative;
+  }
+
+  .hero-text {
+    @apply max-w-lg;
+  }
+
+  .hero-heading {
+    @apply text-4xl md:text-6xl font-extrabold text-transparent leading-tight mb-4;
+  }
+
+  .hero-subtext {
+    @apply text-lg text-gray-200 mb-6;
+  }
+
+  .hero-btn {
+    @apply flex items-center justify-center gap-2 px-8 py-4 text-white text-lg rounded-xl backdrop-blur-md border border-cyan-400/40 shadow-lg transition-all duration-300 hover:shadow-cyan-400/50;
+    background: linear-gradient(
+      to right,
+      rgba(34, 211, 238, 0.3),
+      rgba(59, 130, 246, 0.3)
+    );
+  }
+
+  .hero-btn:hover {
+    background: linear-gradient(
+      to right,
+      rgba(34, 211, 238, 0.4),
+      rgba(59, 130, 246, 0.4)
+    );
+  }
+}

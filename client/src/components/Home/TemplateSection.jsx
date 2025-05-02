@@ -8,20 +8,23 @@ const TemplateSection = ({ loading, error, data }) => {
   const isMobile = useMediaQuery({ maxWidth: 768 });
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.15 } },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.2, delayChildren: 0.3 },
+    },
   };
 
   const cardVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 },
+    hidden: { opacity: 0, y: 30, scale: 0.95 },
+    visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5 } },
   };
 
   return (
     <section className="py-16 px-4 sm:px-6 lg:px-8 bg-transparent">
       <h2 className="text-4xl font-bold text-center text-white mb-12">
         Discover Your{" "}
-        <span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-blue-500 bg-clip-text text-transparent">
-          Neon Style
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-100 to-gray-300">
+          Perfect Style
         </span>
       </h2>
       {loading ? (
@@ -32,7 +35,7 @@ const TemplateSection = ({ loading, error, data }) => {
         <p className="text-center text-red-500">Error: {error}</p>
       ) : (
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
           variants={isMobile ? {} : containerVariants}
           initial={isMobile ? {} : "hidden"}
           whileInView={isMobile ? {} : "visible"}
@@ -51,9 +54,14 @@ const TemplateSection = ({ loading, error, data }) => {
       )}
       <div className="text-center mt-12">
         <Link to="/templates">
-          <button className="template-btn px-6 py-3 text-lg backdrop-blur-md text-white rounded-md border border-cyan-400/40 shadow-lg transition-all duration-300 hover:shadow-cyan-400/50">
+          <motion.button
+            className="glass-btn-create px-6 py-3 text-lg text-white rounded-md shadow-lg transition-all duration-300"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            aria-label="Explore all templates"
+          >
             Explore All Templates
-          </button>
+          </motion.button>
         </Link>
       </div>
     </section>

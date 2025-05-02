@@ -7,6 +7,8 @@ const HeroSection = lazy(() => import("../components/Home/HeroSection"));
 const TemplateSection = lazy(() =>
   import("../components/Home/TemplateSection")
 );
+const Testimonials = lazy(() => import("../components/Home/Testimonials"));
+const Features = lazy(() => import("../components/Home/Features"));
 const HowItWorks = lazy(() => import("../components/Home/HowItWorks"));
 const Navbar = lazy(() => import("../components/Common/Navbar"));
 const Footer = lazy(() => import("../components/Common/Footer"));
@@ -17,7 +19,7 @@ const GlowEffect = lazy(() =>
   import("../data/templates/template4/src/components/GlowEffect")
 );
 
-import "../index.css";
+import "../styles/index.css";
 
 export default function Home() {
   const dispatch = useDispatch();
@@ -35,8 +37,15 @@ export default function Home() {
         <Navbar />
         <div className="relative z-10">
           <HeroSection />
+          <div className="divider-bar" />
           <TemplateSection loading={loading} error={error} data={all} />
+          <div className="divider-bar" />
+          <Testimonials />
+          <div className="divider-bar" />
+          <Features />
+          <div className="divider-bar" />
           <HowItWorks />
+          {/* <div className="divider-bar" /> */}
           <Footer />
         </div>
       </Suspense>

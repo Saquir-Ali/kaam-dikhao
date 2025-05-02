@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "./navbar.css";
+@import "./hero.css";
+@import "./template.css";
+@import "./testimonials.css";
+@import "./features.css";
+@import "./how.css";
+@import "./footer.css";
+@import "./global.css";
