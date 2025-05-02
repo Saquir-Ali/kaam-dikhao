@@ -9,7 +9,7 @@ const platformIconMap = {
   email: FiIcons.FiMail,
 };
 
-const Contact4 = ({ social }) => {
+const Contact4 = ({ social , email} ) => {
   const renderIcon = (platform) => {
     const key = platform.toLowerCase().trim();
     return platformIconMap[key] || FaLink; // Return the icon or fallback icon
@@ -37,7 +37,7 @@ const Contact4 = ({ social }) => {
             </p>
 
             <motion.a
-              href={`mailto:${social.email}`}
+              href={`mailto:${email}`}
               className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-cyan-600 to-purple-600 text-white rounded hover:opacity-90 transition-opacity font-mono"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}

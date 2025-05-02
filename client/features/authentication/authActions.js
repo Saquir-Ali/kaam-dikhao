@@ -6,7 +6,7 @@ export const loginUser = createAsyncThunk(
   async ({ email, password }, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        "http://192.168.30.68:5000/api/auth/login",
+        "http://localhost:5000/api/auth/login",
         { email, password },
         { withCredentials: true }
       );
@@ -22,7 +22,7 @@ export const registerUser = createAsyncThunk(
   async ({ username, email, password }, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        "http://192.168.30.68:5000/api/auth/signup",
+        "http://localhost:5000/api/auth/signup",
         { username, email, password },
         { withCredentials: true }
       );
@@ -41,7 +41,7 @@ export const checkLogin = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const response = await axios.get(
-        "http://192.168.30.68:5000/api/auth/me",
+        "http://localhost:5000/api/auth/me",
         {
           withCredentials: true,
         }
@@ -57,7 +57,7 @@ export const logoutUser = createAsyncThunk(
   "auth/logout",
   async (_, { rejectWithValue }) => {
     try {
-      await axios.get("http://192.168.30.68:5000/api/auth/logout", {
+      await axios.get("http://localhost:5000/api/auth/logout", {
         withCredentials: true,
       });
       return true;

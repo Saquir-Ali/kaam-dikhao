@@ -25,14 +25,14 @@ const defaultData = {
       title: "CodeCollab",
       description: "Real-time collaborative code editor with video chat",
       tags: ["React", "Node.js", "WebRTC"],
-      link: "#",
+      liveURI: "#",
       github: "#",
     },
     {
       title: "DevDashboard",
       description: "Personalized developer productivity dashboard",
       tags: ["TypeScript", "Next.js", "Tailwind"],
-      link: "#",
+      liveURI: "#",
       github: "#",
     },
   ],
@@ -82,6 +82,7 @@ export default function Template3({ data = {} }) {
       <CodeBackground3 />
       <Header3
         name={finalData.fullName}
+        social= {finalData.social}
         darkMode={darkMode}
         toggleDarkMode={() => setDarkMode(!darkMode)}
       />
