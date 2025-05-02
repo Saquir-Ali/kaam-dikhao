@@ -24,7 +24,7 @@ export default function App() {
         <Route path="/template2" element={<Template2 />} />
         <Route path="/template3" element={<Template3 />} />
         <Route path="/template4" element={<Template4 />} />
-        <Route path="/templates" element={<Templates/>} />
+        <Route path="/templates" element={<Templates />} />
       </Routes>
       <ToastContainer position="bottom-right" />
     </Router>

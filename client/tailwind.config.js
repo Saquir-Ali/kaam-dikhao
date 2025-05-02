@@ -8,18 +8,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        blue: {
-          600: "rgb(37, 99, 235)",
-          700: "rgb(29, 78, 216)",
-        },
-        gray: {
-          50: "rgb(249, 250, 251)",
-          600: "rgb(75, 85, 99)",
-          900: "rgb(17, 24, 39)",
-        },
-        white: "rgb(255, 255, 255)",
+        primary: "#00FFFF", // Cyan
+        secondary: "#A0AEC0", // Grey
+        background: "#0D1117", // Dark background
       },
     },
+    plugins: [],
   },
-  plugins: [],
 };

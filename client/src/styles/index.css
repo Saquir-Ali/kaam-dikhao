@@ -1,9 +1,14 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
 @import "tailwindcss";
 @import "./navbar.css";
 @import "./hero.css";
-@import "./template.css";
+@import "./showcase.css";
 @import "./testimonials.css";
 @import "./features.css";
-@import "./how.css";
+@import "./faq.css";
+@import "./cta.css";
 @import "./footer.css";
 @import "./global.css";

@@ -3,18 +3,14 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchAllTemplate } from "../../features/template/templateActions";
 
 // Lazy-loaded components
-const HeroSection = lazy(() => import("../components/Home/HeroSection"));
-const TemplateSection = lazy(() =>
-  import("../components/Home/TemplateSection")
-);
+const Hero = lazy(() => import("../components/Home/Hero"));
+const Showcase = lazy(() => import("../components/Home/Showcase"));
 const Testimonials = lazy(() => import("../components/Home/Testimonials"));
 const Features = lazy(() => import("../components/Home/Features"));
-const HowItWorks = lazy(() => import("../components/Home/HowItWorks"));
+const FAQ = lazy(() => import("../components/Home/FAQ"));
+const CTA = lazy(() => import("../components/Home/CTA"));
 const Navbar = lazy(() => import("../components/Common/Navbar"));
 const Footer = lazy(() => import("../components/Common/Footer"));
-const ParticleBackground = lazy(() =>
-  import("../data/templates/template4/src/components/Particlebackground")
-);
 const GlowEffect = lazy(() =>
   import("../data/templates/template4/src/components/GlowEffect")
 );
@@ -30,24 +26,19 @@ export default function Home() {
   }, [dispatch]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-purple-950 to-blue-950 text-white overflow-hidden dark">
+    <div className="min-h-screen text-white overflow-hidden dark font-inter bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
       <Suspense fallback={<div className="bg-gray-950 h-screen"></div>}>
-        <ParticleBackground />
-        <GlowEffect />
         <Navbar />
         <div className="relative z-10">
-          <HeroSection />
-          <div className="divider-bar" />
-          <TemplateSection loading={loading} error={error} data={all} />
-          <div className="divider-bar" />
-          <Testimonials />
-          <div className="divider-bar" />
+          <Hero />
+          <Showcase loading={loading} error={error} data={all} />
           <Features />
-          <div className="divider-bar" />
-          <HowItWorks />
-          {/* <div className="divider-bar" /> */}
+          <Testimonials />
+          <FAQ />
+          <CTA />
           <Footer />
         </div>
+        <GlowEffect />
       </Suspense>
     </div>
   );

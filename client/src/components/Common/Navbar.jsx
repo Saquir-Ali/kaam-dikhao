@@ -6,6 +6,7 @@ import {
   logoutUser,
 } from "../../../features/authentication/authActions";
 import "../../styles/index.css";
+
 export default function Navbar() {
   const dispatch = useDispatch();
   const user = useSelector((state) => state.auth.user);
@@ -31,15 +32,15 @@ export default function Navbar() {
 
   const handleLogout = () => {
     dispatch(logoutUser());
-    //Logout reducer ki jarurat nai hai baad mai dekh te hai isko
-    logout;
   };
 
   return (
-    <nav className="navbar">
+    <nav className="navbar fixed top-0 left-0 w-full z-50">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Logo */}
-        <h1 className="navbar-logo">Kaam Dikhao</h1>
+        <Link to="/" className="navbar-logo" aria-label="Kaam Dikhao Home">
+          Kaam Dikhao
+        </Link>
 
         {/* Status Message */}
         <div className="navbar-status-container">
@@ -51,7 +52,11 @@ export default function Navbar() {
         {/* Authentication Buttons */}
         <div className="navbar-buttons">
           {user ? (
-            <button className="navbar-button-outline" onClick={handleLogout}>
+            <button
+              className="navbar-button-outline"
+              onClick={handleLogout}
+              aria-label="Log out"
+            >
               Logout
             </button>
           ) : (
@@ -60,7 +65,9 @@ export default function Navbar() {
                 <button className="navbar-button">Sign Up</button>
               </Link> */}
               <Link to="/login">
-                <button className="navbar-button-outline">Log In</button>
+                <button className="navbar-button-outline" aria-label="Log in">
+                  Log In
+                </button>
               </Link>
             </>
           )}
