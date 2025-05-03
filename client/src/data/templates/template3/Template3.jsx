@@ -11,7 +11,7 @@ const defaultData = {
   fullName: "Dev Singh",
   title: "Full Stack Developer",
   bio: "Building scalable web applications with modern technologies. Passionate about clean code and intuitive UX.",
-  email: "dev@example.com",
+  email: "dev@gmail.com",
   skills: [
     { name: "React", level: 90 },
     { name: "Node.js", level: 85 },
@@ -96,7 +96,7 @@ export default function Template3({ data = {} }) {
         <Projects3 projects={finalData.projects} />
         <Experience3 experience={finalData.experience} />
       </main>
-      <Footer3 social={finalData.social} />
+      <Footer3 social={finalData.social} email={finalData.email} />
     </div>
   );
 }

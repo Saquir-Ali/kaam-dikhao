@@ -82,11 +82,14 @@ export default function Create() {
   if (!templateId) return <p className="p-4">Invalid or missing template ID.</p>;
   if (loading) return <p className="p-4">Loading template...</p>;
   if (error) return <p className="p-4 text-red-600">Error: {error}</p>;
-
   return (
     <div className="flex w-full h-screen">
-      <FormSection formData={formData} onChange={handleChange} />
-      <div className="w-2/3 p-4">
+      {/* Left Form Section (30% width) */}
+      <div className="w-1/3 h-full bg-white border-r border-gray-200 p-6 overflow-y-auto">
+        <FormSection formData={formData} onChange={handleChange} />
+      </div>
+      {/* Right Portfolio Preview Section (70% width) */}
+      <div className="w-2/3 h-full overflow-y-auto p-4 bg-gray-50">
         <PreviewSection Component={Component} data={formData} />
       </div>
     </div>
