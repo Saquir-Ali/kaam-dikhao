@@ -60,7 +60,7 @@ export default function Navbar() {
               {/* <Link to="/signup">
                 <button className="navbar-button">Sign Up</button>
               </Link> */}
-              <Link to="/login">
+              <Link to="/auth/login">
                 <button className="navbar-button-outline">Log In</button>
               </Link>
             </>
