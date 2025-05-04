@@ -27,8 +27,7 @@ const ForgotPasswordForm = () => {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
-
+    <>
       {/* Form Card */}
       <div className="relative z-10 w-full max-w-md">
         <div className="backdrop-blur-lg bg-white/5 rounded-2xl shadow-2xl overflow-hidden border border-white/10 transform transition-all duration-500 hover:shadow-cyan-500/20">
@@ -55,9 +54,8 @@ const ForgotPasswordForm = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className={`w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/30 transform hover:-translate-y-0.5 ${
-                  isLoading ? "opacity-80 cursor-not-allowed" : ""
-                }`}
+                className={`w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/30 transform hover:-translate-y-0.5 ${isLoading ? "opacity-80 cursor-not-allowed" : ""
+                  }`}
               >
                 {isLoading ? (
                   <span className="flex items-center justify-center">
@@ -101,7 +99,7 @@ const ForgotPasswordForm = () => {
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 
