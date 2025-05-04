@@ -17,7 +17,7 @@ const GlowEffect = lazy(() =>
   import("../data/templates/template4/src/components/GlowEffect")
 );
 
-import "../index.css";
+// import "../index.css";
 
 export default function Home() {
   const dispatch = useDispatch();
