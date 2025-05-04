@@ -5,6 +5,8 @@ import { useDispatch } from "react-redux"
 import { toast } from "react-toastify";
 import AuthInput from "../Common/AuthInput";
 import LoadingSpinner from "../Common/LoadingSpinner";
+import { useNavigate } from "react-router-dom";
+
 
 const LoginForm = () => {
   const dispatch = useDispatch();
@@ -13,6 +15,8 @@ const LoginForm = () => {
     email: "",
     password: "",
   });
+  const navigate = useNavigate();
+
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -30,6 +34,7 @@ const LoginForm = () => {
       }
 
       toast.success("Login successful!");
+      navigate("/");
     } catch (error) {
       toast.error(error.message || "An error occurred during login");
     } finally {
