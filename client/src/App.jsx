@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
+import PurchasedTemplatesDashboard from "./pages/PurchasedTemplatesDashboards";
 
 // Lazy load components
 const Home = lazy(() => import("./pages/Home"));
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/templates" element={<Templates />} />
           {/* All auth-related forms handled here */}
           <Route path="/auth/*" element={<AuthPage />} />
+          <Route path="/dashboard/templates" element={<PurchasedTemplatesDashboard />} />
         </Routes>
         <ToastContainer position="bottom-right" />
       </Suspense>
