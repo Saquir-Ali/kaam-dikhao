@@ -27,6 +27,12 @@ const userSchema = new mongoose.Schema({
       type: String,
     }
   ],
+  templateSubmissions: [
+    {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'TemplateSubmission',
+    }
+  ],
   profile: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Profile',

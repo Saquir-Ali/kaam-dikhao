@@ -31,86 +31,114 @@ exports.submitTemplate = async (req, res) => {
         const fieldValues = req.body;
         const userId = req.user._id;
         const { id: templateId } = req.params;
-
-        const template = await Template.findOne({templateId:templateId});
+        // Step 1: Find the template by its ID
+        const template = await Template.findOne({ templateId: templateId });
         if (!template) return res.status(404).json({ error: "Template not found" });
 
+        // Step 2: Check if the user purchased the template
         const user = await User.findById(userId);
         if (!user.purchasedTemplates.includes(templateId)) {
           return res.status(403).json({ message: 'Template not purchased' });
         }
 
+        // Step 3: Prevent duplicate submissions for the same template
         const existing = await TemplateSubmission.findOne({
             userId,
             templateId
         });
-
         if (existing) {
-            return res.status(400).json({ message: 'You already submitted this template.' });
+          return res.status(400).json({ message: 'You already submitted this template.' });
         }
 
-        const now = new Date();
-        const subscriptionEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
-        const errors = [];
-
-        template.fields.forEach((field) => {
-            const value = fieldValues[field.name];
-
-            if (field.required && (value === undefined || value === "")) {
-                errors.push(`${field.label} is required`);
-            }
-
-            if (field.type === "imageList" || field.type === "list") {
-                if (!Array.isArray(value)) {
-                    errors.push(`${field.label} must be an array`);
-                } else if (field.max && value.length > field.max) {
-                    errors.push(`${field.label} allows max ${field.max} items`);
-                }
-            }
-
-            if (field.type === "image" && typeof value !== "string") {
-                errors.push(`${field.label} must be an image URL`);
-            }
-
-            // Add more validation logic here as needed
-        });
-
-        if (errors.length > 0) {
-            return res.status(400).json({ errors });
+    // Step 4: Validate and normalize field values
+    const now = new Date();
+    const subscriptionEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000); // 30 days
+    const errors = [];
+    const typesToParse = ["list", "imageList", "object"];
+    template.fields.forEach((field) => {
+      let value = fieldValues[field.name];
+    
+      // Log the original type and value for debugging
+      console.log(`Before parsing: ${field.name} =`, value, typeof value);
+    
+      // Try parsing only if string and expected to be object/array
+      const shouldParse = ["list", "imageList", "object"].includes(field.type);
+      if (typeof value === 'string' && shouldParse) {
+        try {
+          const parsed = JSON.parse(value);
+          fieldValues[field.name] = parsed; // ✅ Assign parsed value back
+          value = parsed;
+        } catch (err) {
+          console.warn(`Failed to parse field "${field.name}" as JSON:`, err.message);
+          errors.push(`${field.label} must be valid JSON`);
         }
+      }
+    
+      // Validation logic
+      if (field.required && (value === undefined || value === "")) {
+        errors.push(`${field.label} is required`);
+      }
+    
+      if ((field.type === "imageList" || field.type === "list") && !Array.isArray(value)) {
+        errors.push(`${field.label} must be an array`);
+      }
+    
+      if ((field.type === "imageList" || field.type === "list") && field.max && Array.isArray(value) && value.length > field.max) {
+        errors.push(`${field.label} allows max ${field.max} items`);
+      }
+    
+      if (field.type === "image" && typeof value !== "string") {
+        errors.push(`${field.label} must be an image URL`);
+      }
+    
+      console.log(`After parsing: ${field.name} =`, fieldValues[field.name], typeof fieldValues[field.name]);
+    });
+    
 
-        // Smart URI generation
-        let customURI = req.body.customURI;
-        if (!customURI) {
-            const user = req.user;
-            const username = user.username || user.email.split('@')[0];
-            const randomSuffix = Math.random().toString(36).substring(2, 6);
-            customURI = `${username}-${templateId.slice(-4)}-${randomSuffix}`;
-        }
-
-        // Ensure uniqueness
-        let existingURI = await TemplateSubmission.findOne({ customURI });
-        while (existingURI) {
-            customURI += '-' + Math.random().toString(36).substring(2, 4);
-            existingURI = await TemplateSubmission.findOne({ customURI });
-        }
-        const submission = new TemplateSubmission({
-            userId,
-            templateId,
-            fieldValues,
-            customURI,
-            subscriptionEnd
-        });
-
-        const saved = await submission.save();
-        res.status(201).json({
-            message: "Your portfolio is created!",
-            data: saved
-        });
-    } catch (err) {
-        console.error("Submit Error", err);
-        res.status(500).json({ error: "Error submitting template" });
+    if (errors.length > 0) {
+      return res.status(400).json({ errors });
     }
+
+    // Step 5: Generate a unique custom URI
+    let customURI = req.body.customURI;
+    if (!customURI) {
+      const username = user.username || user.email.split('@')[0];
+      const randomSuffix = Math.random().toString(36).substring(2, 6);
+      customURI = `${username}-${templateId.slice(-4)}-${randomSuffix}`;
+    }
+
+    // Ensure customURI is unique
+    let existingURI = await TemplateSubmission.findOne({ customURI });
+    while (existingURI) {
+      customURI += '-' + Math.random().toString(36).substring(2, 4);
+      existingURI = await TemplateSubmission.findOne({ customURI });
+    }
+
+    // Step 6: Create and save the new submission
+    const submission = new TemplateSubmission({
+      userId,
+      templateId,
+      fieldValues,
+      customURI,
+      subscriptionEnd
+    });
+
+    const saved = await submission.save();
+
+    // Step 7: Add submission ID to user's templateSubmissions array
+    user.templateSubmissions.push(saved._id);
+    await user.save();
+
+    // Step 8: Respond to client
+    res.status(201).json({
+      message: "Your portfolio is created!",
+      data: saved
+    });
+
+  } catch (err) {
+    console.error("Submit Error", err);
+    res.status(500).json({ error: "Error submitting template" });
+  }
 };
 
 
