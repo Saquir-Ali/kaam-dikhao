@@ -6,22 +6,21 @@ import { getCurrentUser } from "../../../features/user/userAction";
 import { DynamicFormFields } from "./DynamicFormFields";
 import { getUserSubmissions } from "../../../features/submission/submissionActions";
 import { useGeneratedUri } from "../../../hooks/useGeneratedUri";
+import { parseSubmissionFieldValues } from "../../../utils/parseFieldValues.js";
 
 export default function FormSection({ formData, onChange }) {
-  const dispatch = useDispatch();
-
+  const dispatch = useDispatch(); 
   // Directly access necessary parts from the Redux state
   const { user, template, submission } = useSelector((state) => ({
     user: state.user.user,
     template: state.template.current,
     submission: state.submission
   }));
-
   const { userSubmissions, loading } = submission;
   const isPurchased = user?.purchasedTemplates?.includes(template?.templateId);
   const { handleBuy } = useRazorpayPayment(template, user);
   const { handleSubmit } = useFormSubmission();
-
+  const userSubmittedValues = parseSubmissionFieldValues(userSubmissions, template?.templateId);
   // Fetch current user and user submissions on mount
   useEffect(() => {
     dispatch(getCurrentUser());
@@ -48,13 +47,11 @@ export default function FormSection({ formData, onChange }) {
   if (!template || !template.fields) {
     return <div className="w-[30%] p-6 bg-white border-r">Loading form...</div>;
   }
-
   return (
     <div className="p-6 bg-white shadow-md border-r border-gray-200 h-full overflow-y-auto">
       <h2 className="text-xl font-semibold text-gray-800 mb-6">Edit Portfolio</h2>
       <form noValidate onSubmit={handleFormSubmit} className="space-y-5">
-        <DynamicFormFields fields={template.fields} formData={formData} onChange={onChange} />
-        
+        <DynamicFormFields fields={template.fields} formData={{...userSubmittedValues, ...formData}} onChange={onChange}/>
         <button
           type="submit"
           className="w-full px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition"

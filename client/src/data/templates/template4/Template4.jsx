@@ -8,6 +8,8 @@ import Experience4 from "./src/components/Experience4";
 import Contact4 from "./src/components/Contact4";
 import Footer4 from "./src/components/Footer4";
 import Skills4 from "./src/components/Skills4";
+import { useSelector } from "react-redux";
+import { getParsedSubmissionFieldValues } from "../../../../utils/parseFieldValues.js";
 
 const defaultData = {
   fullName: "Alex Carter",
@@ -83,7 +85,9 @@ const defaultData = {
 
 export default function Template4({ data = {} }) {
   const [activeSection, setActiveSection] = useState("home");
-  const finalData = { ...defaultData, ...data };
+  const user = useSelector((state) => state.user.user);
+  const parsedFieldValues = getParsedSubmissionFieldValues(user, "4");
+  const finalData = { ...defaultData, ...parsedFieldValues, ...data };
 
   useEffect(() => {
     const handleScroll = () => {
