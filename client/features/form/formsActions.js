@@ -2,6 +2,8 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
+const API_BASE = "http://localhost:5000/api/templates";
+
 export const submitForm = createAsyncThunk(
   "form/submit",
   async ({ templateId, formData }, { rejectWithValue }) => {
@@ -21,7 +23,7 @@ export const submitForm = createAsyncThunk(
       }
 
       const response = await axios.post(
-        `http://localhost:5000/api/templates/${templateId}/submit`,
+        `${API_BASE}/${templateId}/submit`,
         dataToSubmit,
         {
           headers: {
