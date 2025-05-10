@@ -1,0 +1,38 @@
+@layer components {
+  .hero-btn {
+    @apply relative overflow-hidden text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 px-12 py-5 rounded-xl text-xl font-semibold transition-all duration-500 shadow-xl;
+    box-shadow: 0 4px 30px rgba(34, 211, 238, 0.4);
+  }
+
+  .hero-btn:hover {
+    @apply shadow-cyan-500/50;
+    transform: translateY(-2px);
+  }
+
+  .hero-btn-glow {
+    @apply absolute inset-0 bg-gradient-to-r from-cyan-400/30 via-blue-400/20 to-purple-400/10 opacity-0;
+    filter: blur(20px);
+    transition: opacity 0.5s ease;
+    z-index: 0;
+  }
+
+  .hero-btn:hover .hero-btn-glow {
+    opacity: 1;
+  }
+
+  .feature-badge {
+    @apply inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-gray-800/60 text-gray-200 border border-gray-700 transition-all duration-300;
+  }
+
+  .feature-badge:hover {
+    @apply border-cyan-400/40 shadow-cyan-500/20;
+  }
+
+  .trust-badge {
+    @apply inline-flex items-center bg-white/5 backdrop-blur-md rounded-full py-3 px-6 text-cyan-300 font-medium text-sm border border-gray-700/50 shadow-lg;
+  }
+
+  .user-avatar {
+    @apply w-8 h-8 rounded-full border-2 border-gray-800;
+  }
+}

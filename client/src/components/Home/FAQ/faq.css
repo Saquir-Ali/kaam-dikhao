@@ -1,0 +1,31 @@
+@layer components {
+  .faq-card {
+    @apply relative rounded-xl overflow-hidden p-0.5 bg-gradient-to-br from-cyan-500/20 via-blue-500/10 to-sky-500/10 shadow-xl;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .faq-card:hover {
+    @apply shadow-cyan-500/20;
+    transform: translateY(-4px);
+  }
+
+  .faq-card-inner {
+    @apply h-full bg-gradient-to-br from-gray-900 to-gray-800/90 rounded-xl backdrop-blur-sm border border-gray-800/50;
+  }
+
+  .faq-question {
+    @apply text-lg font-bold text-white;
+  }
+
+  .faq-answer {
+    @apply text-gray-300;
+  }
+
+  .faq-cta {
+    @apply inline-block px-8 py-3 text-lg font-semibold rounded-xl bg-gradient-to-r from-cyan-600/90 to-blue-600/90 text-white transition-all duration-300 shadow-md;
+  }
+
+  .faq-cta:hover {
+    @apply from-cyan-500 to-blue-500 shadow-cyan-500/30;
+  }
+}

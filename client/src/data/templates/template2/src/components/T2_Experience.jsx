@@ -4,28 +4,45 @@ import React from "react";
 const T2_Experience = ({ experience = [] }) => (
   <section
     id="experience"
-    className="py-20 bg-gradient-to-br from-gray-50 to-cyan-50"
+    className="py-24 bg-gradient-to-b from-gray-50 to-white"
   >
-    {" "}
-    {/* Light gradient bg */}
-    <div className="max-w-4xl mx-auto px-4">
-      <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">
-        Career Journey
-      </h2>
-      <div className="relative border-l-2 border-cyan-300 ml-4 space-y-10">
-        {" "}
+    <div className="max-w-6xl mx-auto px-4">
+      <div className="text-center mb-16">
+        <h2 className="text-4xl font-bold text-gray-900 mb-4">
+          Work Experience
+        </h2>
+        <div className="w-20 h-1 bg-blue-600 mx-auto"></div>
+      </div>
+
+      <div className="relative">
         {/* Timeline line */}
-        {experience.map((job, i) => (
-          <div key={i} className="relative pl-8">
-            {/* Timeline Dot */}
-            <div className="absolute -left-[calc(0.5rem+1px)] top-1 w-4 h-4 bg-cyan-500 rounded-full border-2 border-white"></div>
-            <h3 className="text-xl font-bold text-gray-800">{job.role}</h3>
-            <p className="text-cyan-700 font-semibold">{job.company}</p>
-            <p className="text-sm text-gray-500 mb-2">{job.time}</p>
-            {/* Optional: Add job.description if available in your data */}
-            {/* <p className="text-gray-600">{job.description || 'Key responsibilities and achievements.'}</p> */}
-          </div>
-        ))}
+        <div className="absolute left-8 h-full w-0.5 bg-blue-200 transform -translate-x-1/2"></div>
+
+        <div className="space-y-12">
+          {experience.map((job, i) => (
+            <div key={i} className="relative pl-16">
+              {/* Timeline Dot */}
+              <div className="absolute left-8 top-1 w-5 h-5 bg-blue-600 rounded-full border-4 border-white transform -translate-x-1/2 shadow-md"></div>
+
+              <div className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-100">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2">
+                  <h3 className="text-xl font-bold text-gray-800">
+                    {job.role}
+                  </h3>
+                  <span className="text-sm text-blue-600 font-medium">
+                    {job.time}
+                  </span>
+                </div>
+                <p className="text-blue-700 font-medium mb-3">{job.company}</p>
+                {job.description && (
+                  <p className="text-gray-600 leading-relaxed">
+                    {job.description}
+                  </p>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>

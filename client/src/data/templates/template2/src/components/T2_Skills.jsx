@@ -1,26 +1,23 @@
 import React from "react";
-import { FaCheckCircle } from "react-icons/fa"; // Example icon
+import { FaCheckCircle } from "react-icons/fa";
 
 const T2_Skills = ({ skills = [] }) => (
-  <section
-    id="skills"
-    className="py-20 bg-gradient-to-br from-gray-50 to-blue-50"
-  >
-    {" "}
-    {/* Light gradient bg */}
-    <div className="max-w-5xl mx-auto px-4">
-      <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">
-        Core Competencies
-      </h2>
-      <div className="flex flex-wrap justify-center gap-4">
+  <section id="skills" className="py-24 bg-gradient-to-b from-white to-gray-50">
+    <div className="max-w-6xl mx-auto px-4">
+      <div className="text-center mb-16">
+        <h2 className="text-4xl font-bold text-gray-900 mb-4">My Skills</h2>
+        <div className="w-20 h-1 bg-blue-600 mx-auto"></div>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
         {skills.map((skill, i) => (
-          <span
+          <div
             key={i}
-            className="flex items-center bg-white text-cyan-700 px-5 py-2 rounded-lg shadow-md text-md font-medium border border-cyan-200"
+            className="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-200 flex items-center"
           >
-            <FaCheckCircle className="mr-2 text-cyan-500" />
-            {skill.name}
-          </span>
+            <FaCheckCircle className="mr-3 text-blue-500 flex-shrink-0" />
+            <span className="text-gray-800 font-medium">{skill.name}</span>
+          </div>
         ))}
       </div>
     </div>
