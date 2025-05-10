@@ -9,7 +9,7 @@ const platformIconMap = {
   email: FiIcons.FiMail,
 };
 
-const Footer3 = ({ social = [], resumeUrl = "#" }) => {
+const Footer3 = ({ social = [], resumeUrl = "#" , email}) => {
   const renderIcon = (platform) => {
     const key = platform.toLowerCase().trim();
     return platformIconMap[key] || FaLink;
@@ -36,7 +36,7 @@ const Footer3 = ({ social = [], resumeUrl = "#" }) => {
               you!
             </p>
 
-            {social.find((s) => s.platform.toLowerCase() === "email") && (
+            {(email.toLowerCase() === "email") && (
               <motion.a
                 href={`mailto:${
                   social.find((s) => s.platform.toLowerCase() === "email").url

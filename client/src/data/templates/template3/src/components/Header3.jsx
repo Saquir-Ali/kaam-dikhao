@@ -8,6 +8,7 @@ const Header3 = ({ name, social }) => {
     { name: "Projects", href: "#projects" },
     { name: "Experience", href: "#experience" },
   ];
+  const githubUrl = social.find(item => item.platform.toLowerCase() === "github")?.url;
 
   return (
     <header className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-sm">
@@ -34,7 +35,7 @@ const Header3 = ({ name, social }) => {
 
         <div className="flex items-center space-x-4">
           <a
-            href={social?.github}
+            href={githubUrl}
             className="p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
             aria-label="GitHub"
           >

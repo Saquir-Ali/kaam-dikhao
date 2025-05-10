@@ -1,12 +1,13 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
+const API_BASE = "http://localhost:5000/api/auth";
 export const loginUser = createAsyncThunk(
   "auth/login",
   async ({ email, password }, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        "http://192.168.30.68:5000/api/auth/login",
+        `${API_BASE}/login`,
         { email, password },
         { withCredentials: true }
       );
@@ -22,7 +23,7 @@ export const registerUser = createAsyncThunk(
   async ({ username, email, password }, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        "http://192.168.30.68:5000/api/auth/signup",
+        `${API_BASE}/signup`,
         { username, email, password },
         { withCredentials: true }
       );
@@ -41,7 +42,7 @@ export const checkLogin = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const response = await axios.get(
-        "http://192.168.30.68:5000/api/auth/me",
+        `${API_BASE}/me`,
         {
           withCredentials: true,
         }
@@ -57,12 +58,47 @@ export const logoutUser = createAsyncThunk(
   "auth/logout",
   async (_, { rejectWithValue }) => {
     try {
-      await axios.get("http://192.168.30.68:5000/api/auth/logout", {
+      await axios.get(`${API_BASE}/logout`, {
         withCredentials: true,
       });
       return true;
     } catch (error) {
       return rejectWithValue("Logout failed");
+    }
+  }
+);
+
+// API Base URL
+
+// Existing login, register, checkLogin, logout actions...
+export const forgotPassword = createAsyncThunk(
+  "auth/forgotPassword",
+  async ({ email }, { rejectWithValue }) => {
+    try {
+      const response = await axios.post(`${API_BASE}/forgot-password`, { email });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message || "Password reset request failed"
+      );
+    }
+  }
+);
+
+// 🔒 Reset Password
+export const resetPassword = createAsyncThunk(
+  "auth/resetPassword",
+  async ({ token, password }, { rejectWithValue }) => {
+    try {
+      const response = await axios.post(
+        `${API_BASE}/reset-password/${token}`,
+        { password }
+      );
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message || "Password reset failed"
+      );
     }
   }
 );

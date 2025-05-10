@@ -1,5 +1,7 @@
 const User = require('../models/Users');
 const generateToken = require('../utils/generateToken');
+const sendEmail = require('../utils/sendEmail');
+const crypto = require('crypto');
 
 exports.login = async (req, res) => {
   try {
@@ -101,3 +103,51 @@ exports.logout = (req, res) => {
 exports.checkLogin = (req, res) => {
   res.json({ user: req.user });
 }
+exports.forgotPassword = async (req, res) => {
+  const { email } = req.body;
+
+  const user = await User.findOne({ email });
+  if (!user) return res.status(404).json({ message: 'User not found' });
+
+  const resetToken = await user.generateResetPasswordToken();
+  await user.save();
+  const resetUrl = `http://localhost:5173/api/auth/reset-password/${resetToken}`;
+  console.log('Reset token:', resetToken); 
+  const message = `Reset your password by clicking the link: \n\n ${resetUrl}`;
+
+  try {
+    await sendEmail({
+      to: user.email,
+      subject: 'Password Reset',
+      text: message,
+    });
+
+    res.status(200).json({ message: 'Reset link sent to email' });
+  } catch (err) {
+    user.resetPasswordToken = undefined;
+    user.resetPasswordExpires = undefined;
+    await user.save();
+    res.status(500).json({ message: 'Email could not be sent' });
+  }
+};
+
+
+// POST /api/auth/reset-password/:token
+exports.resetPassword = async (req, res) => {
+  const hashedToken = crypto.createHash('sha256').update(req.params.token).digest('hex');
+
+  const user = await User.findOne({
+    resetPasswordToken: hashedToken,
+    resetPasswordExpires: { $gt: Date.now() },
+  });
+
+  if (!user) return res.status(400).json({ message: 'Token invalid or expired' });
+
+  user.password = req.body.password;
+  user.resetPasswordToken = undefined;
+  user.resetPasswordExpires = undefined;
+
+  await user.save();
+
+  res.status(200).json({ message: 'Password reset successfully' });
+};

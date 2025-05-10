@@ -123,7 +123,7 @@ export default function Template4({ data = {} }) {
         <Skills4 skills={finalData.skills} />
         <Projects4 projects={finalData.projects} />
         <Experience4 experience={finalData.experience} />
-        <Contact4 social={finalData.social} />
+        <Contact4 social={finalData.social} email = {finalData.email} />
       </main>
 
       <Footer4 social={finalData.social} />

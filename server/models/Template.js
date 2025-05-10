@@ -1,111 +1,49 @@
 const mongoose = require('mongoose');
 
-// Image Schema for file uploads
+// Image Schema
 const imageSchema = new mongoose.Schema({
-  secure_url: String, // URL of the uploaded image
-  public_id: String,  // Cloudinary public ID for the image
-  width: Number,      // Image width
-  height: Number,     // Image height
+  secure_url: String,
+  public_id: String,
+  width: Number,
+  height: Number,
 }, { _id: false });
 
-const experianceSchema = new mongoose.Schema({
-  role :{
-    type : String ,
-    require : true , 
-  },
-  company :{
-    type : String ,
-    require : true ,
-  },
-  time:{
-    type : String ,
-    require : true ,
-  },
-  achievements :{
-    type : Array,
-    require : true
-  }
-}, {_id : false});
+// Experience Schema
+const experienceSchema = new mongoose.Schema({
+  role: { type: String, required: true },
+  company: { type: String, required: true },
+  time: { type: String, required: true },
+  achievements: { type: [String], required: true },
+}, { _id: false });
 
-// Project Schema to store projects
+// Project Schema
 const projectSchema = new mongoose.Schema({
-  title: {
-    type: String,
-    required: true
-  },
-  description: {
-    type: String,
-    required: true
-  },
-  github: {
-    type: String, // GitHub URL
-    required: false
-  },
-  liveURI: {
-    type: String, // Live URL
-    required: false
-  },
-  tags :{
-    type : Array,
-    require:false
-  },
-  image: imageSchema, // Image for the project
+  title: { type: String, required: true },
+  description: { type: String, required: true },
+  github: String,
+  liveURI: String,
+  tags: [String],
+  image: imageSchema,
 }, { _id: false });
 
-//Skill Schema to store Schema 
+// Skill Schema
 const skillSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
-  },
+  name: { type: String, required: true },
   level: {
     type: Number,
     required: true,
     min: 0,
     max: 100,
   },
-}, { _id: false }); // prevent Mongoose from adding an `_id` to each skill
+}, { _id: false });
 
-// Social Links Schema
+// Social Schema
 const socialSchema = new mongoose.Schema({
-  platform: { type: String, required: true }, // e.g., "LinkedIn", "GitHub"
+  platform: { type: String, required: true },
   url: { type: String, required: true },
 }, { _id: false });
 
-// Field Schema for dynamic form fields
-const fieldSchema = new mongoose.Schema({
-  name: { type: String, required: true },
-  type: { type: String, enum: ['text', 'textarea', 'image', 'imageList', 'url', 'projects', 'social','skills', 'experience'], required: true },
-  label: { type: String, required: true },
-  required: { type: Boolean, default: false },
-  max: Number, 
-
-  image: imageSchema, 
-  projects: [projectSchema],
-  social: [socialSchema], 
-  images: [imageSchema], 
-
-  skills: {
-    type: [skillSchema], 
-    default: [],
-  },
-  show_skills_level : {
-    type : Boolean,
-    default : true
-  } , 
-
-  experience :{
-    type : [experianceSchema],
-    default :[]
-  },
-  show_experiance_achievements : {
-    type : Boolean,
-    default : true
-  }, 
-
-}, { _id: false });
-
-// Preview Image Schema for templates
+// Preview Image Schema
 const previewImageSchema = new mongoose.Schema({
   secure_url: String,
   public_id: String,
@@ -113,19 +51,46 @@ const previewImageSchema = new mongoose.Schema({
   height: Number,
 }, { _id: false });
 
-// Template Schema for the entire template
-const templateSchema = new mongoose.Schema({
-  templateId: {
+// 🔑 Unified Field Schema
+const fieldSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  type: {
     type: String,
+    enum: [
+      'text',
+      'textarea',
+      'image',
+      'imageList',
+      'url',
+      'projects',
+      'social',
+      'skills',
+      'experience'
+    ],
     required: true,
-    unique: true,
   },
+  label: { type: String, required: true },
+  required: { type: Boolean, default: false },
+  max: Number,
+
+  // 🔧 Dynamic content
+  value: mongoose.Schema.Types.Mixed,
+
+  config: {
+    type: mongoose.Schema.Types.Mixed, // Optional, type-specific config
+    default: {},
+  }
+}, { _id: false });
+
+// 📦 Template Schema
+const templateSchema = new mongoose.Schema({
+  templateId: { type: String, required: true, unique: true },
   name: String,
   description: String,
   category: String,
   price: Number,
   previewUrl: previewImageSchema,
-  fields: [fieldSchema] // Array of fields for the template
+  fields: [fieldSchema],
 }, { timestamps: true });
 
 module.exports = mongoose.model('Template', templateSchema);

@@ -16,8 +16,6 @@ const Footer = lazy(() => import("../components/Common/Footer/Footer.jsx"));
 const GlowEffect = lazy(() =>
   import("../data/templates/template4/src/components/GlowEffect")
 );
-
-import "../styles/index.css";
 import Loader from "../components/Common/Loader/Loader";
 
 export default function Home() {

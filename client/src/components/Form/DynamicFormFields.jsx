@@ -6,7 +6,10 @@ import { SocialField } from "./SocialField";
 export const DynamicFormFields = ({ fields, formData, onChange }) => {
   const baseInputStyles =
     "mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500";
+
   const renderField = (field, index) => {
+    const config = field.config || {};
+
     const handleInputChange = (e) => {
       const { name, value, files, type } = e.target;
       if (type === "file") {
@@ -16,6 +19,7 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
         onChange(name, value);
       }
     };
+
     switch (field.type) {
       case "text":
       case "url":
@@ -31,6 +35,7 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
             className={baseInputStyles}
           />
         );
+
       case "textarea":
         return (
           <textarea
@@ -43,6 +48,7 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
             className={baseInputStyles}
           />
         );
+
       case "image":
       case "imageList":
         return (
@@ -56,23 +62,28 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
             className="mt-1 w-full text-sm"
           />
         );
-      case 'projects':
+      case "projects":
         return (
           <ProjectField
             key={field.name}
             name={field.name}
             label={field.label}
             value={formData[field.name] || []}
-            max={field.max}
+            max={config.max || 5}
+            showGithub={config.showGithub !== false}
+            showLiveURI={config.showLiveURI !== false}
+            showTags={config.showTags!== false}
             onChange={(newValue) => onChange(field.name, newValue)}
           />
         );
-      case 'social':
+
+      case "social":
         return (
           <div key={field.name} className="mt-4">
             <SocialField
-              socialData={formData.social || []} // Pass socialData
-              onChange={(updatedSocial) => onChange(field.name, updatedSocial)} 
+              socialData={formData[field.name] || []}
+              max={config.max || 6}
+              onChange={(updatedSocial) => onChange(field.name, updatedSocial)}
             />
           </div>
         );
@@ -81,20 +92,22 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
           <SkillField
             key={field.name}
             value={formData[field.name] || []}
-            showLevel={field.show_skills_level !== false}
-            max={field.max}
+            showLevel={config.showLevel !== false}
+            max={config.max || 10}
             onChange={(newValue) => onChange(field.name, newValue)}
           />
         );
-      case "experience" :
+
+      case "experience":
         return (
           <ExperianceField
-               key = {field.name}
-               value ={formData[field.name] || []}
-               max = {field.max}
-               onChange ={(newValue) => onChange(field.name , newValue)}
+            key={field.name}
+            value={formData[field.name] || []}
+            max={config.max || 6}
+            showAchievements={config.showAchievements !== false}
+            onChange={(newValue) => onChange(field.name, newValue)}
           />
-        )
+        );
       default:
         return null;
     }

@@ -50,7 +50,7 @@ export default function FormSection({ formData, onChange }) {
   }
 
   return (
-    <div className="w-[30%] p-6 bg-white shadow-md border-r border-gray-200 h-full overflow-y-auto">
+    <div className="p-6 bg-white shadow-md border-r border-gray-200 h-full overflow-y-auto">
       <h2 className="text-xl font-semibold text-gray-800 mb-6">Edit Portfolio</h2>
       <form noValidate onSubmit={handleFormSubmit} className="space-y-5">
         <DynamicFormFields fields={template.fields} formData={formData} onChange={onChange} />

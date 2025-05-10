@@ -11,7 +11,7 @@ const defaultData = {
   fullName: "Dev Singh",
   title: "Full Stack Developer",
   bio: "Building scalable web applications with modern technologies. Passionate about clean code and intuitive UX.",
-  email: "dev@example.com",
+  email: "dev@gmail.com",
   skills: [
     { name: "React", level: 90 },
     { name: "Node.js", level: 85 },
@@ -25,14 +25,14 @@ const defaultData = {
       title: "CodeCollab",
       description: "Real-time collaborative code editor with video chat",
       tags: ["React", "Node.js", "WebRTC"],
-      link: "#",
+      liveURI: "#",
       github: "#",
     },
     {
       title: "DevDashboard",
       description: "Personalized developer productivity dashboard",
       tags: ["TypeScript", "Next.js", "Tailwind"],
-      link: "#",
+      liveURI: "#",
       github: "#",
     },
   ],
@@ -82,6 +82,7 @@ export default function Template3({ data = {} }) {
       <CodeBackground3 />
       <Header3
         name={finalData.fullName}
+        social= {finalData.social}
         darkMode={darkMode}
         toggleDarkMode={() => setDarkMode(!darkMode)}
       />
@@ -95,7 +96,7 @@ export default function Template3({ data = {} }) {
         <Projects3 projects={finalData.projects} />
         <Experience3 experience={finalData.experience} />
       </main>
-      <Footer3 social={finalData.social} />
+      <Footer3 social={finalData.social} email={finalData.email} />
     </div>
   );
 }

@@ -67,9 +67,7 @@
 
 
 
-import React from "react";
-
-export const SocialField = ({ socialData = [], onChange }) => {
+export const SocialField = ({ socialData = [], onChange, max = 4 }) => {
   const handleChange = (index, key, value) => {
     const updated = [...socialData];
     updated[index] = { ...updated[index], [key]: value };
@@ -77,6 +75,7 @@ export const SocialField = ({ socialData = [], onChange }) => {
   };
 
   const addSocial = () => {
+    if (socialData.length >= max) return;
     onChange([...socialData, { platform: "", url: "" }]);
   };
 
@@ -112,13 +111,22 @@ export const SocialField = ({ socialData = [], onChange }) => {
           </button>
         </div>
       ))}
-      <button
-        type="button"
-        onClick={addSocial}
-        className="text-blue-600 text-sm hover:underline mt-2"
-      >
-        + Add Social Link
-      </button>
+
+      {socialData.length < max && (
+        <button
+          type="button"
+          onClick={addSocial}
+          className="text-blue-600 text-sm hover:underline mt-2"
+        >
+          + Add Social Link
+        </button>
+      )}
+
+      {socialData.length >= max && (
+        <p className="text-xs text-gray-500 mt-1">
+          Maximum of {max} social links reached.
+        </p>
+      )}
     </div>
   );
 };
