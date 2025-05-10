@@ -2,11 +2,13 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
+const API_BASE = "http://localhost:5000/api/payment";
+
 export const createRazorpayOrder = createAsyncThunk(
   "payment/createOrder",
   async ({ amount, templateId }, thunkAPI) => {
     try {
-      const response = await axios.post("http://localhost:5000/api/payment/create-order", {
+      const response = await axios.post(`${API_BASE}/create-order`, {
         amount,
         templateId,
       }, {withCredentials: true,});
@@ -22,7 +24,7 @@ export const verifyRazorpayPayment = createAsyncThunk(
   async (paymentData, thunkAPI) => {
     try {
      console.log(paymentData)
-      const response = await axios.post("http://localhost:5000/api/payment/verify-payment", paymentData , {withCredentials: true,});
+      const response = await axios.post(`${API_BASE}/verify-payment`, paymentData , {withCredentials: true,});
       return response.data;
     } catch (err) {
       return thunkAPI.rejectWithValue(err.response?.data || err.message);
