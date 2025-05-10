@@ -1,29 +1,40 @@
 // File: client/src/data/templates/template2/src/components/T2_Hero.jsx
 import React from "react";
+import profileImage from "../../../../../assets/template1-profile-pic.png"; // Adjust path as needed
 
 const T2_Hero = ({ name, title, bio }) => (
-  <section id="about" className="py-24 bg-white">
-    <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+  <section
+    id="about"
+    className="py-24 bg-gradient-to-br from-blue-50 to-gray-50"
+  >
+    <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
       {/* Text Content */}
       <div className="text-left">
-        <h1 className="text-5xl font-bold text-gray-800 mb-3">{name}</h1>
-        <h2 className="text-2xl text-cyan-600 font-semibold mb-5">{title}</h2>
-        <p className="text-lg text-gray-600 leading-relaxed">{bio}</p>
+        <h1 className="text-5xl font-bold text-gray-900 mb-3 tracking-tight">
+          {name}
+        </h1>
+        <h2 className="text-2xl text-blue-600 font-medium mb-5">{title}</h2>
+        <p className="text-lg text-gray-700 leading-relaxed mb-8">{bio}</p>
         {/* Optional Button */}
         <div className="mt-6">
           <a
             href="#contact"
-            className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded transition duration-300"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition duration-300 shadow-md hover:shadow-lg"
           >
             Get In Touch
           </a>
         </div>
       </div>
-      {/* Image Placeholder - Replace with an actual image component if needed */}
+      {/* Profile Image */}
       <div className="flex justify-center items-center">
-        {/* You can place an <img /> tag here or a more complex image component */}
-        <div className="w-64 h-64 md:w-80 md:h-80 bg-gradient-to-br from-cyan-100 to-blue-200 rounded-full flex items-center justify-center shadow-xl">
-          <span className="text-gray-500 text-xl italic">Your Image Here</span>
+        <div className="relative w-72 h-72">
+          <div className="absolute inset-0 bg-gradient-to-tr from-blue-100 to-blue-200 rounded-full shadow-2xl transform rotate-3"></div>
+          <div className="absolute inset-0 bg-gradient-to-tr from-blue-400 to-blue-600 rounded-full shadow-2xl transform -rotate-3"></div>
+          <img
+            src={profileImage}
+            alt={name}
+            className="absolute inset-0 w-full h-full rounded-full object-cover border-4 border-white shadow-lg"
+          />
         </div>
       </div>
     </div>

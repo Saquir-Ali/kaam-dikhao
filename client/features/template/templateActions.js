@@ -35,9 +35,7 @@ export const fetchTemplateBySlug = createAsyncThunk(
   "template/fetchBySlug",
   async (slug, thunkAPI) => {
     try {
-      const res = await fetch(
-        `${API_BASE}/u/${slug}`
-      );
+      const res = await fetch(`${API_BASE}/u/${slug}`);
       const json = await res.json();
       return json;
     } catch (error) {

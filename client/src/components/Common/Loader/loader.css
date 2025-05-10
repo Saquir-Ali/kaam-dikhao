@@ -1,0 +1,25 @@
+@layer components {
+  .loader-container {
+    @apply flex items-center justify-center;
+  }
+
+  .loader-brand {
+    @apply text-3xl font-extrabold bg-gradient-to-r from-cyan-400 via-blue-400 to-sky-500 bg-clip-text text-transparent relative;
+  }
+
+  .loader-brand-glow {
+    @apply absolute inset-0 rounded-full bg-cyan-400 blur-xl opacity-20;
+  }
+
+  .loader-dots-container {
+    @apply flex items-center justify-center gap-3;
+  }
+
+  .loader-dot {
+    @apply w-3 h-3 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500;
+  }
+
+  .loader-text {
+    @apply text-gray-400 text-sm mt-4;
+  }
+}

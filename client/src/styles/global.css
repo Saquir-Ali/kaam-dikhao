@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --accent-color: #00f5d4;
+    --accent-rgb: 0, 245, 212;
+    --accent-glow: rgba(0, 245, 212, 0.5);
+  }
+  body {
+    background: #0f172a;
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(255, 255, 255, 0.1) 1px,
+      transparent 0
+    );
+    background-size: 40px 40px;
+  }
+}
+
+@layer utilities {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+    opacity: 0.8;
+  }
+  input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent-glow);
+  }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-text-fill-color: white !important;
+    -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+  .divider-bar {
+    height: 2px;
+    background: rgba(var(--accent-rgb), 0.5);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 10px var(--accent-glow);
+    margin: 2rem auto;
+    max-width: 80%;
+    border-radius: 1px;
+    animation: fadeIn 1s ease-in;
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

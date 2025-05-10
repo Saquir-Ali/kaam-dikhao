@@ -14,7 +14,11 @@ const AuthPage = lazy(() => import("./pages/AuthPage"));
 export default function App() {
   return (
     <Router>
-      <Suspense fallback={<div className="text-white text-center mt-10">Loading...</div>}>
+      <Suspense
+        fallback={
+          <div className="text-white text-center mt-10">Loading...</div>
+        }
+      >
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/create" element={<Create />} />
