@@ -1,46 +1,3 @@
-// import React, { useEffect, useState, Suspense } from "react";
-// import { data, useLocation } from "react-router-dom";
-// import { templateMap } from "../config/templateConfig";
-// import FormSection from "../components/Form/FormSection";
-// import PreviewSection from "../components/Template/PreviewSection";
-// import { useDispatch, useSelector } from "react-redux";
-// import { fetchTemplateById } from "../../features/template/templateActions";
-
-// export default function Create() {
-//   const query = new URLSearchParams(useLocation().search);
-//   const templateId = query.get("template");
-
-//   const dispatch = useDispatch();
-//   const { current: templateData, loading, error } = useSelector((state) => state.template);
-
-//   const [Component, setComponent] = useState(null);
-//   const [formData, setFormData] = useState({});
-
-//   useEffect(() => {
-//     const selected = templateMap[templateId];
-//     if (selected) {
-//       selected.import().then((mod) => setComponent(() => mod.default));
-//       dispatch(fetchTemplateById(templateId));
-//     } else {
-//       setComponent(null);
-//     }
-//   }, [templateId]);
-//   const handleChange = (fieldName, value) => {
-//     setFormData((prev) => ({ ...prev, [fieldName]: value }));
-//   };
-
-//   return(
-//     <div className="flex w-full h-screen">
-//       {loading && <p>Loading template...</p>}
-//       {error && <p>Error: {error}</p>}
-//       <FormSection formData={formData} onChange={handleChange}/>
-//       <div className="w-2/3 p-4">
-//       <PreviewSection Component={Component} data={formData} />
-//       </div>
-//     </div>
-//   );
-// }
-
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -49,14 +6,18 @@ import { templateMap } from "../config/templateConfig";
 import FormSection from "../components/Form/FormSection";
 import PreviewSection from "../components/Template/PreviewSection";
 import { fetchTemplateById } from "../../features/template/templateActions";
+import { parseSubmissionFieldValues } from "../../utils/parseFieldValues.js";
 
 export default function Create() {
+  const dispatch = useDispatch();
   const query = new URLSearchParams(useLocation().search);
   const templateId = query.get("template");
 
-  const dispatch = useDispatch();
-  const { current: templateData, loading, error } = useSelector((state) => state.template);
-
+  const { template, submission } = useSelector((state) => state);
+  const { current: templateData, loading, error } = template;
+  
+  const { userSubmissions } = submission;
+  const userSubmittedValues = parseSubmissionFieldValues(userSubmissions, templateId);
   const [Component, setComponent] = useState(null);
   const [formData, setFormData] = useState({});
 
@@ -90,7 +51,7 @@ export default function Create() {
       </div>
       {/* Right Portfolio Preview Section (70% width) */}
       <div className="w-2/3 h-full overflow-y-auto p-4 bg-gray-50">
-        <PreviewSection Component={Component} data={formData} />
+        <PreviewSection Component={Component} data={{...userSubmittedValues, ...formData}} />
       </div>
     </div>
   );

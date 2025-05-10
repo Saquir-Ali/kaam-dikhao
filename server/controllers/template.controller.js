@@ -25,92 +25,195 @@ exports.getTemplateById = async (req, res) => {
 // User will able to submit there information for particular template if user purchessed template 
 //==> purches logic is left
 exports.submitTemplate = async (req, res) => {
-    try {
+  try {
+    const fieldValues = req.body;
+    const userId = req.user._id;
+    const { id: templateId } = req.params;
+    // Step 1: Find the template by its ID
+    const template = await Template.findOne({ templateId: templateId });
+    if (!template) return res.status(404).json({ error: "Template not found" });
 
-        
-        const fieldValues = req.body;
-        const userId = req.user._id;
-        const { id: templateId } = req.params;
-
-        const template = await Template.findOne({templateId:templateId});
-        if (!template) return res.status(404).json({ error: "Template not found" });
-
-        const user = await User.findById(userId);
-        if (!user.purchasedTemplates.includes(templateId)) {
-          return res.status(403).json({ message: 'Template not purchased' });
-        }
-
-        const existing = await TemplateSubmission.findOne({
-            userId,
-            templateId
-        });
-
-        if (existing) {
-            return res.status(400).json({ message: 'You already submitted this template.' });
-        }
-
-        const now = new Date();
-        const subscriptionEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
-        const errors = [];
-
-        template.fields.forEach((field) => {
-            const value = fieldValues[field.name];
-
-            if (field.required && (value === undefined || value === "")) {
-                errors.push(`${field.label} is required`);
-            }
-
-            if (field.type === "imageList" || field.type === "list") {
-                if (!Array.isArray(value)) {
-                    errors.push(`${field.label} must be an array`);
-                } else if (field.max && value.length > field.max) {
-                    errors.push(`${field.label} allows max ${field.max} items`);
-                }
-            }
-
-            if (field.type === "image" && typeof value !== "string") {
-                errors.push(`${field.label} must be an image URL`);
-            }
-
-            // Add more validation logic here as needed
-        });
-
-        if (errors.length > 0) {
-            return res.status(400).json({ errors });
-        }
-
-        // Smart URI generation
-        let customURI = req.body.customURI;
-        if (!customURI) {
-            const user = req.user;
-            const username = user.username || user.email.split('@')[0];
-            const randomSuffix = Math.random().toString(36).substring(2, 6);
-            customURI = `${username}-${templateId.slice(-4)}-${randomSuffix}`;
-        }
-
-        // Ensure uniqueness
-        let existingURI = await TemplateSubmission.findOne({ customURI });
-        while (existingURI) {
-            customURI += '-' + Math.random().toString(36).substring(2, 4);
-            existingURI = await TemplateSubmission.findOne({ customURI });
-        }
-        const submission = new TemplateSubmission({
-            userId,
-            templateId,
-            fieldValues,
-            customURI,
-            subscriptionEnd
-        });
-
-        const saved = await submission.save();
-        res.status(201).json({
-            message: "Your portfolio is created!",
-            data: saved
-        });
-    } catch (err) {
-        console.error("Submit Error", err);
-        res.status(500).json({ error: "Error submitting template" });
+    // Step 2: Check if the user purchased the template
+    const user = await User.findById(userId);
+    if (!user.purchasedTemplates.includes(templateId)) {
+      return res.status(403).json({ message: 'Template not purchased' });
     }
+
+    // Step 3: Find existing submission for the user and template
+    let submission = await TemplateSubmission.findOne({
+      userId,
+      templateId
+    });
+
+    // If no existing submission, create a new one
+    if (!submission) {
+      return handleNewSubmission();
+    } else {
+      // Handle updating an existing submission
+      return await handleUpdateSubmission(submission, fieldValues, template, user);
+    }
+
+    // Function to handle creating a new submission
+    async function handleNewSubmission() {
+      const now = new Date();
+      const subscriptionEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000); // 30 days
+      const errors = [];
+      const typesToParse = ["list", "imageList", "object"];
+
+      // Validate and parse the new submission
+      template.fields.forEach((field) => {
+        let value = fieldValues[field.name];
+
+        // Parsing and validation logic (same as before)
+        validateAndParseField(field, value, fieldValues, errors);
+      });
+
+      if (errors.length > 0) {
+        return res.status(400).json({ errors });
+      }
+
+      let customURI = req.body.customURI;
+      if (!customURI) {
+        const username = user.username || user.email.split('@')[0];
+        const randomSuffix = Math.random().toString(36).substring(2, 6);
+        customURI = `${username}-${templateId.slice(-4)}-${randomSuffix}`;
+      }
+
+      // Ensure customURI is unique
+      let existingURI = await TemplateSubmission.findOne({ customURI });
+      while (existingURI) {
+        customURI += '-' + Math.random().toString(36).substring(2, 4);
+        existingURI = await TemplateSubmission.findOne({ customURI });
+      }
+
+      // Create and save the new submission
+      const newSubmission = new TemplateSubmission({
+        userId,
+        templateId,
+        fieldValues,
+        customURI,
+        subscriptionEnd
+      });
+
+      await newSubmission.save();
+
+      // Add submission ID to user's templateSubmissions array
+      user.templateSubmissions.push(newSubmission._id);
+      await user.save();
+
+      // Respond with the new submission
+      return res.status(201).json({
+        message: "Your portfolio is created!",
+        data: newSubmission
+      });
+    }
+
+    // Function to handle updating an existing submission
+    async function handleUpdateSubmission(submission, fieldValues, template, user) {
+      const now = new Date();
+      // const subscriptionEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000); // 30 days
+      const errors = [];
+    
+      // Keep the existing field values intact and update only the given fields
+      const updatedFieldValues = { ...submission.fieldValues };
+    
+      // Loop through template fields and update only those provided in the fieldValues
+      template.fields.forEach((field) => {
+        let value = fieldValues[field.name];
+    
+        // If the field is not provided, fallback to the previous submission's value
+        if (value === undefined || value === null) {
+          value = submission.fieldValues[field.name]; // Use the existing value from the submission
+        }
+    
+        // **Handling Parsing**: Try parsing the value only if it's a string and should be an array or object
+        if (typeof value === 'string' && ["list", "imageList", "object"].includes(field.type)) {
+          try {
+            const parsedValue = JSON.parse(value);
+            updatedFieldValues[field.name] = parsedValue; // Store parsed value
+          } catch (err) {
+            console.warn(`Failed to parse field "${field.name}" as JSON:`, err.message);
+            errors.push(`${field.label} must be valid JSON`);
+          }
+        } else {
+          // Otherwise, keep the value as is
+          updatedFieldValues[field.name] = value;
+        }
+    
+        // **Validation Logic**: Check for required fields, arrays, and types
+        if (field.required && (updatedFieldValues[field.name] === undefined || updatedFieldValues[field.name] === "")) {
+          errors.push(`${field.label} is required`);
+        }
+    
+        if ((field.type === "imageList" || field.type === "list") && !Array.isArray(updatedFieldValues[field.name])) {
+          errors.push(`${field.label} must be an array`);
+        }
+    
+        if ((field.type === "imageList" || field.type === "list") && field.max && Array.isArray(updatedFieldValues[field.name]) && updatedFieldValues[field.name].length > field.max) {
+          errors.push(`${field.label} allows max ${field.max} items`);
+        }
+    
+        if (field.type === "image" && typeof updatedFieldValues[field.name] !== "string") {
+          errors.push(`${field.label} must be an image URL`);
+        }
+      });
+    
+      // If there are validation errors, return them to the user
+      if (errors.length > 0) {
+        return res.status(400).json({ errors });
+      }
+    
+      // Only update the field values that changed and keep other fields (like customURI) the same
+      submission.fieldValues = updatedFieldValues;
+    
+      // Save the updated submission
+      const updatedSubmission = await submission.save();
+    
+      // Respond with the updated submission
+      return res.status(200).json({
+        message: "Your portfolio has been updated!",
+        data: updatedSubmission
+      });
+    }
+       
+    // Helper function for validation and parsing
+    function validateAndParseField(field, value, fieldValues, errors) {
+
+      // Try parsing only if string and expected to be object/array
+      const shouldParse = ["list", "imageList", "object"].includes(field.type);
+      if (typeof value === 'string' && shouldParse) {
+        try {
+          const parsed = JSON.parse(value);
+          fieldValues[field.name] = parsed; // ✅ Assign parsed value back
+          value = parsed;
+        } catch (err) {
+          console.warn(`Failed to parse field "${field.name}" as JSON:`, err.message);
+          errors.push(`${field.label} must be valid JSON`);
+        }
+      }
+
+      // Validation logic
+      if (field.required && (value === undefined || value === "")) {
+        errors.push(`${field.label} is required`);
+      }
+
+      if ((field.type === "imageList" || field.type === "list") && !Array.isArray(value)) {
+        errors.push(`${field.label} must be an array`);
+      }
+
+      if ((field.type === "imageList" || field.type === "list") && field.max && Array.isArray(value) && value.length > field.max) {
+        errors.push(`${field.label} allows max ${field.max} items`);
+      }
+
+      if (field.type === "image" && typeof value !== "string") {
+        errors.push(`${field.label} must be an image URL`);
+      }
+    }
+
+  } catch (err) {
+    console.error("Submit Error", err);
+    res.status(500).json({ error: "Error submitting template" });
+  }
 };
 
 
