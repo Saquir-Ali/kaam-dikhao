@@ -66,7 +66,7 @@ export default function Navbar() {
               </button>
             </>
           ) : (
-            <Link to="/login" aria-label="Login Page">
+            <Link to="/auth/login" aria-label="Login Page">
               <button className="navbar-button-outline">Log In</button>
             </Link>
           )}
