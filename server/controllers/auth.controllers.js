@@ -27,14 +27,11 @@ exports.login = async (req, res) => {
 
     // Generate JWT token from method on model
     const token = generateToken(user._id);
-
     // Cookie options
     const options = {
       httpOnly: true,
-      expires: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000), // 90 days
-      secure: false,
-      secure: process.env.NODE_ENV === 'production',
       sameSite: process.env.NODE_ENV === 'production' ? 'None' : 'Lax',
+      maxAge: 90 * 24 * 60 * 60 * 1000,
     };
 
     // Remove password from response
@@ -112,7 +109,6 @@ exports.forgotPassword = async (req, res) => {
   const resetToken = await user.generateResetPasswordToken();
   await user.save();
   const resetUrl = `http://localhost:5173/api/auth/reset-password/${resetToken}`;
-  console.log('Reset token:', resetToken); 
   const message = `Reset your password by clicking the link: \n\n ${resetUrl}`;
 
   try {

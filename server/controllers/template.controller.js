@@ -1,14 +1,15 @@
 const Template = require('../models/Template');
 const User = require('../models/Users');
 const TemplateSubmission = require('../models/TemplateSubmission');
+const Purchase = require('../models/Purchase');
 
 exports.getAllTemplates = async (req, res) => {
-    try {
-        const templates = await Template.find();
-        res.status(200).json(templates);
-    } catch (err) {
-        res.status(500).json({ error: 'Error fetching templates' });
-    }
+  try {
+    const templates = await Template.find();
+    res.status(200).json(templates);
+  } catch (err) {
+    res.status(500).json({ error: 'Error fetching templates' });
+  }
 };
 
 exports.getTemplateById = async (req, res) => {
@@ -113,19 +114,18 @@ exports.submitTemplate = async (req, res) => {
       const now = new Date();
       // const subscriptionEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000); // 30 days
       const errors = [];
-    
+
       // Keep the existing field values intact and update only the given fields
       const updatedFieldValues = { ...submission.fieldValues };
-    
       // Loop through template fields and update only those provided in the fieldValues
       template.fields.forEach((field) => {
         let value = fieldValues[field.name];
-    
+
         // If the field is not provided, fallback to the previous submission's value
         if (value === undefined || value === null) {
           value = submission.fieldValues[field.name]; // Use the existing value from the submission
         }
-    
+
         // **Handling Parsing**: Try parsing the value only if it's a string and should be an array or object
         if (typeof value === 'string' && ["list", "imageList", "object"].includes(field.type)) {
           try {
@@ -139,43 +139,43 @@ exports.submitTemplate = async (req, res) => {
           // Otherwise, keep the value as is
           updatedFieldValues[field.name] = value;
         }
-    
+
         // **Validation Logic**: Check for required fields, arrays, and types
         if (field.required && (updatedFieldValues[field.name] === undefined || updatedFieldValues[field.name] === "")) {
           errors.push(`${field.label} is required`);
         }
-    
+
         if ((field.type === "imageList" || field.type === "list") && !Array.isArray(updatedFieldValues[field.name])) {
           errors.push(`${field.label} must be an array`);
         }
-    
+
         if ((field.type === "imageList" || field.type === "list") && field.max && Array.isArray(updatedFieldValues[field.name]) && updatedFieldValues[field.name].length > field.max) {
           errors.push(`${field.label} allows max ${field.max} items`);
         }
-    
+
         if (field.type === "image" && typeof updatedFieldValues[field.name] !== "string") {
           errors.push(`${field.label} must be an image URL`);
         }
       });
-    
+
       // If there are validation errors, return them to the user
       if (errors.length > 0) {
         return res.status(400).json({ errors });
       }
-    
+
       // Only update the field values that changed and keep other fields (like customURI) the same
       submission.fieldValues = updatedFieldValues;
-    
+
       // Save the updated submission
       const updatedSubmission = await submission.save();
-    
+
       // Respond with the updated submission
       return res.status(200).json({
         message: "Your portfolio has been updated!",
         data: updatedSubmission
       });
     }
-       
+
     // Helper function for validation and parsing
     function validateAndParseField(field, value, fieldValues, errors) {
 
@@ -218,40 +218,68 @@ exports.submitTemplate = async (req, res) => {
 
 
 exports.getUserSubmissions = async (req, res) => {
-    try {
-        const submissions = await TemplateSubmission.find({ userId: req.user._id })
-        .populate('templateId', 'name previewUrl');
-        res.status(200).json(submissions);
-    } catch (err) {
-        res.status(500).json({ error: 'Error fetching submissions' });
-    }
+  try {
+    const submissions = await TemplateSubmission.find({ userId: req.user._id })
+      .populate('templateId', 'name previewUrl');
+    res.status(200).json(submissions);
+  } catch (err) {
+    res.status(500).json({ error: 'Error fetching submissions' });
+  }
 };
 
 // This is used for dynamic template rendaring initailly user will fetch template and its corresponding fields with 
 // CustomURI then map it with template design and pass data as param in template so user will able see there portfolio
 exports.getByCustomURI = async (req, res) => {
-    const submission = await TemplateSubmission.findOne({ customURI: req.params.uri }).populate('templateId');
-  
-    if (!submission || new Date() > submission.subscriptionEnd) {
-      return res.status(403).send("Portfolio expired or not found");
+  const submission = await TemplateSubmission.findOne({ customURI: req.params.uri }).populate('templateId');
+  const now = new Date();
+  if (!submission || now > submission.subscriptionEnd) {
+    if (submission) {
+      const user = await User.findById(submission.userId);
+
+      if (user) {
+        // 1. Remove expired template from user's purchasedTemplates
+        user.purchasedTemplates = user.purchasedTemplates.filter(
+          (tid) => tid !== submission.templateId
+        );
+
+        // 2. Remove expired submission from templateSubmissions
+        user.templateSubmissions = user.templateSubmissions.filter(
+          (subId) => subId.toString() !== submission._id.toString()
+        );
+
+        await user.save();
+
+        // 3. Invalidate related purchases
+        await Purchase.updateMany(
+          { user: submission.userId, template: submission.templateId },
+          { isValid: false }
+        );
+      }
+
+      // 4. Delete the expired submission
+      await TemplateSubmission.findByIdAndDelete(submission._id);
     }
 
-    const fieldValues = { ...submission.fieldValues };
-    // Auto-parse any stringified JSON fields
-    for (const key in fieldValues) {
-      const value = fieldValues[key];
-      if (typeof value === "string" && (value.startsWith("{") || value.startsWith("["))) {
-        try {
-          fieldValues[key] = JSON.parse(value);
-        } catch (err) {
-          console.warn(`Failed to parse field "${key}":`, err);
-          // Optional: handle error, fallback, or log it
-        }
+    return res.status(403).json({
+      error: "Portfolio expired or not found"
+    });
+  }
+
+  const fieldValues = { ...submission.fieldValues };
+  // Auto-parse any stringified JSON fields
+  for (const key in fieldValues) {
+    const value = fieldValues[key];
+    if (typeof value === "string" && (value.startsWith("{") || value.startsWith("["))) {
+      try {
+        fieldValues[key] = JSON.parse(value);
+      } catch (err) {
+        console.warn(`Failed to parse field "${key}":`, err);
+        // Optional: handle error, fallback, or log it
       }
     }
-    res.status(200).json({ 
-      template: submission.templateId, 
-      data: fieldValues 
-    });
-  };
-  
+  }
+  res.status(200).json({
+    template:submission?.templateId,
+    data: fieldValues
+  });
+};

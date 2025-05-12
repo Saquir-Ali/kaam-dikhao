@@ -5,6 +5,9 @@ const connectDB = require('./config/db');
 const cookieParser = require('cookie-parser');
 const { isAuthenticated } = require('./middlewares/auth.middleware');
 
+// Import the cleanup job
+require('./jobs/cleanupJob'); // This will automatically start the cron job when the server starts
+
 dotenv.config();
 const app = express();
 
@@ -14,7 +17,7 @@ connectDB();
 // Middlewares
 app.use(cookieParser());
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: ['http://localhost:5173'],
   credentials: true
 }));
 app.use(express.json());
