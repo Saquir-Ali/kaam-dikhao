@@ -15,7 +15,6 @@ export const submitForm = createAsyncThunk(
         if (value instanceof File || value instanceof Blob) {
           dataToSubmit.append(key, value);
         } else if (Array.isArray(value) || typeof value === "object") {
-          // Convert arrays and objects (like social, projects) to JSON strings
           dataToSubmit.append(key, JSON.stringify(value));
         } else {
           dataToSubmit.append(key, value);
@@ -26,9 +25,6 @@ export const submitForm = createAsyncThunk(
         `${API_BASE}/${templateId}/submit`,
         dataToSubmit,
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
           withCredentials: true,
         }
       );
@@ -36,7 +32,7 @@ export const submitForm = createAsyncThunk(
     } catch (error) {
       const errorMsg =
         error.response?.data?.message ||
-        error.response?.data?.errors[0] ||
+        error.response?.data?.errors?.[0] ||
         "Form submission failed";
       return rejectWithValue({ message: errorMsg });
     }

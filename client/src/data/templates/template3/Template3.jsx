@@ -77,12 +77,31 @@ export default function Template3({ data = {} }) {
     }
   }, [darkMode]);
 
+  console.log(finalData)
+
+  const [resumeBlobUrl, setResumeBlobUrl] = useState(null);
+
+  useEffect(() => {
+    if (finalData.resume instanceof File) {
+      const blobUrl = URL.createObjectURL(finalData.resume);
+      setResumeBlobUrl(blobUrl);
+      return () => URL.revokeObjectURL(blobUrl);
+    } else if (typeof finalData.resume === "object" && finalData.resume?.secure_url) {
+      setResumeBlobUrl(finalData.resume.secure_url);
+    } else if (typeof finalData.resume === "string") {
+      setResumeBlobUrl(finalData.resume); // fallback string URL
+    } else {
+      setResumeBlobUrl(null);
+    }
+  }, [finalData.resume]);
+
+console.log("Final Resume Data:", finalData.resume)
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
       <CodeBackground3 />
       <Header3
         name={finalData.fullName}
-        social= {finalData.social}
+        social={finalData.social}
         darkMode={darkMode}
         toggleDarkMode={() => setDarkMode(!darkMode)}
       />
@@ -96,7 +115,7 @@ export default function Template3({ data = {} }) {
         <Projects3 projects={finalData.projects} />
         <Experience3 experience={finalData.experience} />
       </main>
-      <Footer3 social={finalData.social} email={finalData.email} />
+      <Footer3 social={finalData.social} email={finalData.email} resumeUrl={ finalData.resume?.secure_url || resumeBlobUrl  } />
     </div>
   );
 }

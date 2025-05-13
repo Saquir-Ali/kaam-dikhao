@@ -2,6 +2,8 @@ const Template = require('../models/Template');
 const User = require('../models/Users');
 const TemplateSubmission = require('../models/TemplateSubmission');
 const Purchase = require('../models/Purchase');
+const fs = require('fs');
+const uploadToCloudinary = require('../utils/uploadToCloudinary');
 
 exports.getAllTemplates = async (req, res) => {
   try {
@@ -13,13 +15,13 @@ exports.getAllTemplates = async (req, res) => {
 };
 
 exports.getTemplateById = async (req, res) => {
-    try {
-        const template = await Template.findOne({ templateId: req.params.id });
-        if (!template) return res.status(404).json({ error: 'Not found' });
-        res.status(200).json(template);
-    } catch (err) {
-        res.status(500).json({ error: 'Error fetching template' });
-    }
+  try {
+    const template = await Template.findOne({ templateId: req.params.id });
+    if (!template) return res.status(404).json({ error: 'Not found' });
+    res.status(200).json(template);
+  } catch (err) {
+    res.status(500).json({ error: 'Error fetching template' });
+  }
 };
 
 
@@ -27,34 +29,66 @@ exports.getTemplateById = async (req, res) => {
 //==> purches logic is left
 exports.submitTemplate = async (req, res) => {
   try {
-    const fieldValues = req.body;
     const userId = req.user._id;
     const { id: templateId } = req.params;
-    // Step 1: Find the template by its ID
-    const template = await Template.findOne({ templateId: templateId });
+    const rawFieldValues = req.body;
+
+    // Fetch template and user
+    const template = await Template.findOne({ templateId });
     if (!template) return res.status(404).json({ error: "Template not found" });
 
-    // Step 2: Check if the user purchased the template
     const user = await User.findById(userId);
     if (!user.purchasedTemplates.includes(templateId)) {
       return res.status(403).json({ message: 'Template not purchased' });
     }
 
-    // Step 3: Find existing submission for the user and template
-    let submission = await TemplateSubmission.findOne({
-      userId,
-      templateId
-    });
+    // Normalize fieldValues (parse JSON, etc.)
+    const fieldValues = { ...rawFieldValues };
+    const fileMap = {};
 
-    // If no existing submission, create a new one
-    if (!submission) {
-      return handleNewSubmission();
-    } else {
-      // Handle updating an existing submission
-      return await handleUpdateSubmission(submission, fieldValues, template, user);
+    // 📁 Handle file uploads (Cloudinary upload + match field by name)
+    if (req.files && req.files.length > 0) {
+      for (const file of req.files) {
+        const fieldName = file.fieldname;
+
+        const result = await uploadToCloudinary({
+          filePath: file.path,
+          type: 'file',
+          userId,
+          templateName: template.name,
+          imageName: file.originalname,
+        });
+
+        fs.unlinkSync(file.path); // Clean temp file
+
+        if (!result.success) {
+          return res.status(400).json({ error: `Failed to upload ${file.originalname}: ${result.error}` });
+        }
+
+        fileMap[fieldName] = {
+          secure_url: result.url,
+          public_id: result.public_id,
+          originalName: file.originalname,
+          fileType: file.mimetype,
+        };
+      }
     }
 
-    // Function to handle creating a new submission
+    // Replace file fields in fieldValues with uploaded file data
+    for (const field of template.fields) {
+      const { name, type } = field;
+
+      if (['file', 'image'].includes(type) && fileMap[name]) {
+        fieldValues[name] = fileMap[name];
+      }
+    }
+    // Reuse existing logic
+    const submission = await TemplateSubmission.findOne({ userId, templateId });
+    if (!submission) {
+      return await handleNewSubmission(fieldValues, template, user);
+    } else {
+      return await handleUpdateSubmission(submission, fieldValues, template, user);
+    }
     async function handleNewSubmission() {
       const now = new Date();
       const subscriptionEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000); // 30 days

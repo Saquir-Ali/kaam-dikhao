@@ -1,9 +1,10 @@
 const cloudinary = require('../config/cloudinary');
+const fs = require('fs');
 
-// Helper function to build the public ID for the image in Cloudinary
+// Helper function to build the public ID for the file in Cloudinary
 const buildPublicId = ({ type, userId, templateName, projectId, imageName }) => {
   if (!imageName) {
-    throw new Error('Image name is required');
+    throw new Error('File name is required');
   }
 
   // Sanitize imageName to remove unsafe characters
@@ -26,6 +27,10 @@ const buildPublicId = ({ type, userId, templateName, projectId, imageName }) => 
       if (!userId) throw new Error('User ID is required for avatar');
       return `portfolio-gen/users/${userId}/avatar/${sanitizedImageName}`;
 
+    case 'file':
+      if (!userId) throw new Error('User ID is required for file upload');
+      return `portfolio-gen/users/${userId}/files/${sanitizedImageName}`;
+
     default:
       throw new Error('Invalid asset type');
   }
@@ -36,16 +41,10 @@ const uploadToCloudinary = async ({ filePath, type, userId, templateName, projec
   try {
     const publicId = buildPublicId({ type, userId, templateName, projectId, imageName });
 
-    // Optional: You can add file size check here (example: max 10MB)
-    // const fileSizeInBytes = fs.statSync(filePath).size;
-    // if (fileSizeInBytes > 10 * 1024 * 1024) {  // 10MB limit
-    //   throw new Error('File size exceeds the 10MB limit');
-    // }
-
-    // Upload to Cloudinary
+    // Upload to Cloudinary with resource_type based on file type
     const result = await cloudinary.uploader.upload(filePath, {
       public_id: publicId,
-      resource_type: 'image',  // Can be dynamic if you plan to upload other types of files (videos, etc.)
+      resource_type: type === 'file' ? 'auto' : 'image', // Use 'auto' for non-image files (PDF, ZIP, EXE)
     });
 
     return {

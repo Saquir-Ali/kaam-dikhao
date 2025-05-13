@@ -7,6 +7,7 @@ const {
   getByCustomURI
 } = require('../controllers/template.controller');
 const { isAuthenticated } = require('../middlewares/auth.middleware');
+const fileUpload = require('../middlewares/fileUpload');
 
 const router = express.Router();
 
@@ -20,7 +21,7 @@ router.get('/submited', isAuthenticated ,getUserSubmissions);
 router.get('/:id', getTemplateById);
 
 // Submit a filled template
-router.post('/:id/submit',isAuthenticated, submitTemplate);
+router.post('/:id/submit',isAuthenticated, fileUpload.any(), submitTemplate);
 
 /// Get portfolio by CustomURI
 router.get('/u/:uri', getByCustomURI);
