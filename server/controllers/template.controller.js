@@ -2,6 +2,7 @@ const Template = require('../models/Template');
 const User = require('../models/Users');
 const TemplateSubmission = require('../models/TemplateSubmission');
 const Purchase = require('../models/Purchase');
+const ExpiredTemplateSubmission = require('../models/ExpiredTemplateSubmission');
 const fs = require('fs');
 const uploadToCloudinary = require('../utils/uploadToCloudinary');
 
@@ -316,4 +317,104 @@ exports.getByCustomURI = async (req, res) => {
     template:submission?.templateId,
     data: fieldValues
   });
+};
+
+
+exports.getExpiredSubmissions = async (req, res) => {
+  try {
+    // Get expired submissions by user
+    const expiredSubmissions = await ExpiredTemplateSubmission.find({ userId: req.user._id });
+
+    // Get unique templateIds from submissions
+    const templateIds = expiredSubmissions.map(sub => sub.templateId);
+    
+    // Fetch templates for those IDs
+    const templates = await Template.find({ templateId: { $in: templateIds } });
+    const templateMap = {};
+    templates.forEach(template => {
+      templateMap[template.templateId] = {
+        name: template.name,
+        previewUrl: template.previewUrl,
+        price :template.price
+      };
+    });
+
+    // Attach template data to each submission
+    const enrichedSubmissions = expiredSubmissions.map(sub => ({
+      ...sub.toObject(),
+      template: templateMap[sub.templateId] || null
+    }));
+
+    res.status(200).json(enrichedSubmissions);
+  } catch (err) {
+    res.status(500).json({ error: 'Error fetching expired submissions' });
+  }
+};
+
+
+// controllers/templateController.js
+exports.renewSubmission = async (req, res) => {
+  const { id } = req.params;  // ID from ExpiredTemplateSubmission
+
+  try {
+    // 1. Fetch expired submission
+    const expiredSub = await ExpiredTemplateSubmission.findById(id);
+    if (!expiredSub) {
+      return res.status(404).json({ message: 'Expired submission not found or already removed.' });
+    }
+
+    // 2. Validate template and user
+    const template = await Template.findOne({ templateId: expiredSub.templateId });
+    if (!template) {
+      return res.status(404).json({ error: 'Template not found' });
+    }
+
+    const user = await User.findById(expiredSub.userId);
+    if (!user || !user.purchasedTemplates.includes(expiredSub.templateId)) {
+      return res.status(403).json({ message: 'Template not purchased' });
+    }
+
+    // 3. Check for valid purchase
+    const purchase = await Purchase.findOne({
+      user: expiredSub.userId,
+      template: expiredSub.templateId,
+      isValid: true
+    });
+
+    if (!purchase) {
+      return res.status(400).json({ message: 'Payment required to renew the subscription' });
+    }
+
+    // 4. Set new subscription end date (3 months from now)
+    const now = new Date();
+    const subscriptionEnd = new Date(now.setMonth(now.getMonth() + 3));
+
+    // 5. Create a new active TemplateSubmission
+    const newSubmission = await TemplateSubmission.create({
+      userId: expiredSub.userId,
+      templateId: expiredSub.templateId,
+      fieldValues: expiredSub.fieldValues,
+      customURI: expiredSub.customURI,
+      submissionDate: expiredSub.submissionDate,
+      subscriptionEnd
+    });
+
+    // 6. Add submission back to user's list
+    user.templateSubmissions.push(newSubmission._id);
+    await user.save();
+
+    // 7. Remove from expired submissions
+    await expiredSub.deleteOne();
+
+    return res.status(200).json({
+      message: 'Your portfolio has been renewed!',
+      data: newSubmission
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      message: 'Internal server error during submission renewal',
+      error: error.message
+    });
+  }
 };
