@@ -251,13 +251,36 @@ exports.submitTemplate = async (req, res) => {
   }
 };
 
-
 exports.getUserSubmissions = async (req, res) => {
   try {
-    const submissions = await TemplateSubmission.find({ userId: req.user._id })
-      .populate('templateId', 'name previewUrl');
-    res.status(200).json(submissions);
+    // Fetch user's submissions
+    const submissions = await TemplateSubmission.find({ userId: req.user._id });
+
+    // Extract all unique templateIds
+    const templateIds = [...new Set(submissions.map(sub => sub.templateId))];
+
+    // Fetch corresponding templates
+    const templates = await Template.find({ templateId: { $in: templateIds } });
+
+    // Create a map for quick lookup
+    const templateMap = {};
+    templates.forEach(template => {
+      templateMap[template.templateId] = {
+        name: template.name,
+        previewUrl: template.previewUrl,
+        price: template.price
+      };
+    });
+
+    // Attach template data to each submission
+    const enrichedSubmissions = submissions.map(sub => ({
+      ...sub.toObject(),
+      template: templateMap[sub.templateId] || null
+    }));
+
+    res.status(200).json(enrichedSubmissions);
   } catch (err) {
+    console.error(err);
     res.status(500).json({ error: 'Error fetching submissions' });
   }
 };
@@ -314,11 +337,10 @@ exports.getByCustomURI = async (req, res) => {
     }
   }
   res.status(200).json({
-    template:submission?.templateId,
+    template: submission?.templateId,
     data: fieldValues
   });
 };
-
 
 exports.getExpiredSubmissions = async (req, res) => {
   try {
@@ -327,7 +349,7 @@ exports.getExpiredSubmissions = async (req, res) => {
 
     // Get unique templateIds from submissions
     const templateIds = expiredSubmissions.map(sub => sub.templateId);
-    
+
     // Fetch templates for those IDs
     const templates = await Template.find({ templateId: { $in: templateIds } });
     const templateMap = {};
@@ -335,7 +357,7 @@ exports.getExpiredSubmissions = async (req, res) => {
       templateMap[template.templateId] = {
         name: template.name,
         previewUrl: template.previewUrl,
-        price :template.price
+        price: template.price
       };
     });
 
@@ -350,8 +372,6 @@ exports.getExpiredSubmissions = async (req, res) => {
     res.status(500).json({ error: 'Error fetching expired submissions' });
   }
 };
-
-
 // controllers/templateController.js
 exports.renewSubmission = async (req, res) => {
   const { id } = req.params;  // ID from ExpiredTemplateSubmission
