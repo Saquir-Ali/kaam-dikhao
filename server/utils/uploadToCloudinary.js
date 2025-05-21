@@ -1,35 +1,45 @@
 const cloudinary = require('../config/cloudinary');
 const fs = require('fs');
 
+// Helper function to sanitize input for public_id
+const sanitizeForPublicId = (value) => {
+  return String(value || '')
+    .trim()
+    .replace(/\s+/g, '-')         // Replace spaces with hyphens
+    .replace(/[^a-zA-Z0-9-_]/g, '_'); // Replace unsafe characters
+};
+
 // Helper function to build the public ID for the file in Cloudinary
 const buildPublicId = ({ type, userId, templateName, projectId, imageName }) => {
   if (!imageName) {
     throw new Error('File name is required');
   }
 
-  // Sanitize imageName to remove unsafe characters
-  const sanitizedImageName = imageName.replace(/[^a-zA-Z0-9_-]/g, '_');  // This ensures the image name is safe
+  const sanitizedImageName = sanitizeForPublicId(imageName);
+  const sanitizedTemplateName = sanitizeForPublicId(templateName);
+  const sanitizedUserId = sanitizeForPublicId(userId);
+  const sanitizedProjectId = sanitizeForPublicId(projectId);
 
   switch (type) {
     case 'template-preview':
       if (!templateName) throw new Error('Template name is required for template preview');
-      return `portfolio-gen/templates/${templateName}/${sanitizedImageName}`;
+      return `portfolio-gen/templates/${sanitizedTemplateName}/${sanitizedImageName}`;
 
     case 'user-image':
       if (!userId) throw new Error('User ID is required for user image');
-      return `portfolio-gen/users/${userId}/${sanitizedImageName}`;
+      return `portfolio-gen/users/${sanitizedUserId}/${sanitizedImageName}`;
 
     case 'project-image':
       if (!userId || !projectId) throw new Error('User ID and Project ID are required for project image');
-      return `portfolio-gen/users/${userId}/projects/${projectId}/${sanitizedImageName}`;
+      return `portfolio-gen/users/${sanitizedUserId}/projects/${sanitizedProjectId}/${sanitizedImageName}`;
 
     case 'avatar':
       if (!userId) throw new Error('User ID is required for avatar');
-      return `portfolio-gen/users/${userId}/avatar/${sanitizedImageName}`;
+      return `portfolio-gen/users/${sanitizedUserId}/avatar/${sanitizedImageName}`;
 
     case 'file':
       if (!userId) throw new Error('User ID is required for file upload');
-      return `portfolio-gen/users/${userId}/files/${sanitizedImageName}`;
+      return `portfolio-gen/users/${sanitizedUserId}/files/${sanitizedImageName}`;
 
     default:
       throw new Error('Invalid asset type');
@@ -41,10 +51,9 @@ const uploadToCloudinary = async ({ filePath, type, userId, templateName, projec
   try {
     const publicId = buildPublicId({ type, userId, templateName, projectId, imageName });
 
-    // Upload to Cloudinary with resource_type based on file type
     const result = await cloudinary.uploader.upload(filePath, {
       public_id: publicId,
-      resource_type: type === 'file' ? 'auto' : 'image', // Use 'auto' for non-image files (PDF, ZIP, EXE)
+      resource_type: type === 'file' ? 'auto' : 'image',
     });
 
     return {

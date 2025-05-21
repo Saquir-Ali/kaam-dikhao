@@ -12,7 +12,7 @@ import { getParsedSubmissionFieldValues } from "../../../../utils/parseFieldValu
 import ColorfulBackground from "./src/components/ColorfulBackground";
 
 const defaultData = {
-  fullName: "Alex Carter",
+  fullName: "Elon Musk",
   title: "Creative Developer",
   bio: "Designing digital experiences that are beautiful, intuitive, and memorable. Passionate about blending aesthetics with functionality.",
   email: "alex@example.com",

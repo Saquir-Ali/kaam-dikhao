@@ -1,5 +1,22 @@
 const mongoose = require('mongoose');
 
+
+// Education Schema
+const educationSchema = new mongoose.Schema({
+  institution: { type: String, required: true },
+  degree: { type: String, required: true },
+  period: { type: String, required: true },
+  highlights: { type: [String], default: [] },
+}, { _id: false });
+
+// Interests Schema
+const interestSchema = new mongoose.Schema({
+  title: { type: String, required: true },
+  description: { type: String, required: true },
+  icon: { type: String }, // Emoji or icon string
+}, { _id: false });
+
+
 // Image Schema
 const imageSchema = new mongoose.Schema({
   secure_url: String,
@@ -35,6 +52,10 @@ const skillSchema = new mongoose.Schema({
     min: 0,
     max: 100,
   },
+  description: {
+    type: String,
+    required: false,
+  }
 }, { _id: false });
 
 // Social Schema
@@ -75,7 +96,9 @@ const fieldSchema = new mongoose.Schema({
       'social',
       'skills',
       'experience',
-      'file'
+      'file',
+      'education',   // ✅ New
+      'interests'
     ],
     required: true,
   },
