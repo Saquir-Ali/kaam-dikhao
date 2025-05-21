@@ -34,7 +34,6 @@ exports.submitTemplate = async (req, res) => {
     const { id: templateId } = req.params;
     const rawFieldValues = req.body;
 
-    // Fetch template and user
     const template = await Template.findOne({ templateId });
     if (!template) return res.status(404).json({ error: "Template not found" });
 
@@ -43,11 +42,10 @@ exports.submitTemplate = async (req, res) => {
       return res.status(403).json({ message: 'Template not purchased' });
     }
 
-    // Normalize fieldValues (parse JSON, etc.)
     const fieldValues = { ...rawFieldValues };
     const fileMap = {};
 
-    // 📁 Handle file uploads (Cloudinary upload + match field by name)
+    // 📁 Handle file uploads
     if (req.files && req.files.length > 0) {
       for (const file of req.files) {
         const fieldName = file.fieldname;
@@ -60,7 +58,7 @@ exports.submitTemplate = async (req, res) => {
           imageName: file.originalname,
         });
 
-        fs.unlinkSync(file.path); // Clean temp file
+        fs.unlinkSync(file.path);
 
         if (!result.success) {
           return res.status(400).json({ error: `Failed to upload ${file.originalname}: ${result.error}` });
@@ -75,32 +73,38 @@ exports.submitTemplate = async (req, res) => {
       }
     }
 
-    // Replace file fields in fieldValues with uploaded file data
+    // Replace file fields in fieldValues
     for (const field of template.fields) {
       const { name, type } = field;
-
       if (['file', 'image'].includes(type) && fileMap[name]) {
         fieldValues[name] = fileMap[name];
       }
     }
-    // Reuse existing logic
+
     const submission = await TemplateSubmission.findOne({ userId, templateId });
     if (!submission) {
       return await handleNewSubmission(fieldValues, template, user);
     } else {
       return await handleUpdateSubmission(submission, fieldValues, template, user);
     }
+
+    // -------------------------
+    // 🚀 Create new submission
     async function handleNewSubmission() {
       const now = new Date();
-      const subscriptionEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000); // 30 days
-      const errors = [];
-      const typesToParse = ["list", "imageList", "object"];
 
-      // Validate and parse the new submission
+      // 🧠 Determine subscription length from planPrice
+      const planPrice = parseFloat(req.body.planPrice) || template.price;
+      let months = 1;
+      if (planPrice >= template.price * 3 * 0.95 - 1) months = 3;
+      if (planPrice >= template.price * 6 * 0.90 - 1) months = 6;
+
+      const subscriptionEnd = new Date(now.setMonth(now.getMonth() + months));
+      const errors = [];
+
+      // Validate
       template.fields.forEach((field) => {
         let value = fieldValues[field.name];
-
-        // Parsing and validation logic (same as before)
         validateAndParseField(field, value, fieldValues, errors);
       });
 
@@ -115,14 +119,12 @@ exports.submitTemplate = async (req, res) => {
         customURI = `${username}-${templateId.slice(-4)}-${randomSuffix}`;
       }
 
-      // Ensure customURI is unique
       let existingURI = await TemplateSubmission.findOne({ customURI });
       while (existingURI) {
         customURI += '-' + Math.random().toString(36).substring(2, 4);
         existingURI = await TemplateSubmission.findOne({ customURI });
       }
 
-      // Create and save the new submission
       const newSubmission = new TemplateSubmission({
         userId,
         templateId,
@@ -132,102 +134,81 @@ exports.submitTemplate = async (req, res) => {
       });
 
       await newSubmission.save();
-
-      // Add submission ID to user's templateSubmissions array
       user.templateSubmissions.push(newSubmission._id);
       await user.save();
 
-      // Respond with the new submission
       return res.status(201).json({
         message: "Your portfolio is created!",
         data: newSubmission
       });
     }
 
-    // Function to handle updating an existing submission
+    // -------------------------
+    // ✏️ Update existing submission
     async function handleUpdateSubmission(submission, fieldValues, template, user) {
-      const now = new Date();
-      // const subscriptionEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000); // 30 days
       const errors = [];
-
-      // Keep the existing field values intact and update only the given fields
       const updatedFieldValues = { ...submission.fieldValues };
-      // Loop through template fields and update only those provided in the fieldValues
+
       template.fields.forEach((field) => {
         let value = fieldValues[field.name];
 
-        // If the field is not provided, fallback to the previous submission's value
         if (value === undefined || value === null) {
-          value = submission.fieldValues[field.name]; // Use the existing value from the submission
+          value = submission.fieldValues[field.name];
         }
 
-        // **Handling Parsing**: Try parsing the value only if it's a string and should be an array or object
         if (typeof value === 'string' && ["list", "imageList", "object"].includes(field.type)) {
           try {
-            const parsedValue = JSON.parse(value);
-            updatedFieldValues[field.name] = parsedValue; // Store parsed value
+            value = JSON.parse(value);
           } catch (err) {
-            console.warn(`Failed to parse field "${field.name}" as JSON:`, err.message);
             errors.push(`${field.label} must be valid JSON`);
           }
-        } else {
-          // Otherwise, keep the value as is
-          updatedFieldValues[field.name] = value;
         }
 
-        // **Validation Logic**: Check for required fields, arrays, and types
-        if (field.required && (updatedFieldValues[field.name] === undefined || updatedFieldValues[field.name] === "")) {
+        updatedFieldValues[field.name] = value;
+
+        if (field.required && (value === undefined || value === "")) {
           errors.push(`${field.label} is required`);
         }
 
-        if ((field.type === "imageList" || field.type === "list") && !Array.isArray(updatedFieldValues[field.name])) {
+        if ((field.type === "imageList" || field.type === "list") && !Array.isArray(value)) {
           errors.push(`${field.label} must be an array`);
         }
 
-        if ((field.type === "imageList" || field.type === "list") && field.max && Array.isArray(updatedFieldValues[field.name]) && updatedFieldValues[field.name].length > field.max) {
+        if (field.max && Array.isArray(value) && value.length > field.max) {
           errors.push(`${field.label} allows max ${field.max} items`);
         }
 
-        if (field.type === "image" && typeof updatedFieldValues[field.name] !== "string") {
+        if (field.type === "image" && typeof value !== "string") {
           errors.push(`${field.label} must be an image URL`);
         }
       });
 
-      // If there are validation errors, return them to the user
       if (errors.length > 0) {
         return res.status(400).json({ errors });
       }
 
-      // Only update the field values that changed and keep other fields (like customURI) the same
       submission.fieldValues = updatedFieldValues;
-
-      // Save the updated submission
       const updatedSubmission = await submission.save();
 
-      // Respond with the updated submission
       return res.status(200).json({
         message: "Your portfolio has been updated!",
         data: updatedSubmission
       });
     }
 
-    // Helper function for validation and parsing
+    // -------------------------
+    // 🛠 Validation helper
     function validateAndParseField(field, value, fieldValues, errors) {
-
-      // Try parsing only if string and expected to be object/array
-      const shouldParse = ["list", "imageList", "object"].includes(field.type);
-      if (typeof value === 'string' && shouldParse) {
+      if (typeof value === 'string' && ["list", "imageList", "object"].includes(field.type)) {
         try {
           const parsed = JSON.parse(value);
-          fieldValues[field.name] = parsed; // ✅ Assign parsed value back
+          fieldValues[field.name] = parsed;
           value = parsed;
         } catch (err) {
-          console.warn(`Failed to parse field "${field.name}" as JSON:`, err.message);
           errors.push(`${field.label} must be valid JSON`);
         }
       }
 
-      // Validation logic
       if (field.required && (value === undefined || value === "")) {
         errors.push(`${field.label} is required`);
       }
@@ -236,7 +217,7 @@ exports.submitTemplate = async (req, res) => {
         errors.push(`${field.label} must be an array`);
       }
 
-      if ((field.type === "imageList" || field.type === "list") && field.max && Array.isArray(value) && value.length > field.max) {
+      if (field.max && Array.isArray(value) && value.length > field.max) {
         errors.push(`${field.label} allows max ${field.max} items`);
       }
 
@@ -371,7 +352,7 @@ exports.getExpiredSubmissions = async (req, res) => {
         name: template.name,
         previewUrl: template.previewUrl,
         price: template.price,
-        templateId : template.templateId
+        templateId: template.templateId
       };
     });
 
@@ -388,7 +369,8 @@ exports.getExpiredSubmissions = async (req, res) => {
 };
 // controllers/templateController.js
 exports.renewSubmission = async (req, res) => {
-  const { id } = req.params;  // ID from ExpiredTemplateSubmission
+  const { id } = req.params;
+  const { months = 1 } = req.body;
 
   try {
     // 1. Fetch expired submission
@@ -419,9 +401,10 @@ exports.renewSubmission = async (req, res) => {
       return res.status(400).json({ message: 'Payment required to renew the subscription' });
     }
 
-    // 4. Set new subscription end date (3 months from now)
-    const now = new Date();
-    const subscriptionEnd = new Date(now.setMonth(now.getMonth() + 3));
+    // 4. Set new subscription start & end dates
+    const submissionDate = new Date();
+    const subscriptionEnd = new Date(submissionDate);
+    subscriptionEnd.setMonth(subscriptionEnd.getMonth() + months);
 
     // 5. Create a new active TemplateSubmission
     const newSubmission = await TemplateSubmission.create({
@@ -429,19 +412,19 @@ exports.renewSubmission = async (req, res) => {
       templateId: expiredSub.templateId,
       fieldValues: expiredSub.fieldValues,
       customURI: expiredSub.customURI,
-      submissionDate: expiredSub.submissionDate,
+      submissionDate,
       subscriptionEnd
     });
 
-    // 6. Add submission back to user's list
+    // 6. Add to user's submissions
     user.templateSubmissions.push(newSubmission._id);
     await user.save();
 
-    // 7. Remove from expired submissions
+    // 7. Remove the expired record
     await expiredSub.deleteOne();
 
     return res.status(200).json({
-      message: 'Your portfolio has been renewed!',
+      message: `Your portfolio has been renewed for ${months} month(s)!`,
       data: newSubmission
     });
   } catch (error) {
