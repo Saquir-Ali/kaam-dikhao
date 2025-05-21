@@ -54,6 +54,13 @@
     border-radius: 1px;
     animation: fadeIn 1s ease-in;
   }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
   @keyframes fadeIn {
     from {
       opacity: 0;
