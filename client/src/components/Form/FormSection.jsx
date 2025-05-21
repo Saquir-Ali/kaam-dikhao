@@ -1,48 +1,72 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useRazorpayPayment } from "../../../hooks/useRazorpayPayment";
 import { useFormSubmission } from "../../../hooks/useFormSubmission";
 import { getCurrentUser } from "../../../features/user/userAction";
-import { DynamicFormFields } from "./DynamicFormFields";
 import { getUserSubmissions } from "../../../features/submission/submissionActions";
+import { DynamicFormFields } from "./DynamicFormFields";
 import { useGeneratedUri } from "../../../hooks/useGeneratedUri";
 import { parseSubmissionFieldValues } from "../../../utils/parseFieldValues.js";
+import { PricingModal } from "../Common/PricingModal";
 
 export default function FormSection({ formData, onChange }) {
-  const dispatch = useDispatch(); 
+  const dispatch = useDispatch();
   const { user, template, submission } = useSelector((state) => ({
     user: state.user.user,
     template: state.template.current,
     submission: state.submission
   }));
+
   const { userSubmissions, loading } = submission;
   const isPurchased = user?.purchasedTemplates?.includes(template?.templateId);
-  const { handleBuy } = useRazorpayPayment(); // Don't pass args here
+  const { handleBuy } = useRazorpayPayment();
   const { handleSubmit } = useFormSubmission();
+
+  const [showPricing, setShowPricing] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState(null);
+
   const userSubmittedValues = parseSubmissionFieldValues(userSubmissions, template?.templateId);
+  const { generatedUri, setGeneratedUri } = useGeneratedUri(template?.templateId, userSubmissions, loading);
   useEffect(() => {
     dispatch(getCurrentUser());
     dispatch(getUserSubmissions());
   }, [dispatch]);
 
-  const { generatedUri, setGeneratedUri } = useGeneratedUri(template?.templateId, userSubmissions, loading);
-
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     if (!template || !user) return;
+
+    const submissionData = {
+      ...formData,
+      planDuration: selectedPlan?.duration || 1,
+      planPrice: selectedPlan?.price || template.price
+    };
+
     if (isPurchased) {
-      const uri = await handleSubmit(template.templateId, formData);
+      const uri = await handleSubmit(template.templateId, submissionData);
       if (uri) setGeneratedUri(uri);
     } else {
-      const result = await handleBuy(template, user); // Pass template & user here
-
+      if (!selectedPlan) {
+        setShowPricing(true);
+        return;
+      }
+      const result = await handleBuy({
+        ...template,
+        price: selectedPlan.price,
+      }, user);
       if (result?.success) {
-        const uri = await handleSubmit(template.templateId, formData);
+        const uri = await handleSubmit(template.templateId, submissionData);
         if (uri) setGeneratedUri(uri);
       } else {
         console.error("Payment failed:", result?.message);
       }
     }
+  };
+  const handlePlanSelect = (plan) => {
+    setSelectedPlan(plan);
+    setShowPricing(false);
+    // Automatically trigger form submission after plan selection
+    document.querySelector("form")?.requestSubmit();
   };
 
   if (!template || !template.fields) {
@@ -52,12 +76,22 @@ export default function FormSection({ formData, onChange }) {
   return (
     <div className="p-6 bg-white shadow-md border-r border-gray-200 h-full overflow-y-auto">
       <h2 className="text-xl font-semibold text-gray-800 mb-6">Edit Portfolio</h2>
+
+      {showPricing && (
+        <PricingModal
+          template={template}
+          onClose={() => setShowPricing(false)}
+          onSelectPlan={handlePlanSelect}
+        />
+      )}
+
       <form noValidate onSubmit={handleFormSubmit} className="space-y-5">
         <DynamicFormFields
           fields={template.fields}
           formData={{ ...userSubmittedValues, ...formData }}
           onChange={onChange}
         />
+
         <button
           type="submit"
           className="w-full px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition"
@@ -66,7 +100,9 @@ export default function FormSection({ formData, onChange }) {
             ? "Update Portfolio"
             : isPurchased
               ? "Generate URI"
-              : `₹ ${template?.price} - Buy`}
+              : selectedPlan
+                ? `Pay ₹${selectedPlan.price}`
+                : `₹ ${template?.price} - Buy`}
         </button>
       </form>
 
