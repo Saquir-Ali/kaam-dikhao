@@ -3,7 +3,7 @@ import { getCurrentUser } from "../features/user/userAction";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 
-export const useRazorpayPayment = (templateData, user) => {
+export const useRazorpayPayment = () => {
   const dispatch = useDispatch();
 
   const loadRazorpayScript = () => {
@@ -16,13 +16,26 @@ export const useRazorpayPayment = (templateData, user) => {
     });
   };
 
-  const handleBuy = async () => {
-    const isScriptLoaded = await loadRazorpayScript();
-    if (!isScriptLoaded) {
-      toast.error("Failed to load Razorpay");
-      return;
+  const handleBuy = async (templateData, user) => {
+    // Input validation
+    if (!templateData || typeof templateData.price !== "number") {
+      toast.error("Invalid template data.");
+      return { success: false, message: "Invalid template data." };
     }
 
+    if (!user) {
+      toast.error("User not logged in.");
+      return { success: false, message: "User not available." };
+    }
+
+    // Load Razorpay script
+    const isScriptLoaded = await loadRazorpayScript();
+    if (!isScriptLoaded) {
+      toast.error("Failed to load Razorpay script.");
+      return { success: false, message: "Failed to load Razorpay script." };
+    }
+
+    // Create Razorpay order
     const result = await dispatch(
       createRazorpayOrder({
         amount: templateData.price * 100,
@@ -30,44 +43,51 @@ export const useRazorpayPayment = (templateData, user) => {
       })
     );
 
+    // Handle order creation success or failure
     if (createRazorpayOrder.fulfilled.match(result)) {
       const orderId = result.payload.id;
 
-      const rzp = new window.Razorpay({
-        key: "rzp_test_9oG4cWnIVJXs7x",
-        amount: templateData.price * 100,
-        currency: "INR",
-        name: "Your App",
-        description: `Template: ${templateData.name}`,
-        order_id: orderId,
-        handler: async function (response) {
-          const verifyResult = await dispatch(
-            verifyRazorpayPayment({
-              razorpay_order_id: response.razorpay_order_id,
-              razorpay_payment_id: response.razorpay_payment_id,
-              razorpay_signature: response.razorpay_signature,
-              templateId: templateData.templateId,
-            })
-          );
+      return new Promise((resolve) => {
+        const rzp = new window.Razorpay({
+          key: "rzp_test_9oG4cWnIVJXs7x",
+          amount: templateData.price * 100,
+          currency: "INR",
+          name: "Your App",
+          description: `Template: ${templateData.name}`,
+          order_id: orderId,
+          handler: async function (response) {
+            // Verify payment
+            const verifyResult = await dispatch(
+              verifyRazorpayPayment({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                templateId: templateData.templateId,
+              })
+            );
 
-          if (verifyRazorpayPayment.fulfilled.match(verifyResult)) {
-            toast.success("Payment Successful! You can now generate your URI.");
-            dispatch(getCurrentUser());
-          } else {
-            toast.error(verifyResult.payload?.message || "Payment verification failed.");
-          }
-        },
-        prefill: {
-          name: user?.name,
-          email: user?.email,
-          contact: user?.contact || "9999999999",
-        },
-        theme: { color: "#3399cc" },
+            if (verifyRazorpayPayment.fulfilled.match(verifyResult)) {
+              toast.success("Payment Successful! Template renewed.");
+              dispatch(getCurrentUser());
+              resolve({ success: true, message: "Payment successful!" });
+            } else {
+              toast.error("Payment verification failed.");
+              resolve({ success: false, message: "Payment verification failed." });
+            }
+          },
+          prefill: {
+            name: user?.name,
+            email: user?.email,
+            contact: user?.contact || "9999999999",
+          },
+          theme: { color: "#3399cc" },
+        });
+
+        rzp.open();
       });
-
-      rzp.open();
     } else {
       toast.error(result.payload?.message || "Failed to initiate payment.");
+      return { success: false, message: result.payload?.message || "Order creation failed" };
     }
   };
 

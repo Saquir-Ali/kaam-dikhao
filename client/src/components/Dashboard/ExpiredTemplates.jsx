@@ -1,9 +1,13 @@
+import { renewExpiredSubmission } from "../../../features/submission/submissionActions";
+import { useRazorpayPayment } from "../../../hooks/useRazorpayPayment";
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { toast } from "react-toastify";
 
-const ExpiredTemplates = ({ expiredSubmissions, loading, error }) => {
-  const navigate = useNavigate();
+const ExpiredTemplates = ({ expiredSubmissions, loading, error, user, userPurchased ,onRenewSuccess }) => {
 
+  const { handleBuy } = useRazorpayPayment();
+  const dispatch = useDispatch();
   if (loading) {
     return <p className="text-white">Loading expired submissions...</p>;
   }
@@ -16,6 +20,28 @@ const ExpiredTemplates = ({ expiredSubmissions, loading, error }) => {
     return <p className="text-gray-400">No expired submissions found.</p>;
   }
 
+  const handleRenew = async (expiredSubmission) => {
+    try {
+      const { template, _id: submissionId } = expiredSubmission;
+      const isPurchased = userPurchased?.includes(template?.templateId);
+      let result = { success: true }; // default for already purchased
+      if (!isPurchased) {
+        result = await handleBuy(template, user);
+        if (!result?.success) {
+          toast.error(`Payment failed: ${result?.message || "No result object."}`);
+          return; // Prevents further execution
+        }
+      }
+      const renewalResult = await dispatch(renewExpiredSubmission(submissionId));
+      toast.success(renewalResult);
+      console.log(renewalResult); 
+      if (onRenewSuccess) {
+        onRenewSuccess();
+      }
+    } catch (err) {
+      toast.error(`Error during renewal: ${err.message || err}`);
+    }
+  };
   return (
     <div>
       <h2 className="text-xl text-red-300 mb-4">Expired Submissions</h2>
@@ -64,7 +90,7 @@ const ExpiredTemplates = ({ expiredSubmissions, loading, error }) => {
 
               {/* Renew Button */}
               <button
-                onClick={() => navigate(`/template/${_id}/renew`)}
+                onClick={() => handleRenew(sub)}
                 className="w-full py-2 bg-gradient-to-r from-green-400 to-green-600 text-black font-semibold rounded-lg"
               >
                 Renew

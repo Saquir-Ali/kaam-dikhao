@@ -292,6 +292,19 @@ exports.getByCustomURI = async (req, res) => {
   const now = new Date();
   if (!submission || now > submission.subscriptionEnd) {
     if (submission) {
+
+      // Step 1: Archive the expired submission
+      await ExpiredTemplateSubmission.create({
+        originalSubmissionId: submission._id,
+        userId: submission.userId,
+        templateId: submission.templateId,
+        fieldValues: submission.fieldValues,
+        customURI: submission.customURI,
+        submissionDate: submission.submissionDate,
+        subscriptionEnd: submission.subscriptionEnd,
+        expiredAt: now // triggers TTL countdown if set
+      });
+
       const user = await User.findById(submission.userId);
 
       if (user) {
@@ -357,7 +370,8 @@ exports.getExpiredSubmissions = async (req, res) => {
       templateMap[template.templateId] = {
         name: template.name,
         previewUrl: template.previewUrl,
-        price: template.price
+        price: template.price,
+        templateId : template.templateId
       };
     });
 

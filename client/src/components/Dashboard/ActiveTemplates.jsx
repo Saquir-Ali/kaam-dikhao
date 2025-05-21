@@ -14,7 +14,6 @@ const ActiveTemplates = ({ user, userSubmissions }) => {
         {user.purchasedTemplates.map((templateId) => {
           const submission = getSubmissionByTemplateId(templateId);
           const template = submission?.template;
-
           return (
             <div
               key={templateId}
@@ -49,7 +48,7 @@ const ActiveTemplates = ({ user, userSubmissions }) => {
                     {new Date(submission.subscriptionEnd).toLocaleDateString()}
                   </p>
                   <button
-                    onClick={() => navigate(`/template/${templateId}/edit`)}
+                    onClick={() => navigate(`/create?template=${templateId}`)}
                     className="w-full py-2 bg-gradient-to-r from-yellow-400 to-yellow-600 text-black font-semibold rounded-lg"
                   >
                     Update Submission
@@ -61,7 +60,7 @@ const ActiveTemplates = ({ user, userSubmissions }) => {
                     No submission yet for this template.
                   </p>
                   <button
-                    onClick={() => navigate(`/template/${templateId}/submit`)}
+                    onClick={() => navigate(`/create?template=${templateId}`)}
                     className="w-full py-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold rounded-lg"
                   >
                     Submit Now
