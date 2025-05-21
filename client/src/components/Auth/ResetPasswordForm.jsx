@@ -25,7 +25,7 @@ const ResetPasswordForm = () => {
       }
 
       toast.success("Password successfully reset.");
-      navigate("/login");
+      navigate("/");
     } catch (error) {
       toast.error(error.message || "An error occurred");
     } finally {

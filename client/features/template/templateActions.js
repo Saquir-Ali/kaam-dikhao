@@ -36,10 +36,17 @@ export const fetchTemplateBySlug = createAsyncThunk(
   async (slug, thunkAPI) => {
     try {
       const res = await fetch(`${API_BASE}/u/${slug}`);
-      const json = await res.json();
-      return json;
+      const data = await res.json();
+
+      if(!res.ok){
+          return thunkAPI.rejectWithValue({
+          error: data.error || "Unknown error",
+          template: data.template || null
+        });
+      }
+      return data;
     } catch (error) {
-      return thunkAPI.rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue({ error: error.message, template: null });
     }
   }
 );

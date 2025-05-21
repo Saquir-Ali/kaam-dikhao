@@ -52,7 +52,11 @@ const templateSlice = createSlice({
       })
       .addCase(fetchTemplateBySlug.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload;
+        state.error = action.payload?.error || action.payload || "Something went wrong";
+        state.current = {
+          template: action.payload?.template || null,
+          data: null
+        };
       });
   },
 });

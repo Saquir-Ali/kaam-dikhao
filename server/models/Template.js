@@ -51,6 +51,15 @@ const previewImageSchema = new mongoose.Schema({
   height: Number,
 }, { _id: false });
 
+
+const fileSchema = new mongoose.Schema({
+  secure_url: String,
+  public_id: String, // if using a cloud provider like Cloudinary
+  filename: String,
+  size: Number,
+  mimetype: String,
+}, { _id: false });
+
 // 🔑 Unified Field Schema
 const fieldSchema = new mongoose.Schema({
   name: { type: String, required: true },
@@ -65,7 +74,8 @@ const fieldSchema = new mongoose.Schema({
       'projects',
       'social',
       'skills',
-      'experience'
+      'experience',
+      'file'
     ],
     required: true,
   },

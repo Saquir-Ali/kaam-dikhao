@@ -1,0 +1,20 @@
+import { createAsyncThunk } from "@reduxjs/toolkit";
+import axios from "axios";
+
+const API_BASE = "http://localhost:5000/api/templates";
+
+export const getExpiredSubmissions = createAsyncThunk(
+  "submissions/getExpired",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(`${API_BASE}/expired`, {
+        withCredentials: true, // if you're using cookies/session auth
+      });
+      return response.data; // array of expired submissions
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.error || "Failed to fetch expired submissions"
+      );
+    }
+  }
+);

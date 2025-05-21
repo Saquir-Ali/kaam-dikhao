@@ -15,3 +15,22 @@ export const getUserSubmissions = createAsyncThunk(
     }
   }
 );
+
+export const renewExpiredSubmission = createAsyncThunk(
+  "submission/renewExpiredSubmission",
+  async (expiredSubmissionId, thunkAPI) => {
+    try {
+      const response = await axios.patch(
+        `${API_BASE}/submissions/${expiredSubmissionId}/renew`,null,
+        {
+          withCredentials: true, // Passed correctly here as config
+        }
+      );
+      return response.data; // includes { message, data: newSubmission }
+    } catch (error) {
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.message || "Failed to renew submission"
+      );
+    }
+  }
+);

@@ -5,6 +5,9 @@ const connectDB = require('./config/db');
 const cookieParser = require('cookie-parser');
 const { isAuthenticated } = require('./middlewares/auth.middleware');
 
+// Import the cleanup job
+require('./jobs/cleanupJob'); // This will automatically start the cron job when the server starts
+
 dotenv.config();
 const app = express();
 
@@ -14,7 +17,7 @@ connectDB();
 // Middlewares
 app.use(cookieParser());
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: ['http://localhost:5173'],
   credentials: true
 }));
 app.use(express.json());
@@ -37,7 +40,6 @@ app.use('/api/profile',require('./routes/profile.routes'));
 app.use('/api/payment',require('./routes/payment.routes'));
 app.use('/api/webhook',require('./routes/webhook.routes'));
 app.use('/api/user',require('./routes/user.routes'))
-app.use('/api/image', require('./routes/upload.routes'));
 // Port
 const PORT = process.env.PORT || 5000;
 app.listen(PORT,'0.0.0.0',() => console.log(`Server running on port ${PORT}`));
