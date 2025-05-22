@@ -31,6 +31,11 @@ const imageSchema = new mongoose.Schema({
   height: Number,
 }, { _id: false });
 
+//About schema 
+const aboutSchema = new mongoose.Schema({
+  line: { type: String, required: true }
+}, { _id: false });
+
 // Experience Schema
 const experienceSchema = new mongoose.Schema({
   role: { type: String, required: true },
@@ -105,7 +110,8 @@ const fieldSchema = new mongoose.Schema({
       'file',
       'education',   // ✅ New
       'interests',
-      'expertise'
+      'expertise',
+      'about'
     ],
     required: true,
   },

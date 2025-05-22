@@ -1,3 +1,4 @@
+import { AboutField } from "./AboutField";
 import { EducationField } from "./EducationField";
 import { ExperianceField } from "./ExperienceField";
 import { ExpertiseField } from "./ExpertiseField";
@@ -150,6 +151,16 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
       case "expertise":
         return (
           <ExpertiseField
+            key={field.name}
+            value={formData[field.name] || []}
+            max={config.max || 6}
+            onChange={(newValue) => onChange(field.name, newValue)}
+          />
+        );
+        
+      case "about":
+        return (
+          <AboutField
             key={field.name}
             value={formData[field.name] || []}
             max={config.max || 6}
