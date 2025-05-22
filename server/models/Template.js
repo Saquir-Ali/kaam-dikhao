@@ -16,7 +16,13 @@ const interestSchema = new mongoose.Schema({
   icon: { type: String }, // Emoji or icon string
 }, { _id: false });
 
-
+const expertise = new mongoose.Schema({
+  name: { type: String, required: true },
+  description: {
+    type: String,
+    required: false,
+  }
+},{_id:false});
 // Image Schema
 const imageSchema = new mongoose.Schema({
   secure_url: String,
@@ -98,7 +104,8 @@ const fieldSchema = new mongoose.Schema({
       'experience',
       'file',
       'education',   // ✅ New
-      'interests'
+      'interests',
+      'expertise'
     ],
     required: true,
   },
