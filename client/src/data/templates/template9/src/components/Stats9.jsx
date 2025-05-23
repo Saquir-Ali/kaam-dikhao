@@ -1,34 +1,36 @@
+import * as FiIcons from "react-icons/fi";
 import { motion } from "framer-motion";
-import { FiTrendingUp, FiBookOpen, FiCode, FiUsers } from "react-icons/fi";
 
-const stats = [
-  {
-    icon: <FiCode size={24} />,
-    label: "Projects Completed",
-    value: "25+",
-    glow: "from-purple-600 to-pink-500",
-  },
-  {
-    icon: <FiTrendingUp size={24} />,
-    label: "GitHub Stars",
-    value: "1.2k",
-    glow: "from-green-400 to-teal-300",
-  },
-  {
-    icon: <FiUsers size={24} />,
-    label: "Collaborators",
-    value: "10+",
-    glow: "from-yellow-500 to-orange-400",
-  },
-  {
-    icon: <FiBookOpen size={24} />,
-    label: "Blog Reads",
-    value: "15k+",
-    glow: "from-cyan-400 to-blue-500",
-  },
-];
+// Convert kebab/snake_case to PascalCase
+const toPascalCase = (str) =>
+  str
+    .replace(/[-_](.)/g, (_, c) => c.toUpperCase())
+    .replace(/^(.)/, (_, c) => c.toUpperCase());
 
-const Stats9 = () => {
+// Check if value is an emoji
+const isEmoji = (str) => /^[^\p{Letter}\p{Number}]{1,2}$/u.test(str);
+
+// Render icon (emoji, JSX, string-based)
+const renderDynamicIcon = (icon) => {
+  if (typeof icon === "object" && icon !== null && icon.$$typeof) {
+    return icon;
+  }
+
+  if (typeof icon === "string" && isEmoji(icon)) {
+    return <span className="text-2xl leading-none">{icon}</span>;
+  }
+
+  if (typeof icon === "string") {
+    const iconComponentName = "Fi" + toPascalCase(icon);
+    const IconComponent = FiIcons[iconComponentName];
+    return IconComponent ? <IconComponent size={24} /> : <FiIcons.FiTerminal size={24} />;
+  }
+
+  return <FiIcons.FiTerminal size={24} />;
+};
+
+const Stats9 = ({ stats=[] }) => {
+  if (!Array.isArray(stats)) return null;
   return (
     <section className="bg-black text-white py-20 border-t border-neutral-800">
       <div className="max-w-6xl mx-auto px-6 text-center">
@@ -46,13 +48,13 @@ const Stats9 = () => {
           {stats.map((item, index) => (
             <motion.div
               key={index}
-              className={`bg-gradient-to-br ${item.glow} p-6 rounded-xl shadow-lg flex flex-col items-center justify-center text-white`}
+              className="bg-gradient-to-br from-purple-700 via-pink-600 to-red-500 p-6 rounded-xl shadow-xl flex flex-col items-center justify-center text-white"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <div className="mb-3">{item.icon}</div>
+              <div className="mb-3">{renderDynamicIcon(item.icon)}</div>
               <h3 className="text-2xl font-extrabold">{item.value}</h3>
               <p className="text-sm text-white/90 mt-1">{item.label}</p>
             </motion.div>

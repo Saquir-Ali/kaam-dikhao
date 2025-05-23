@@ -52,8 +52,20 @@ const defaultData = {
     { platform: "email", url: "parth@example.com" },
     { platform: "twitter", url: "https://twitter.com/parthcodes" },
   ],
+  stats: [
+    { icon: "code", label: "Projects Completed", value: "28+" },
+    { icon: "🔥", label: "Open Source Heat", value: "1.2k Stars" },
+    { icon: "users", label: "Team Collaborations", value: "12+" },
+    { icon: "book-open", label: "Technical Articles", value: "35+" },
+    { icon: "activity", label: "Uptime Monitoring", value: "99.98%" },
+  ],
+  interests: [
+    { icon: "music", title: "Lo-fi Lover", description: "I code best with chillhop." },
+    { icon: "🔥", title: "Always Shipping", description: "Open-source addict." },
+    { icon: "feather", title: "Writer @ Heart", description: "Docs, blogs, zines." },
+    { icon: "coffee", title: "Masala Chai", description: "Fixes bugs & bad days." }
+  ]
 };
-
 export default function Template9({ data = {} }) {
   const [activeSection, setActiveSection] = useState("home");
   const user = useSelector((state) => state.user.user);
@@ -99,10 +111,10 @@ export default function Template9({ data = {} }) {
           title={finalData.title}
           bio={finalData.bio}
         />
-        <Stats9 />
+        <Stats9 stats={finalData.stats} />
         <Skills9 skills={finalData.skills} />
         <Projects9 projects={finalData.projects} />
-        <Spotlight9 />
+        <Spotlight9 highlights={finalData.interests}/>
         <Contact9 social={finalData.social} email={finalData.email} />
       </main>
       <Footer9 social={finalData.social} name={finalData.fullName} />

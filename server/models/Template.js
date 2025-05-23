@@ -9,6 +9,12 @@ const educationSchema = new mongoose.Schema({
   highlights: { type: [String], default: [] },
 }, { _id: false });
 
+const statSchema = new mongoose.Schema({
+  label: { type: String, required: true },  // e.g., "Projects Completed"
+  icon: { type: String, required: false },   // e.g., emoji or icon class
+  value: { type: String, required: true },  // e.g., "28+"
+}, { _id: false });
+
 // Interests Schema
 const interestSchema = new mongoose.Schema({
   title: { type: String, required: true },
@@ -111,7 +117,8 @@ const fieldSchema = new mongoose.Schema({
       'education',   // ✅ New
       'interests',
       'expertise',
-      'about'
+      'about',
+      'stats'
     ],
     required: true,
   },
