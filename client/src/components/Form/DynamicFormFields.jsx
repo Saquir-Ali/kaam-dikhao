@@ -3,6 +3,7 @@ import { EducationField } from "./EducationField";
 import { ExperianceField } from "./ExperienceField";
 import { ExpertiseField } from "./ExpertiseField";
 import { InterestField } from "./InterestField";
+import { MyJourneyField } from "./MyJourneyField";
 import { ProjectField } from "./ProjectField";
 import { SkillField } from "./SkillsField";
 import { SocialField } from "./SocialField";
@@ -171,6 +172,15 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
       case "stats":
         return (
           <StatsField
+            key={field.name}
+            value={formData[field.name] || []}
+            max={config.max || 6}
+            onChange={(newValue) => onChange(field.name, newValue)}
+          />
+        );
+      case "myJourney":
+        return (
+          <MyJourneyField
             key={field.name}
             value={formData[field.name] || []}
             max={config.max || 6}
