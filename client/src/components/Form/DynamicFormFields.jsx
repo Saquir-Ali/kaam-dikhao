@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import normalizeProjects from "../../../utils/normalizeProjects";
 import { AboutField } from "./AboutField";
 import { EducationField } from "./EducationField";
 import { ExperianceField } from "./ExperienceField";
@@ -12,22 +14,37 @@ import { StatsField } from "./StatsField";
 export const DynamicFormFields = ({ fields, formData, onChange }) => {
   const baseInputStyles =
     "mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500";
-  const renderField = (field, index) => {
+
+  // Normalize all projects fields ahead of rendering
+  const normalizedProjectsMap = useMemo(() => {
+    const result = {};
+    fields.forEach((field) => {
+      if (field.type === "projects") {
+        result[field.name] = normalizeProjects(formData[field.name] || []);
+      }
+    });
+    return result;
+  }, [fields, formData]);
+
+  const handleInputChange = (e, field) => {
+    const { name, value, files, type } = e.target;
     const config = field.config || {};
 
-    const handleInputChange = (e) => {
-      const { name, value, files, type } = e.target;
-      if (type === "file") {
-        const selected = field.type === "imageList" || field.type === "file"
+    if (type === "file") {
+      const selected =
+        field.type === "imageList" || field.type === "file"
           ? config.max && config.max > 1
             ? Array.from(files).slice(0, config.max)
             : files[0]
           : files[0];
-        onChange(name, selected);
-      } else {
-        onChange(name, value);
-      }
-    };
+      onChange(name, selected);
+    } else {
+      onChange(name, value);
+    }
+  };
+
+  const renderField = (field, index) => {
+    const config = field.config || {};
 
     switch (field.type) {
       case "text":
@@ -36,11 +53,12 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
           <input
             key={index}
             type={field.type}
+            id={field.name}
             name={field.name}
             required={field.required}
             placeholder={field.label}
             value={formData[field.name] || ""}
-            onChange={handleInputChange}
+            onChange={(e) => handleInputChange(e, field)}
             className={baseInputStyles}
           />
         );
@@ -49,11 +67,12 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
         return (
           <textarea
             key={index}
+            id={field.name}
             name={field.name}
             placeholder={field.label}
             rows="4"
             value={formData[field.name] || ""}
-            onChange={handleInputChange}
+            onChange={(e) => handleInputChange(e, field)}
             className={baseInputStyles}
           />
         );
@@ -64,37 +83,42 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
           <input
             key={index}
             type="file"
+            id={field.name}
             accept="image/*"
             name={field.name}
             multiple={field.type === "imageList"}
-            onChange={handleInputChange}
+            onChange={(e) => handleInputChange(e, field)}
             className="mt-1 w-full text-sm"
           />
         );
+
       case "file":
         return (
           <input
             key={index}
             type="file"
+            id={field.name}
             name={field.name}
             accept={config.allowedMimeTypes?.join(',')}
             multiple={config.max && config.max > 1}
-            onChange={handleInputChange}
+            onChange={(e) => handleInputChange(e, field)}
             className="mt-1 w-full text-sm"
           />
         );
+
       case "projects":
         return (
           <ProjectField
             key={field.name}
             name={field.name}
             label={field.label}
-            value={formData[field.name] || []}
+            value={normalizedProjectsMap[field.name]}
+            onChange={(newValue) => onChange(field.name, newValue)}
             max={config.max || 5}
             showGithub={config.showGithub !== false}
             showLiveURI={config.showLiveURI !== false}
             showTags={config.showTags !== false}
-            onChange={(newValue) => onChange(field.name, newValue)}
+            showImage={config?.showImage !== false}
           />
         );
 
@@ -108,6 +132,7 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
             />
           </div>
         );
+
       case "skills":
         return (
           <SkillField
@@ -169,6 +194,7 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
             onChange={(newValue) => onChange(field.name, newValue)}
           />
         );
+
       case "stats":
         return (
           <StatsField
@@ -178,6 +204,7 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
             onChange={(newValue) => onChange(field.name, newValue)}
           />
         );
+
       case "myJourney":
         return (
           <MyJourneyField
@@ -187,15 +214,17 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
             onChange={(newValue) => onChange(field.name, newValue)}
           />
         );
+
       default:
         return null;
     }
   };
+
   return (
     <>
       {fields.map((field, index) => (
-        <div key={index}>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+        <div key={field.name}>
+          <label htmlFor={field.name} className="block text-sm font-medium text-gray-700 mb-1">
             {field.label}
             {field.required && <span className="text-red-500 ml-1">*</span>}
           </label>

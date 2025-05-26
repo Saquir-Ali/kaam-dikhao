@@ -33,26 +33,26 @@ exports.submitTemplate = async (req, res) => {
     const userId = req.user._id;
     const { id: templateId } = req.params;
     const rawFieldValues = req.body;
-
     const template = await Template.findOne({ templateId });
     if (!template) return res.status(404).json({ error: "Template not found" });
 
     const user = await User.findById(userId);
     if (!user.purchasedTemplates.includes(templateId)) {
-      return res.status(403).json({ message: 'Template not purchased' });
+      return res.status(403).json({ message: "Template not purchased" });
     }
 
+    // Clone raw fields to modify safely
     const fieldValues = { ...rawFieldValues };
     const fileMap = {};
 
-    // 📁 Handle file uploads
+    // Upload files to Cloudinary and build fileMap
     if (req.files && req.files.length > 0) {
       for (const file of req.files) {
         const fieldName = file.fieldname;
 
         const result = await uploadToCloudinary({
           filePath: file.path,
-          type: 'file',
+          type: "file",
           userId,
           templateName: template.name,
           imageName: file.originalname,
@@ -61,7 +61,9 @@ exports.submitTemplate = async (req, res) => {
         fs.unlinkSync(file.path);
 
         if (!result.success) {
-          return res.status(400).json({ error: `Failed to upload ${file.originalname}: ${result.error}` });
+          return res
+            .status(400)
+            .json({ error: `Failed to upload ${file.originalname}: ${result.error}` });
         }
 
         fileMap[fieldName] = {
@@ -73,14 +75,33 @@ exports.submitTemplate = async (req, res) => {
       }
     }
 
-    // Replace file fields in fieldValues
-    for (const field of template.fields) {
-      const { name, type } = field;
-      if (['file', 'image'].includes(type) && fileMap[name]) {
-        fieldValues[name] = fileMap[name];
+    // Inject file upload metadata into nested fields, parsing JSON strings if necessary
+    for (const key in fileMap) {
+      const match = key.match(/^(\w+)\[(\d+)]\[(\w+)]$/); // e.g., projects[0][image]
+      if (match) {
+        const [, arrayField, indexStr, subField] = match;
+        const index = Number(indexStr);
+
+        // Parse JSON if still a string
+        if (typeof fieldValues[arrayField] === "string") {
+          try {
+            fieldValues[arrayField] = JSON.parse(fieldValues[arrayField]);
+          } catch {
+            fieldValues[arrayField] = [];
+          }
+        }
+
+        if (!Array.isArray(fieldValues[arrayField])) fieldValues[arrayField] = [];
+        if (!fieldValues[arrayField][index]) fieldValues[arrayField][index] = {};
+
+        fieldValues[arrayField][index][subField] = fileMap[key];
+      } else {
+        // Top-level file fields (e.g., resume, profilePic)
+        fieldValues[key] = fileMap[key];
       }
     }
 
+    // Find existing submission
     const submission = await TemplateSubmission.findOne({ userId, templateId });
     if (!submission) {
       return await handleNewSubmission(fieldValues, template, user);
@@ -89,20 +110,18 @@ exports.submitTemplate = async (req, res) => {
     }
 
     // -------------------------
-    // 🚀 Create new submission
+    // Create new submission
     async function handleNewSubmission() {
       const now = new Date();
 
-      // 🧠 Determine subscription length from planPrice
       const planPrice = parseFloat(req.body.planPrice) || template.price;
       let months = 1;
       if (planPrice >= template.price * 3 * 0.95 - 1) months = 3;
-      if (planPrice >= template.price * 6 * 0.90 - 1) months = 6;
+      if (planPrice >= template.price * 6 * 0.9 - 1) months = 6;
 
       const subscriptionEnd = new Date(now.setMonth(now.getMonth() + months));
       const errors = [];
 
-      // Validate
       template.fields.forEach((field) => {
         let value = fieldValues[field.name];
         validateAndParseField(field, value, fieldValues, errors);
@@ -114,14 +133,14 @@ exports.submitTemplate = async (req, res) => {
 
       let customURI = req.body.customURI;
       if (!customURI) {
-        const username = user.username || user.email.split('@')[0];
+        const username = user.username || user.email.split("@")[0];
         const randomSuffix = Math.random().toString(36).substring(2, 6);
         customURI = `${username}-${templateId.slice(-4)}-${randomSuffix}`;
       }
 
       let existingURI = await TemplateSubmission.findOne({ customURI });
       while (existingURI) {
-        customURI += '-' + Math.random().toString(36).substring(2, 4);
+        customURI += "-" + Math.random().toString(36).substring(2, 4);
         existingURI = await TemplateSubmission.findOne({ customURI });
       }
 
@@ -130,7 +149,7 @@ exports.submitTemplate = async (req, res) => {
         templateId,
         fieldValues,
         customURI,
-        subscriptionEnd
+        subscriptionEnd,
       });
 
       await newSubmission.save();
@@ -139,12 +158,12 @@ exports.submitTemplate = async (req, res) => {
 
       return res.status(201).json({
         message: "Your portfolio is created!",
-        data: newSubmission
+        data: newSubmission,
       });
     }
 
     // -------------------------
-    // ✏️ Update existing submission
+    // Update existing submission
     async function handleUpdateSubmission(submission, fieldValues, template, user) {
       const errors = [];
       const updatedFieldValues = { ...submission.fieldValues };
@@ -156,10 +175,13 @@ exports.submitTemplate = async (req, res) => {
           value = submission.fieldValues[field.name];
         }
 
-        if (typeof value === 'string' && ["list", "imageList", "object"].includes(field.type)) {
+        if (
+          typeof value === "string" &&
+          ["list", "imageList", "object", "projects"].includes(field.type)
+        ) {
           try {
             value = JSON.parse(value);
-          } catch (err) {
+          } catch {
             errors.push(`${field.label} must be valid JSON`);
           }
         }
@@ -192,19 +214,22 @@ exports.submitTemplate = async (req, res) => {
 
       return res.status(200).json({
         message: "Your portfolio has been updated!",
-        data: updatedSubmission
+        data: updatedSubmission,
       });
     }
 
     // -------------------------
-    // 🛠 Validation helper
+    // Validation helper
     function validateAndParseField(field, value, fieldValues, errors) {
-      if (typeof value === 'string' && ["list", "imageList", "object"].includes(field.type)) {
+      if (
+        typeof value === "string" &&
+        ["list", "imageList", "object", "projects"].includes(field.type)
+      ) {
         try {
           const parsed = JSON.parse(value);
           fieldValues[field.name] = parsed;
           value = parsed;
-        } catch (err) {
+        } catch {
           errors.push(`${field.label} must be valid JSON`);
         }
       }
@@ -225,13 +250,11 @@ exports.submitTemplate = async (req, res) => {
         errors.push(`${field.label} must be an image URL`);
       }
     }
-
   } catch (err) {
     console.error("Submit Error", err);
     res.status(500).json({ error: "Error submitting template" });
   }
 };
-
 exports.getUserSubmissions = async (req, res) => {
   try {
     // Fetch user's submissions

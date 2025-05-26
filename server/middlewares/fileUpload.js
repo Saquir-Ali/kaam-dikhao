@@ -1,38 +1,57 @@
-// middleware/fileUpload.js
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 
-// Create uploads directory if it doesn't exist
+// Create uploads directories if not existing
+const createDirIfNotExist = (dir) => {
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+};
+
 const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    const dir = './uploads/files'; // 👈 Optional: separate folder for files
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
-    }
+  destination: (req, file, cb) => {
+    const isImage = file.mimetype.startsWith('image/');
+    const dir = isImage ? './uploads/images' : './uploads/files';
+
+    createDirIfNotExist(dir);
     cb(null, dir);
   },
-  filename: function (req, file, cb) {
-    const ext = path.extname(file.originalname);
-    const unique = Date.now() + '-' + Math.round(Math.random() * 1e9);
-    cb(null, unique + ext);
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase();
+    const uniqueSuffix = `${Date.now()}-${Math.round(Math.random() * 1e9)}`;
+    cb(null, uniqueSuffix + ext);
   },
 });
 
-// File filter to allow only certain types
+// Allowed MIME types for both files and images
+const allowedMimeTypes = [
+  'application/pdf',
+  'application/zip',
+  'application/x-msdownload', // exe
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/jpg',
+  'image/gif',
+];
+
 const fileFilter = (req, file, cb) => {
-  const allowedMimeTypes = ['application/pdf', 'application/zip', 'application/x-msdownload'];
   if (!allowedMimeTypes.includes(file.mimetype)) {
-    return cb(new Error('Invalid file type. Only PDF, ZIP, EXE files are allowed.'));
+    // Pass a MulterError with a custom message for invalid file types
+    return cb(new multer.MulterError('LIMIT_UNEXPECTED_FILE', 'Invalid file type. Only PDF, ZIP, EXE, JPG, PNG, WEBP, GIF files are allowed.'));
   }
   cb(null, true);
 };
 
-// Multer upload configuration
+// Multer config
 const fileUpload = multer({
   storage,
   fileFilter,
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB limit
+  limits: {
+    fileSize: 10 * 1024 * 1024,    // 10 MB per file
+    fieldSize: 20 * 1024 * 1024,   // 20 MB for non-file fields (text data)
+  },
 });
 
 module.exports = fileUpload;
