@@ -15,7 +15,6 @@ const userSchema = new mongoose.Schema({
   username: {
     type: String,
     required: true,
-    unique: true, // For public URL
   },
   role :{
     type: String,

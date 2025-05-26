@@ -55,7 +55,7 @@ export default function Navbar() {
           {user ? (
             <>
               <span className="hidden md:inline text-cyan-300 text-sm mr-2">
-                Hello, <strong>{user.name || "User"}</strong>
+                Hello, <strong>{user?.username || "User"}</strong>
               </span>
               <button
                 className="navbar-button-outline"
