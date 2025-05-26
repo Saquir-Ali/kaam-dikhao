@@ -6,6 +6,7 @@ import Skills3 from "./src/components/Skills3";
 import Projects3 from "./src/components/Projects3";
 import Experience3 from "./src/components/Experience3";
 import Footer3 from "./src/components/Footer3";
+import normalizeProjects from "../../../../utils/normalizeProjects";
 
 const defaultData = {
   fullName: "Dev Singh",
@@ -27,6 +28,9 @@ const defaultData = {
       tags: ["React", "Node.js", "WebRTC"],
       liveURI: "#",
       github: "#",
+      image: {
+        secure_url: "https://wallpapercave.com/wp/wp6409639.jpg"
+      }
     },
     {
       title: "DevDashboard",
@@ -68,7 +72,7 @@ const defaultData = {
 export default function Template3({ data = {} }) {
   const [darkMode, setDarkMode] = useState(false);
   const finalData = { ...defaultData, ...data };
-
+  const normalizedProjects = normalizeProjects(finalData.projects);
   useEffect(() => {
     if (darkMode) {
       document.documentElement.classList.add("dark");
@@ -76,8 +80,6 @@ export default function Template3({ data = {} }) {
       document.documentElement.classList.remove("dark");
     }
   }, [darkMode]);
-
-  console.log(finalData)
 
   const [resumeBlobUrl, setResumeBlobUrl] = useState(null);
 
@@ -94,8 +96,6 @@ export default function Template3({ data = {} }) {
       setResumeBlobUrl(null);
     }
   }, [finalData.resume]);
-
-console.log("Final Resume Data:", finalData.resume)
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
       <CodeBackground3 />
@@ -112,10 +112,10 @@ console.log("Final Resume Data:", finalData.resume)
           bio={finalData.bio}
         />
         <Skills3 skills={finalData.skills} />
-        <Projects3 projects={finalData.projects} />
+        <Projects3 projects={normalizedProjects} />
         <Experience3 experience={finalData.experience} />
       </main>
-      <Footer3 social={finalData.social} email={finalData.email} resumeUrl={ finalData.resume?.secure_url || resumeBlobUrl  } />
+      <Footer3 social={finalData.social} email={finalData.email} resumeUrl={finalData.resume?.secure_url || resumeBlobUrl} />
     </div>
   );
 }

@@ -64,6 +64,28 @@ const defaultData = {
     { platform: "email", url: "you@example.com" },
     { platform: "twitter", url: "https://twitter.com/yourhandle" },
   ],
+  journey: [
+    {
+      year: "2020",
+      title: "Started Web Dev",
+      description: "Built my first portfolio using plain HTML, CSS, and JS.",
+    },
+    {
+      year: "2021",
+      title: "Learned React",
+      description: "Fell in love with components and started freelancing.",
+    },
+    {
+      year: "2022",
+      title: "Explored Backend",
+      description: "Worked with Node, Firebase, and learned auth & APIs.",
+    },
+    {
+      year: "2023",
+      title: "UI/UX + 3D",
+      description: "Shifted focus to animations, storytelling, and 3D scenes.",
+    },
+  ]
 };
 
 export default function Template10({ data = {} }) {
@@ -112,7 +134,7 @@ export default function Template10({ data = {} }) {
           title={finalData.title}
           bio={finalData.bio}
         />
-        <About10 />
+        <About10 aboutPoints={finalData.journey}/>
         <Skills10 skills={finalData.skills} />
         <Projects10 projects={finalData.projects} />
         <Contact10 social={finalData.social} email={finalData.email} />

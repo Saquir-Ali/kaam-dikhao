@@ -1,36 +1,37 @@
 import { motion } from "framer-motion";
-import { FiCoffee, FiMusic, FiFeather, FiGlobe } from "react-icons/fi";
+import * as FiIcons from "react-icons/fi";
 
-const highlights = [
-  {
-    icon: <FiMusic />,
-    title: "Lo-fi lover",
-    description: "I code best when there’s chillhop playing in the background.",
-  },
-  {
-    icon: <FiFeather />,
-    title: "Writer @ heart",
-    description: "I love documenting ideas — blogs, zines, or even CLI notes.",
-  },
-  {
-    icon: <FiGlobe />,
-    title: "Internet Explorer",
-    description:
-      "Not the browser. I spend time exploring tools, docs, and APIs.",
-  },
-  {
-    icon: <FiCoffee />,
-    title: "Chai over Coffee",
-    description: "A good cup of masala chai fixes everything (including bugs).",
-  },
-];
+// 🔧 Convert kebab/snake_case to PascalCase
+const toPascalCase = (str) =>
+  str.replace(/[-_](.)/g, (_, c) => c.toUpperCase()).replace(/^(.)/, (_, c) => c.toUpperCase());
 
-const Spotlight9 = () => {
+// 🔍 Check if a string is an emoji
+const isEmoji = (str) => /^[^\p{Letter}\p{Number}]{1,2}$/u.test(str);
+
+// 🧠 Render icon dynamically (emoji, string name, or JSX)
+const renderDynamicIcon = (icon) => {
+  if (typeof icon === "object" && icon !== null && icon.$$typeof) {
+    return icon; // JSX element like <FiCoffee />
+  }
+
+  if (typeof icon === "string" && isEmoji(icon)) {
+    return <span className="text-2xl leading-none">{icon}</span>; // Emoji
+  }
+
+  if (typeof icon === "string") {
+    const IconComponent = FiIcons["Fi" + toPascalCase(icon)];
+    return IconComponent ? <IconComponent size={24} /> : <FiIcons.FiTerminal size={24} />;
+  }
+
+  return <FiIcons.FiTerminal size={24} />; // Fallback icon
+};
+
+// 🌟 Spotlight Component
+const Spotlight9 = ({ highlights = [] }) => {
+  if (!Array.isArray(highlights)) return null;
+
   return (
-    <section
-      id="spotlight"
-      className="bg-black text-white py-24 border-t border-neutral-800"
-    >
+    <section id="spotlight" className="bg-black text-white py-24 border-t border-neutral-800">
       <div className="max-w-6xl mx-auto px-6">
         <motion.h2
           className="text-3xl md:text-4xl font-bold text-center mb-16"
@@ -43,16 +44,18 @@ const Spotlight9 = () => {
         </motion.h2>
 
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
-          {highlights.map((item, i) => (
+          {highlights.map((item, index) => (
             <motion.div
-              key={i}
+              key={index}
               className="bg-neutral-900 border border-neutral-800 p-6 rounded-xl text-center hover:shadow-pink-500/30 transition"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
             >
-              <div className="text-pink-500 text-2xl mb-3">{item.icon}</div>
+              <div className="text-pink-500 text-2xl mb-3">
+                {renderDynamicIcon(item.icon)}
+              </div>
               <h4 className="text-lg font-semibold text-white">{item.title}</h4>
               <p className="text-sm text-gray-400 mt-2">{item.description}</p>
             </motion.div>

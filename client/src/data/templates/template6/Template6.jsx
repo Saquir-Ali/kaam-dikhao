@@ -12,7 +12,7 @@ import { useSelector } from "react-redux";
 import { getParsedSubmissionFieldValues } from "../../../../utils/parseFieldValues.js";
 
 const defaultData = {
-  fullName: "ALEX CARTER",
+  fullName: "Jhon bestro",
   title: "CREATIVE DEVELOPER",
   bio: "Building immersive digital experiences with bleeding-edge tech. Specializing in interactive design & futuristic web solutions.",
   email: "hello@alexcarter.dev",

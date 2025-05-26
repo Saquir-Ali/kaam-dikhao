@@ -61,6 +61,23 @@ const defaultData = {
     { platform: "email", url: "you@example.com" },
     { platform: "twitter", url: "https://twitter.com/yourusername" },
   ],
+  interests: [
+    {
+      icon: "code",
+      title: "Frontend Development",
+      description: "Building UIs using React and Tailwind CSS.",
+    },
+    {
+      icon: "layers",
+      title: "Backend & APIs",
+      description: "Building secure APIs with Node.js and MongoDB.",
+    },
+    {
+      icon: "users",
+      title: "Team Collaboration",
+      description: "Using Git and agile workflows in teams.",
+    },
+  ],
 };
 
 export default function Template7({ data = {} }) {
@@ -106,7 +123,7 @@ export default function Template7({ data = {} }) {
         />
         <Skills7 skills={finalData.skills} />
         <Projects7 projects={finalData.projects} />
-        <WhatICanDo7 />
+        <WhatICanDo7 capabilities={finalData.interests} />
         <Contact7 social={finalData.social} email={finalData.email} />
       </main>
       <Footer7 social={finalData.social} name={finalData.fullName} />

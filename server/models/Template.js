@@ -9,6 +9,19 @@ const educationSchema = new mongoose.Schema({
   highlights: { type: [String], default: [] },
 }, { _id: false });
 
+const myJourneySchema = new mongoose.Schema({
+  title :{type : String, required :true },
+  description :{type : String, required :false },
+  year :{type : String, required :true }
+},{ _id: false })
+
+
+const statSchema = new mongoose.Schema({
+  label: { type: String, required: true },  // e.g., "Projects Completed"
+  icon: { type: String, required: false },   // e.g., emoji or icon class
+  value: { type: String, required: true },  // e.g., "28+"
+}, { _id: false });
+
 // Interests Schema
 const interestSchema = new mongoose.Schema({
   title: { type: String, required: true },
@@ -16,13 +29,24 @@ const interestSchema = new mongoose.Schema({
   icon: { type: String }, // Emoji or icon string
 }, { _id: false });
 
-
+const expertise = new mongoose.Schema({
+  name: { type: String, required: true },
+  description: {
+    type: String,
+    required: false,
+  }
+},{_id:false});
 // Image Schema
 const imageSchema = new mongoose.Schema({
   secure_url: String,
   public_id: String,
   width: Number,
   height: Number,
+}, { _id: false });
+
+//About schema 
+const aboutSchema = new mongoose.Schema({
+  line: { type: String, required: true }
 }, { _id: false });
 
 // Experience Schema
@@ -98,7 +122,11 @@ const fieldSchema = new mongoose.Schema({
       'experience',
       'file',
       'education',   // ✅ New
-      'interests'
+      'interests',
+      'expertise',
+      'about',
+      'stats',
+      'myJourney'
     ],
     required: true,
   },

@@ -1,28 +1,60 @@
+import * as FiIcons from "react-icons/fi";
 import { motion } from "framer-motion";
-import { FiCode, FiLayers, FiUsers } from "react-icons/fi";
 
-const capabilities = [
-  {
-    icon: <FiCode size={24} />,
-    title: "Frontend Development",
-    description:
-      "Building responsive and performant UIs using React, Tailwind CSS, and reusable components.",
-  },
-  {
-    icon: <FiLayers size={24} />,
-    title: "Backend & APIs",
-    description:
-      "Creating secure REST APIs with Node.js and MongoDB, and integrating with frontend apps.",
-  },
-  {
-    icon: <FiUsers size={24} />,
-    title: "Team Collaboration",
-    description:
-      "Using Git, GitHub, and agile workflows to contribute effectively in team projects.",
-  },
-];
+// Keyword-to-icon-name map for fallback
+const iconKeywordMap = {
+  frontend: "code",
+  backend: "layers",
+  api: "layers",
+  development: "code",
+  team: "users",
+  collaboration: "users",
+  database: "database",
+  debugging: "alert-circle",
+  performance: "activity",
+  devops: "settings",
+  ui: "layout",
+  ux: "layout",
+  d: "cpu",
+};
 
-const WhatICanDo7 = () => {
+// Convert kebab-case/snake_case to PascalCase (e.g., alert-circle → AlertCircle)
+const toPascalCase = (str) =>
+  str
+    .replace(/[-_](.)/g, (_, char) => char.toUpperCase())
+    .replace(/^(.)/, (_, char) => char.toUpperCase());
+
+// Detect if input is an emoji or symbol
+const isEmoji = (str) => /^[^\p{Letter}\p{Number}]{1,2}$/u.test(str);
+
+// Choose icon: emoji > icon string > title keyword > fallback
+const renderIcon = (item) => {
+  const userIcon = item.icon;
+
+  // 1. Direct emoji/icon string
+  if (userIcon && isEmoji(userIcon)) {
+    return <span className="text-2xl">{userIcon}</span>;
+  }
+
+  // 2. React icon from string (e.g., "alert-circle")
+  const iconName = userIcon || guessIconNameFromTitle(item.title);
+  const componentName = "Fi" + toPascalCase(iconName);
+  const IconComponent = FiIcons[componentName];
+
+  // 3. Valid icon component or fallback
+  return IconComponent ? <IconComponent size={24} /> : <FiIcons.FiTerminal size={24} />;
+};
+
+// Guess icon name from title
+const guessIconNameFromTitle = (title) => {
+  const lower = title.toLowerCase();
+  for (const [keyword, icon] of Object.entries(iconKeywordMap)) {
+    if (lower.includes(keyword)) return icon;
+  }
+  return "terminal";
+};
+
+const WhatICanDo7 = ({ capabilities }) => {
   return (
     <section
       id="whatican"
@@ -50,8 +82,8 @@ const WhatICanDo7 = () => {
               transition={{ duration: 0.4, delay: i * 0.1 }}
             >
               <div className="flex items-center gap-4 mb-4 text-green-400">
-                <div className="p-3 bg-green-400/10 rounded-full">
-                  {item.icon}
+                <div className="p-3 bg-green-400/10 rounded-full flex items-center justify-center">
+                  {renderIcon(item)}
                 </div>
                 <h4 className="text-lg font-bold text-white">{item.title}</h4>
               </div>
