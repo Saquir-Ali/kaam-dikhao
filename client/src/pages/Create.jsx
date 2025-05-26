@@ -15,9 +15,12 @@ export default function Create() {
 
   const { template, submission } = useSelector((state) => state);
   const { current: templateData, loading, error } = template;
-  
+
   const { userSubmissions } = submission;
-  const userSubmittedValues = parseSubmissionFieldValues(userSubmissions, templateId);
+  const userSubmittedValues = parseSubmissionFieldValues(
+    userSubmissions,
+    templateId
+  );
   const [Component, setComponent] = useState(null);
   const [formData, setFormData] = useState({});
 
@@ -40,18 +43,24 @@ export default function Create() {
     setFormData((prev) => ({ ...prev, [fieldName]: value }));
   };
 
-  if (!templateId) return <p className="p-4">Invalid or missing template ID.</p>;
+  if (!templateId)
+    return <p className="p-4">Invalid or missing template ID.</p>;
   if (loading) return <p className="p-4">Loading template...</p>;
   if (error) return <p className="p-4 text-red-600">Error: {error}</p>;
   return (
-    <div className="flex w-full h-screen">
+    <div className="flex w-full h-screen bg-gray-50">
       {/* Left Form Section (30% width) */}
       <div className="w-1/3 h-full bg-white border-r border-gray-200 p-6 overflow-y-auto">
         <FormSection formData={formData} onChange={handleChange} />
       </div>
       {/* Right Portfolio Preview Section (70% width) */}
       <div className="w-2/3 h-full overflow-y-auto p-4 bg-gray-50">
-        <PreviewSection Component={Component} data={{...userSubmittedValues, ...formData}} />
+        <div className="min-h-full w-full">
+          <PreviewSection
+            Component={Component}
+            data={{ ...userSubmittedValues, ...formData }}
+          />
+        </div>
       </div>
     </div>
   );

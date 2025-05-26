@@ -96,23 +96,23 @@ export default function Template8({ data = {} }) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-black text-white overflow-x-hidden relative">
-      {/* Background elements with proper z-index */}
-      <div className="fixed inset-0 -z-0">
-        <GlitchBackground8 />
-      </div>
-      <div className="fixed inset-0 -z-0">
+    <div className="min-h-screen bg-black text-white overflow-hidden relative">
+      {/* Background Particle Ring - Ensure it stays behind content */}
+      <div className="absolute inset-0 z-0 ">
         <ParticleRing8 />
       </div>
 
-      {/* Content Layers */}
+      {/* Header - Above particles but below main content */}
       <div className="relative z-10">
         <Header8
           name={finalData.fullName}
           activeSection={activeSection}
           social={finalData.social}
         />
+      </div>
 
+      {/* Main Content - Above particles */}
+      <div className="relative z-10">
         <main>
           <Hero8
             name={finalData.fullName}

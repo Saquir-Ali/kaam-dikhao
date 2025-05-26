@@ -11,7 +11,7 @@ const Header10 = ({ name, activeSection, social }) => {
 
   return (
     <header className="h-12 flex items-center">
-      <div className="w-full flex items-center justify-between">
+      <div className="flex  items-center justify-between">
         {/* Name/Logo */}
         <div className="font-mono text-white text-sm tracking-wide">
           ~/<span className="text-pink-500">{name.split(" ").slice(-1)}</span>

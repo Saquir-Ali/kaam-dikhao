@@ -39,7 +39,7 @@ const GlitchBackground8 = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 w-full h-full pointer-events-none opacity-30 z-0"
+      className=" inset-0 pointer-events-none opacity-30 z-0"
     />
   );
 };

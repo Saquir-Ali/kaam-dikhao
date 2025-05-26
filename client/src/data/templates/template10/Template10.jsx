@@ -95,9 +95,9 @@ export default function Template10({ data = {} }) {
   }, []);
 
   return (
-    <div className="bg-black text-white min-h-screen font-sans">
-      <div className="fixed top-0 left-0 right-0 z-50 flex justify-center bg-black/30 backdrop-blur-md border-b border-white/10 py-2 ">
-        <div className="w-[85%] max-w-5xl px-4">
+    <div className="bg-black text-white font-sans">
+      <div className="relative top-0 w-[85%] space-y-32 mx-auto z-50 flex justify-center bg-black/30 backdrop-blur-md border-b border-white/10 py-2 ">
+        <div className=" justify-center w-[85%] max-w-5xl px-4">
           <Header10
             name={finalData.fullName}
             activeSection={activeSection}
