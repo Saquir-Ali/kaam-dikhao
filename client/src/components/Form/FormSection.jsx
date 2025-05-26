@@ -50,10 +50,11 @@ export default function FormSection({ formData, onChange }) {
         setShowPricing(true);
         return;
       }
-      const result = await handleBuy({
-        ...template,
-        price: selectedPlan.price,
-      }, user);
+      const result = await handleBuy(
+        { ...template, price: selectedPlan.price },
+        user,
+        selectedPlan.duration
+      );
       if (result?.success) {
         const uri = await handleSubmit(template.templateId, submissionData);
         if (uri) setGeneratedUri(uri);

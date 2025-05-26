@@ -18,11 +18,11 @@ export const getUserSubmissions = createAsyncThunk(
 
 export const renewExpiredSubmission = createAsyncThunk(
   "submission/renewExpiredSubmission",
-  async ({ expiredSubmissionId, months }, thunkAPI) => {
+  async ({ expiredSubmissionId }, thunkAPI) => {  // Removed months here
     try {
       const response = await axios.patch(
         `${API_BASE}/submissions/${expiredSubmissionId}/renew`,
-        { months },
+        {}, // No body needed now
         {
           withCredentials: true,
         }
