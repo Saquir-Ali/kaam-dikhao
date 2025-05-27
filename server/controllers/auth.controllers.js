@@ -1,3 +1,4 @@
+const SiteStats = require('../models/SiteStats');
 const User = require('../models/Users');
 const generateToken = require('../utils/generateToken');
 const sendEmail = require('../utils/sendEmail');
@@ -61,6 +62,14 @@ exports.signup = async (req, res) => {
 
     const user = await User.create({ username, email, password, role: 'user' });
     const token = generateToken(user._id);
+
+    // Update SiteStats totalUsers count
+    let stats = await SiteStats.findOne();
+    if (!stats) {
+      stats = new SiteStats();
+    }
+    stats.totalUsers = (stats.totalUsers || 0) + 1;
+    await stats.save();
 
     const options = {
       httpOnly: true,

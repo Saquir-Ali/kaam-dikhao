@@ -40,6 +40,9 @@ app.use('/api/profile',require('./routes/profile.routes'));
 app.use('/api/payment',require('./routes/payment.routes'));
 app.use('/api/webhook',require('./routes/webhook.routes'));
 app.use('/api/user',require('./routes/user.routes'))
+app.use('/api/feedback',require('./routes/feedback.routes'))
+app.use('/api/stats', require('./routes/stats.routes'));
+
 // Port
 const PORT = process.env.PORT || 5000;
 app.listen(PORT,'0.0.0.0',() => console.log(`Server running on port ${PORT}`));
