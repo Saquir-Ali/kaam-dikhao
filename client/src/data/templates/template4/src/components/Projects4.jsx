@@ -1,7 +1,12 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
+import usePreviewImage from "../../../../../../hooks/usePreviewImage";
 
 const ProjectCard = ({ title, description, tags, liveURI, github, image }) => {
+
+ const previewUrl = usePreviewImage(image);
+
   return (
     <motion.div
       className="bg-gray-900 rounded-xl overflow-hidden border border-gray-800 hover:border-cyan-400/50 transition-colors group"
@@ -11,9 +16,13 @@ const ProjectCard = ({ title, description, tags, liveURI, github, image }) => {
       transition={{ duration: 0.5 }}
       whileHover={{ y: -5 }}
     >
-      <div className="relative h-64 overflow-hidden">
+      <div
+        className="relative h-64 overflow-hidden bg-cover bg-center"
+        style={{ backgroundImage: previewUrl ? `url(${previewUrl})` : undefined }}
+      >
         <div className="absolute inset-0 bg-gradient-to-br from-cyan-900/30 to-purple-900/30"></div>
         <div className="absolute inset-0 bg-black/30 group-hover:opacity-0 transition-opacity"></div>
+
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-br from-cyan-900/70 to-purple-900/70">
           <div className="text-center p-6">
             <h3 className="text-2xl font-bold mb-2">{title}</h3>

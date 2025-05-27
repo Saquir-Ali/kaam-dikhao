@@ -10,6 +10,7 @@ import Footer4 from "./src/components/Footer4";
 import Skills4 from "./src/components/Skills4";
 import { useSelector } from "react-redux";
 import { getParsedSubmissionFieldValues } from "../../../../utils/parseFieldValues.js";
+import normalizeProjects from "../../../../utils/normalizeProjects";
 
 const defaultData = {
   fullName: "Alex Carter",
@@ -34,7 +35,9 @@ const defaultData = {
       tags: ["React", "D3.js", "WebSockets"],
       link: "#",
       github: "#",
-      image: "/project1.jpg",
+      image: {
+        secure_url: "https://wallpapercave.com/wp/wp6409639.jpg"
+      }
     },
     {
       title: "QuantumAPI",
@@ -75,7 +78,7 @@ const defaultData = {
       ],
     },
   ],
-  social : [
+  social: [
     { platform: "github", url: "https://github.com/yourusername" },
     { platform: "linkedin", url: "https://linkedin.com/in/yourusername" },
     { platform: "email", url: "you@example.com" },
@@ -88,6 +91,7 @@ export default function Template4({ data = {} }) {
   const user = useSelector((state) => state.user.user);
   const parsedFieldValues = getParsedSubmissionFieldValues(user, "4");
   const finalData = { ...defaultData, ...parsedFieldValues, ...data };
+  const normalizedProjects = normalizeProjects(finalData.projects);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -125,9 +129,9 @@ export default function Template4({ data = {} }) {
           bio={finalData.bio}
         />
         <Skills4 skills={finalData.skills} />
-        <Projects4 projects={finalData.projects} />
+        <Projects4 projects={normalizedProjects} />
         <Experience4 experience={finalData.experience} />
-        <Contact4 social={finalData.social} email = {finalData.email} />
+        <Contact4 social={finalData.social} email={finalData.email} />
       </main>
 
       <Footer4 social={finalData.social} />

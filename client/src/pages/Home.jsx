@@ -1,6 +1,8 @@
 import { useEffect, lazy, Suspense } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAllTemplate } from "../../features/template/templateActions";
+import Loader from "../components/Common/Loader/Loader";
+import { fetchSiteStats } from "../../features/stats/statsActions";
 
 // Lazy-loaded components
 const Hero = lazy(() => import("../components/Home/Hero/Hero.jsx"));
@@ -16,15 +18,17 @@ const Footer = lazy(() => import("../components/Common/Footer/Footer.jsx"));
 const GlowEffect = lazy(() =>
   import("../data/templates/template4/src/components/GlowEffect")
 );
-import Loader from "../components/Common/Loader/Loader";
 
 export default function Home() {
   const dispatch = useDispatch();
   const { all, loading, error } = useSelector((state) => state.template);
-
+  const { siteStats } = useSelector((state) => state.stats);
+  
   useEffect(() => {
     dispatch(fetchAllTemplate());
+    dispatch(fetchSiteStats());
   }, [dispatch]);
+  console.log(siteStats)
 
   return (
     <div className="flex flex-col min-h-screen text-white overflow-x-hidden font-inter bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
@@ -41,13 +45,13 @@ export default function Home() {
 
         <main className="flex-1 flex flex-col">
           <div className="flex-1">
-            <Hero />
+            <Hero trustedUser={siteStats?.totalUsers}/>
           </div>
 
           <div className="relative z-10">
             <Showcase loading={loading} error={error} data={all} />
             <Features />
-            <Testimonials />
+            <Testimonials siteStats={siteStats}/>
             <FAQ />
             <CTA />
           </div>

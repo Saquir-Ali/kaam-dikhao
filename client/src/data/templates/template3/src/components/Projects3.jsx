@@ -1,36 +1,10 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
+import usePreviewImage from "../../../../../../hooks/usePreviewImage";
 
 const ProjectCard = ({ title, description, tags = [], liveURI, github, image }) => {
-  const [previewUrl, setPreviewUrl] = useState(null);
-  useEffect(() => {
-    if (!image) {
-      setPreviewUrl(null);
-      return;
-    }
-
-    // Handle local File object
-    if (image instanceof File) {
-      const objectUrl = URL.createObjectURL(image);
-      setPreviewUrl(objectUrl);
-      return () => URL.revokeObjectURL(objectUrl);
-    }
-
-    // Handle image object with secure_url property
-    if (typeof image === "object" && image.secure_url) {
-      setPreviewUrl(image.secure_url);
-      return;
-    }
-
-    // Handle string URL
-    if (typeof image === "string") {
-      setPreviewUrl(image);
-      return;
-    }
-
-    setPreviewUrl(null);
-  }, [image]);
+ const previewUrl = usePreviewImage(image);
 
   return (
     <motion.div

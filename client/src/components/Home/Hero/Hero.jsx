@@ -5,7 +5,7 @@ import Lottie from "lottie-react";
 import animationData from "../../../assets/coding-lottie.json";
 import ParticleBackground from "../../../data/templates/template4/src/components/ParticleBackground";
 
-const Hero = () => {
+const Hero = ({trustedUser}) => {
   const isMobile = useMediaQuery({ maxWidth: 768 });
 
   const fadeInUp = {
@@ -82,16 +82,15 @@ const Hero = () => {
                 {[1, 2, 3].map((i) => (
                   <img
                     key={i}
-                    src={`https://randomuser.me/api/portraits/${
-                      i % 2 === 0 ? "women" : "men"
-                    }/${i * 10}.jpg`}
+                    src={`https://randomuser.me/api/portraits/${i % 2 === 0 ? "women" : "men"
+                      }/${i * 10}.jpg`}
                     alt="User"
                     className="user-avatar"
                   />
                 ))}
               </div>
               <span>
-                Trusted by <span className="text-white">5,000+</span> creators
+                Trusted by <span className="text-white">{trustedUser + "+" || "100+"}</span> creators
               </span>
             </div>
           </motion.div>

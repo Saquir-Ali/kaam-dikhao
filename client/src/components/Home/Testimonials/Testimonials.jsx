@@ -51,8 +51,13 @@ const testimonials = [
   // },
 ];
 
-const Testimonials = () => {
+const Testimonials = ({ siteStats }) => {
   const isMobile = useMediaQuery({ maxWidth: 768 });
+  const {
+    averageRating = 0,
+    satisfactionRate = 0,
+  } = siteStats || {};
+
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -184,11 +189,11 @@ const Testimonials = () => {
           <div className="text-sm text-gray-300">Portfolios Created</div>
         </div>
         <div className="text-center">
-          <div className="text-3xl font-bold text-purple-400 mb-1">4.9★</div>
+          <div className="text-3xl font-bold text-purple-400 mb-1">{ averageRating + "★"||"4.9★"}</div>
           <div className="text-sm text-gray-300">Average Rating</div>
         </div>
         <div className="text-center">
-          <div className="text-3xl font-bold text-blue-400 mb-1">95%</div>
+          <div className="text-3xl font-bold text-blue-400 mb-1">{satisfactionRate+"%" ||"95%"}</div>
           <div className="text-sm text-gray-300">Satisfaction Rate</div>
         </div>
         <div className="text-center">
