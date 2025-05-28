@@ -5,6 +5,7 @@ const Purchase = require('../models/Purchase');
 const ExpiredTemplateSubmission = require('../models/ExpiredTemplateSubmission');
 const fs = require('fs');
 const uploadToCloudinary = require('../utils/uploadToCloudinary');
+const SiteStats = require('../models/SiteStats');
 
 exports.getAllTemplates = async (req, res) => {
   try {
@@ -163,6 +164,13 @@ exports.submitTemplate = async (req, res) => {
       await newSubmission.save();
       user.templateSubmissions.push(newSubmission._id);
       await user.save();
+      // Update SiteStats totalUsers count
+      let stats = await SiteStats.findOne();
+      if (!stats) {
+        stats = new SiteStats();
+      }
+      stats.portfolioCreated = (stats.portfolioCreated || 0) + 1;
+      await stats.save();
 
       return res.status(201).json({
         message: "Your portfolio is created!",

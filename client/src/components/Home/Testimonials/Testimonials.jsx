@@ -56,6 +56,7 @@ const Testimonials = ({ siteStats }) => {
   const {
     averageRating = 0,
     satisfactionRate = 0,
+    portfolioCreated = 0,
   } = siteStats || {};
 
 
@@ -185,15 +186,15 @@ const Testimonials = ({ siteStats }) => {
         transition={{ delay: 0.8, duration: 0.6 }}
       >
         <div className="text-center">
-          <div className="text-3xl font-bold text-cyan-400 mb-1">10K+</div>
+          <div className="text-3xl font-bold text-cyan-400 mb-1">{portfolioCreated || "10K"}+</div>
           <div className="text-sm text-gray-300">Portfolios Created</div>
         </div>
         <div className="text-center">
-          <div className="text-3xl font-bold text-purple-400 mb-1">{ averageRating + "★"||"4.9★"}</div>
+          <div className="text-3xl font-bold text-purple-400 mb-1">{averageRating || "4.9★"}★</div>
           <div className="text-sm text-gray-300">Average Rating</div>
         </div>
         <div className="text-center">
-          <div className="text-3xl font-bold text-blue-400 mb-1">{satisfactionRate+"%" ||"95%"}</div>
+          <div className="text-3xl font-bold text-blue-400 mb-1">{satisfactionRate || "70"}%</div>
           <div className="text-sm text-gray-300">Satisfaction Rate</div>
         </div>
         <div className="text-center">
