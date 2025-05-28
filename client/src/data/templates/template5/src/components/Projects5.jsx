@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
+import usePreviewImage from "../../../../../../hooks/usePreviewImage";
 
 const ProjectCard = ({ title, description, tags, link, github, image }) => {
+  const previewUrl = usePreviewImage(image);
   return (
     <motion.div
       className="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow group"
@@ -11,7 +13,10 @@ const ProjectCard = ({ title, description, tags, link, github, image }) => {
       transition={{ duration: 0.5 }}
       whileHover={{ y: -5 }}
     >
-      <div className="relative h-64 overflow-hidden">
+      <div
+        className="relative h-64 overflow-hidden"
+        style={{ backgroundImage: previewUrl ? `url(${previewUrl})` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}
+      >
         <div className="absolute inset-0 bg-gradient-to-br from-pink-500/10 to-purple-500/10 group-hover:opacity-0 transition-opacity"></div>
         <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
         <div className="absolute inset-0 flex items-end p-6">

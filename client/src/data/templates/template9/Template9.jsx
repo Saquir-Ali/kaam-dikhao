@@ -11,6 +11,8 @@ import Footer9 from "./src/components/Footer9";
 
 import { useSelector } from "react-redux";
 import { getParsedSubmissionFieldValues } from "../../../../utils/parseFieldValues.js";
+import normalizeProjects from "../../../../utils/normalizeProjects";
+import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2 } from "../../../../src/config/constantConfig";
 
 const defaultData = {
   fullName: "Parth Shah",
@@ -33,7 +35,9 @@ const defaultData = {
       tags: ["Python", "Automation", "ML"],
       link: "#",
       github: "#",
-      image: "/project1.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_1
+      }
     },
     {
       title: "QueryStats",
@@ -42,7 +46,9 @@ const defaultData = {
       tags: ["SQL", "React", "Charts"],
       link: "#",
       github: "#",
-      image: "/project2.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_2
+      }
     },
   ],
   experience: [],
@@ -71,6 +77,7 @@ export default function Template9({ data = {} }) {
   const user = useSelector((state) => state.user.user);
   const parsedFieldValues = getParsedSubmissionFieldValues(user, "9");
   const finalData = { ...defaultData, ...parsedFieldValues, ...data };
+  const normalizedProjects = normalizeProjects(finalData.projects);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -113,7 +120,7 @@ export default function Template9({ data = {} }) {
         />
         <Stats9 stats={finalData.stats} />
         <Skills9 skills={finalData.skills} />
-        <Projects9 projects={finalData.projects} />
+        <Projects9 projects={normalizedProjects} />
         <Spotlight9 highlights={finalData.interests}/>
         <Contact9 social={finalData.social} email={finalData.email} />
       </main>

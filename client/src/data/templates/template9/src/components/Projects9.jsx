@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { FiGithub, FiExternalLink } from "react-icons/fi";
-
+import usePreviewImage from "../../../../../../hooks/usePreviewImage";
 const ProjectCard = ({
   title,
   description,
@@ -10,11 +10,11 @@ const ProjectCard = ({
   image,
   flip,
 }) => {
+  const previewUrl = usePreviewImage(image);
   return (
     <motion.div
-      className={`flex flex-col md:flex-row ${
-        flip ? "md:flex-row-reverse" : ""
-      } gap-8 items-center mb-20`}
+      className={`flex flex-col md:flex-row ${flip ? "md:flex-row-reverse" : ""
+        } gap-8 items-center mb-20`}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -23,8 +23,8 @@ const ProjectCard = ({
       {/* Image */}
       <div className="md:w-1/2 w-full">
         <img
-          src={image}
-          alt={title}
+          src={previewUrl}
+          alt={`${title} Preview`}
           className="rounded-xl border-2 border-pink-500/40 shadow-lg hover:shadow-pink-500/30 transition"
         />
       </div>

@@ -7,7 +7,7 @@ import Projects3 from "./src/components/Projects3";
 import Experience3 from "./src/components/Experience3";
 import Footer3 from "./src/components/Footer3";
 import normalizeProjects from "../../../../utils/normalizeProjects";
-
+import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2 } from "../../../../src/config/constantConfig";
 const defaultData = {
   fullName: "Dev Singh",
   title: "Full Stack Developer",
@@ -29,7 +29,7 @@ const defaultData = {
       liveURI: "#",
       github: "#",
       image: {
-        secure_url: "https://wallpapercave.com/wp/wp6409639.jpg"
+        secure_url: IMAGE_SECURE_URI_1
       }
     },
     {
@@ -38,6 +38,9 @@ const defaultData = {
       tags: ["TypeScript", "Next.js", "Tailwind"],
       liveURI: "#",
       github: "#",
+      image: {
+        secure_url: IMAGE_SECURE_URI_2
+      }
     },
   ],
   experience: [

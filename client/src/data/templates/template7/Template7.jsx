@@ -10,6 +10,8 @@ import Footer7 from "./src/components/Footer7";
 
 import { useSelector } from "react-redux";
 import { getParsedSubmissionFieldValues } from "../../../../utils/parseFieldValues.js";
+import normalizeProjects from "../../../../utils/normalizeProjects";
+import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2, IMAGE_SECURE_URI_3 } from "../../../../src/config/constantConfig";
 
 const defaultData = {
   fullName: "Alex Carter",
@@ -34,7 +36,9 @@ const defaultData = {
       tags: ["React", "D3.js", "WebSockets"],
       link: "#",
       github: "#",
-      image: "/project1.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_1
+      }
     },
     {
       title: "QuantumAPI",
@@ -43,7 +47,9 @@ const defaultData = {
       tags: ["Node.js", "Redis", "TypeScript"],
       link: "#",
       github: "#",
-      image: "/project2.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_2
+      }
     },
     {
       title: "CodeHologram",
@@ -51,7 +57,9 @@ const defaultData = {
       tags: ["Three.js", "React", "WebGL"],
       link: "#",
       github: "#",
-      image: "/project3.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_3
+      }
     },
   ],
   experience: [],
@@ -85,6 +93,7 @@ export default function Template7({ data = {} }) {
   const user = useSelector((state) => state.user.user);
   const parsedFieldValues = getParsedSubmissionFieldValues(user, "7");
   const finalData = { ...defaultData, ...parsedFieldValues, ...data };
+  const normalizedProjects = normalizeProjects(finalData.projects);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -122,7 +131,7 @@ export default function Template7({ data = {} }) {
           bio={finalData.bio}
         />
         <Skills7 skills={finalData.skills} />
-        <Projects7 projects={finalData.projects} />
+        <Projects7 projects={normalizedProjects} />
         <WhatICanDo7 capabilities={finalData.interests} />
         <Contact7 social={finalData.social} email={finalData.email} />
       </main>

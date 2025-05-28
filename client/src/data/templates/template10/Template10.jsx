@@ -10,6 +10,8 @@ import Footer10 from "./src/components/Footer10";
 
 import { useSelector } from "react-redux";
 import { getParsedSubmissionFieldValues } from "../../../../utils/parseFieldValues.js";
+import normalizeProjects from "../../../../utils/normalizeProjects";
+import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2, IMAGE_SECURE_URI_3 } from "../../../../src/config/constantConfig";
 
 const defaultData = {
   fullName: "Your Name",
@@ -29,7 +31,9 @@ const defaultData = {
       tags: ["Next.js", "Three.js", "GSAP"],
       link: "#",
       github: "#",
-      image: "/gradientwave.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_1
+      }
     },
     {
       title: "CreatorHub",
@@ -38,7 +42,9 @@ const defaultData = {
       tags: ["React", "Firebase", "Stripe"],
       link: "#",
       github: "#",
-      image: "/creatorhub.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_2
+      }
     },
     {
       title: "GradientWave",
@@ -46,7 +52,9 @@ const defaultData = {
       tags: ["Next.js", "Three.js", "GSAP"],
       link: "#",
       github: "#",
-      image: "/gradientwave.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_3
+      }
     },
     {
       title: "CreatorHub",
@@ -55,7 +63,9 @@ const defaultData = {
       tags: ["React", "Firebase", "Stripe"],
       link: "#",
       github: "#",
-      image: "/creatorhub.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_1
+      }
     },
   ],
   social: [
@@ -93,6 +103,7 @@ export default function Template10({ data = {} }) {
   const user = useSelector((state) => state.user.user);
   const parsedFieldValues = getParsedSubmissionFieldValues(user, "10");
   const finalData = { ...defaultData, ...parsedFieldValues, ...data };
+  const normalizedProjects = normalizeProjects(finalData.projects);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -136,7 +147,7 @@ export default function Template10({ data = {} }) {
         />
         <About10 aboutPoints={finalData.journey}/>
         <Skills10 skills={finalData.skills} />
-        <Projects10 projects={finalData.projects} />
+        <Projects10 projects={normalizedProjects} />
         <Contact10 social={finalData.social} email={finalData.email} />
       </main>
 

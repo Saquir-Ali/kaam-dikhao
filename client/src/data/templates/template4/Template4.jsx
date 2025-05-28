@@ -11,6 +11,7 @@ import Skills4 from "./src/components/Skills4";
 import { useSelector } from "react-redux";
 import { getParsedSubmissionFieldValues } from "../../../../utils/parseFieldValues.js";
 import normalizeProjects from "../../../../utils/normalizeProjects";
+import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2, IMAGE_SECURE_URI_3 } from "../../../../src/config/constantConfig";
 
 const defaultData = {
   fullName: "Alex Carter",
@@ -36,7 +37,7 @@ const defaultData = {
       link: "#",
       github: "#",
       image: {
-        secure_url: "https://wallpapercave.com/wp/wp6409639.jpg"
+        secure_url: IMAGE_SECURE_URI_1
       }
     },
     {
@@ -46,7 +47,9 @@ const defaultData = {
       tags: ["Node.js", "Redis", "TypeScript"],
       link: "#",
       github: "#",
-      image: "/project2.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_2
+      }
     },
     {
       title: "CodeHologram",
@@ -54,7 +57,9 @@ const defaultData = {
       tags: ["Three.js", "React", "WebGL"],
       link: "#",
       github: "#",
-      image: "/project3.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_3
+      }
     },
   ],
   experience: [

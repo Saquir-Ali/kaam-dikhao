@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { FiGithub, FiExternalLink } from "react-icons/fi";
+import usePreviewImage from "../../../../../../hooks/usePreviewImage";
 
 const ProjectCard = ({
   number,
@@ -11,6 +12,7 @@ const ProjectCard = ({
   image,
   flip,
 }) => {
+ const previewUrl = usePreviewImage(image);
   const content = (
     <>
       <div className="flex-1 space-y-4">
@@ -55,8 +57,8 @@ const ProjectCard = ({
 
       <div className="flex-1">
         <img
-          src={image}
-          alt={title}
+          src={previewUrl}
+          alt={`${title} Preview`}
           className="rounded-xl border border-gray-800 shadow-lg w-full"
         />
       </div>

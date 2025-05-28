@@ -9,6 +9,8 @@ import Contact14 from "./src/components/Contact14";
 import Footer14 from "./src/components/Footer14";
 import BackgroundParticles14 from "./src/components/BackgroundParticles14";
 import Experience14 from "./src/components/Experience14"; // New component
+import normalizeProjects from "../../../../utils/normalizeProjects";
+import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2 } from "../../../../src/config/constantConfig";
 
 const defaultData = {
   fullName: "Aditya",
@@ -32,6 +34,9 @@ const defaultData = {
       image: "/algomaster.png",
       link: "#",
       github: "#",
+      image: {
+        secure_url: IMAGE_SECURE_URI_1
+      }
     },
     {
       title: "Contest Tracker",
@@ -41,6 +46,9 @@ const defaultData = {
       image: "/contest.png",
       link: "#",
       github: "#",
+      image: {
+        secure_url: IMAGE_SECURE_URI_2
+      }
     },
   ],
   experience: [
@@ -69,8 +77,8 @@ const defaultData = {
 export default function Template14({ data = {} }) {
   const user = useSelector((state) => state.user.user);
   const parsedFieldValues = getParsedSubmissionFieldValues(user, "14");
-
   const finalData = { ...defaultData, ...parsedFieldValues, ...data };
+  const normalizedProjects = normalizeProjects(finalData.projects); 
 
   return (
     <div className="text-white font-poppins">
@@ -96,7 +104,7 @@ export default function Template14({ data = {} }) {
         <div>
           <Skills14 skills={finalData.skills} />
           <Experience14 experience={finalData.experience} />
-          <Projects14 projects={finalData.projects} />
+          <Projects14 projects={normalizedProjects} />
           <Contact14 email={finalData.email} social={finalData.social} />
           <Footer14 name={finalData.fullName} />
         </div>

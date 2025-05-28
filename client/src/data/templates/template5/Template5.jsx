@@ -10,6 +10,8 @@ import Interests5 from "./src/components/Interests5";
 import { useSelector } from "react-redux";
 import { getParsedSubmissionFieldValues } from "../../../../utils/parseFieldValues.js";
 import ColorfulBackground from "./src/components/ColorfulBackground";
+import normalizeProjects from "../../../../utils/normalizeProjects";
+import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2, IMAGE_SECURE_URI_3 } from "../../../../src/config/constantConfig";
 
 const defaultData = {
   fullName: "Elon Musk",
@@ -41,7 +43,9 @@ const defaultData = {
       tags: ["Three.js", "GLSL", "React"],
       link: "#",
       github: "#",
-      image: "/project1.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_1
+      }
     },
     {
       title: "Moodify",
@@ -49,7 +53,9 @@ const defaultData = {
       tags: ["WebAudio API", "Machine Learning", "CSS"],
       link: "#",
       github: "#",
-      image: "/project2.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_2
+      }
     },
     {
       title: "Wanderlust",
@@ -57,7 +63,9 @@ const defaultData = {
       tags: ["React", "Mapbox", "Node.js"],
       link: "#",
       github: "#",
-      image: "/project3.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_3
+      }
     },
   ],
   education: [
@@ -124,7 +132,7 @@ export default function Template5({ data = {} }) {
   const user = useSelector((state) => state.user.user);
   const parsedFieldValues = getParsedSubmissionFieldValues(user, "5");
   const finalData = { ...defaultData, ...parsedFieldValues, ...data };
-
+  const normalizedProjects = normalizeProjects(finalData.projects);
   useEffect(() => {
     const handleScroll = () => {
       const sections = [
@@ -169,7 +177,7 @@ export default function Template5({ data = {} }) {
           bio={finalData.bio}
         />
         <Expertise5 expertise={finalData.expertise} />
-        <Projects5 projects={finalData.projects} />
+        <Projects5 projects={normalizedProjects} />
         <Education5 education={finalData.education} />
         <Interests5 interests={finalData.interests} />
         <Contact5 social={finalData.social} email={finalData.email} />

@@ -41,7 +41,6 @@ const defaultData = {
       tags: ["React", "Three.js", "WebGL"],
       link: "#",
       github: "#",
-      image: "/project1.jpg",
     },
     {
       title: "CYBER ORBIT",
@@ -49,7 +48,6 @@ const defaultData = {
       tags: ["WebGL", "GSAP", "TensorFlow.js"],
       link: "#",
       github: "#",
-      image: "/project2.jpg",
     },
     {
       title: "VOXEL SPACE",
@@ -57,7 +55,6 @@ const defaultData = {
       tags: ["Three.js", "Rust", "WASM"],
       link: "#",
       github: "#",
-      image: "/project3.jpg",
     },
   ],
   about: [

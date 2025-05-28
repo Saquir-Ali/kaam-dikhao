@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { FiGithub, FiExternalLink } from "react-icons/fi";
+import usePreviewImage from "../../../../../../hooks/usePreviewImage";
 
 const ProjectCard = ({ title, description, tags, link, github, image }) => {
+  const previewUrl = usePreviewImage(image);
   return (
     <motion.div
       className="flex-shrink-0 w-[280px] sm:w-[320px] bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800"
@@ -13,8 +15,8 @@ const ProjectCard = ({ title, description, tags, link, github, image }) => {
       {/* Image */}
       <div className="h-48 w-full overflow-hidden">
         <img
-          src={image}
-          alt={title}
+          src={previewUrl}
+          alt={`${title} Preview`}
           className="object-cover w-full h-full hover:scale-105 transition-transform duration-300"
         />
       </div>
