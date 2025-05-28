@@ -20,7 +20,7 @@ const faqs = [
     id: 3,
     question: "Is my portfolio mobile-friendly?",
     answer:
-      "Absolutely! Every portfolio created with Kaam Dikhao is fully responsive and looks perfect on all devices - smartphones, tablets, and desktops.",
+      "Absolutely! Every portfolio created with NextLayer is fully responsive and looks perfect on all devices - smartphones, tablets, and desktops.",
   },
   {
     id: 4,

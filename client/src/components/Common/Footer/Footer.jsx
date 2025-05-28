@@ -46,7 +46,7 @@ const Footer = () => {
       >
         {/* Brand section */}
         <motion.div variants={itemVariants}>
-          <h2 className="footer-brand">Kaam Dikhao</h2>
+          <h2 className="footer-brand">NextLayer</h2>
           <p className="footer-description">
             Build your stunning portfolio in minutes. Free, fast, and powerful.
           </p>
@@ -144,7 +144,7 @@ const Footer = () => {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.8 }}
       >
-        &copy; {currentYear} Kaam Dikhao. All rights reserved.
+        &copy; {currentYear} NextLayer. All rights reserved.
         <span className="block mt-1 text-xs opacity-70">
           Made with ❤️ in India
         </span>

@@ -9,7 +9,7 @@ const testimonials = [
     name: "Aarav Sharma",
     role: "Freelance Developer",
     quote:
-      "Kaam Dikhao transformed my portfolio in minutes! I landed 3 new clients within a week of using it.",
+      "NextLayer transformed my portfolio in minutes! I landed 3 new clients within a week of using it.",
     avatar: "https://randomuser.me/api/portraits/men/32.jpg",
     rating: 5,
   },

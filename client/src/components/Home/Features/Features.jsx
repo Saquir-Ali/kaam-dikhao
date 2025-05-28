@@ -128,7 +128,7 @@ const Features = () => {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3, duration: 0.6 }}
         >
-          Kaam Dikhao gives you everything you need to showcase your work in the
+          NextLayer gives you everything you need to showcase your work in the
           most impressive way possible.
         </motion.p>
       </div>

@@ -41,8 +41,8 @@ export default function Navbar() {
     <nav className="navbar fixed top-0 left-0 w-full z-50">
       <div className="max-w-7xl mx-auto flex justify-between items-center h-full px-4 md:px-6">
         {/* Logo */}
-        <Link to="/" className="navbar-logo" aria-label="Kaam Dikhao Home">
-          Kaam Dikhao
+        <Link to="/" className="navbar-logo" aria-label="NextLayer Home">
+          NextLayer
         </Link>
 
         {/* Status Message */}
