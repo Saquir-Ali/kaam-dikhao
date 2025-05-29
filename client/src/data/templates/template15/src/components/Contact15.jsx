@@ -1,20 +1,41 @@
 import { motion } from "framer-motion";
-import * as FiIcons from "react-icons/fi";
-import { FaLink } from "react-icons/fa";
+import * as FiIcons from "react-icons/fi"; // Feather icons
+import * as SiIcons from "react-icons/si"; // Simple Icons for wide brand coverage
+import { FaLink } from "react-icons/fa"; // Fallback icon
 
-const platformIconMap = {
+const iconMap = {
   github: FiIcons.FiGithub,
   linkedin: FiIcons.FiLinkedin,
-  twitter: FiIcons.FiTwitter,
   email: FiIcons.FiMail,
+  twitter: FiIcons.FiTwitter,
+  // Add more explicit icons here if you want
 };
 
-const Contact15 = ({ social, email }) => {
-  const renderIcon = (platform) => {
-    const key = platform.toLowerCase().trim();
-    return platformIconMap[key] || FaLink;
-  };
+const renderIcon = (platform) => {
+  if (!platform) return FaLink;
 
+  const key = platform.toLowerCase().trim();
+
+  // 1. Try feather icons (your existing map)
+  if (iconMap[key]) return iconMap[key];
+
+  // 2. Try Simple Icons from react-icons/si
+  const pascalCase = key
+    .split(/[\s-_]+/) // split by space, dash or underscore
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join("");
+  const simpleIconName = "Si" + pascalCase;
+
+  if (SiIcons[simpleIconName]) {
+    return SiIcons[simpleIconName];
+  }
+
+  // 3. Fallback icon
+  return FaLink;
+};
+
+const Contact15 = ({ social = [], email = "" }) => {
+  console.log(email)
   return (
     <section id="contact" className="py-24 ">
       <div className="max-w-6xl mx-auto px-6">
@@ -78,7 +99,9 @@ const Contact15 = ({ social, email }) => {
                     className="flex items-center space-x-3 p-4 bg-black/50 rounded-lg border-2 border-neon-blue/50 hover:border-neon-pink shadow-[0_0_10px_rgba(0,255,255,0.4)] transition-all"
                     whileHover={{ scale: 1.05 }}
                   >
-                    <span className="text-neon-pink text-xl">{<Icon />}</span>
+                    <span className="text-neon-pink text-xl">
+                      <Icon />
+                    </span>
                     <span className="font-['Orbitron'] text-sm text-neon-blue">
                       {item.platform}
                     </span>

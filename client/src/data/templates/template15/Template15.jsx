@@ -12,9 +12,10 @@ import Interests15 from "./src/components/Interests15"; // Added
 import NeonAvatar from "./src/components/NeonAvatar";
 import { useSelector } from "react-redux";
 import { getParsedSubmissionFieldValues } from "../../../../utils/parseFieldValues.js";
-
+import normalizeProjects from "../../../../utils/normalizeProjects";
+import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2, IMAGE_SECURE_URI_3 } from "../../../../src/config/constantConfig";
 const defaultData = {
-  fullName: "Alex Carter",
+  fullName: "Astro Flux",
   title: "Senior Software Engineer",
   bio: "Crafting high-performance applications with cutting-edge technologies. Specializing in scalable architectures and immersive user experiences.",
   email: "alex@example.com",
@@ -28,7 +29,11 @@ const defaultData = {
     { name: "Rust", level: 70 },
     { name: "Three.js", level: 65 },
   ],
-  interests: ["Gaming", "Sci-Fi Movies", "Music Production"], // Added
+  interests: [
+    { title: "Gaming", icon: "gamepad" },
+    { title: "Sci-Fi Movies", icon: "film" },
+    { title: "Music Production", icon: "music" },
+  ],
   projects: [
     {
       title: "NeonBoard",
@@ -37,7 +42,9 @@ const defaultData = {
       tags: ["React", "D3.js", "WebSockets"],
       link: "#",
       github: "#",
-      image: "/project1.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_1
+      }
     },
     {
       title: "QuantumAPI",
@@ -46,7 +53,9 @@ const defaultData = {
       tags: ["Node.js", "Redis", "TypeScript"],
       link: "#",
       github: "#",
-      image: "/project2.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_2
+      }
     },
     {
       title: "CodeHologram",
@@ -54,7 +63,9 @@ const defaultData = {
       tags: ["Three.js", "React", "WebGL"],
       link: "#",
       github: "#",
-      image: "/project3.jpg",
+      image: {
+        secure_url: IMAGE_SECURE_URI_3
+      }
     },
   ],
   experience: [
@@ -91,6 +102,7 @@ export default function Template15({ data = {} }) {
   const user = useSelector((state) => state.user.user);
   const parsedFieldValues = getParsedSubmissionFieldValues(user, "15");
   const finalData = { ...defaultData, ...parsedFieldValues, ...data };
+  const normalizedProjects = normalizeProjects(finalData.projects);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -138,7 +150,7 @@ export default function Template15({ data = {} }) {
         />
         <Skills15 skills={finalData.skills} />
         <Interests15 interests={finalData.interests} /> {/* Added */}
-        <Projects15 projects={finalData.projects} />
+        <Projects15 projects={normalizedProjects} />
         <Experience15 experience={finalData.experience} />
         <Contact15 social={finalData.social} email={finalData.email} />
         <NeonAvatar name={finalData.fullName || "Anonymous"} />

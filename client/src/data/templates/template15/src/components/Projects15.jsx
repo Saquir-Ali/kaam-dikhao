@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
+import usePreviewImage from "../../../../../../hooks/usePreviewImage";
 
 const ProjectCard = ({ title, description, tags, liveURI, github, image }) => {
+  const previewUrl = usePreviewImage(image);
   return (
     <motion.div
       className="relative bg-black/50 rounded-2xl overflow-hidden border-2 border-neon-blue/50 hover:border-neon-pink shadow-[0_0_15px_rgba(0,255,255,0.5)] transition-all group"
@@ -11,9 +13,16 @@ const ProjectCard = ({ title, description, tags, liveURI, github, image }) => {
       transition={{ duration: 0.6 }}
       whileHover={{ scale: 1.05 }}
     >
-      <div className="relative h-64 overflow-hidden">
+      <div
+        className="relative h-64 overflow-hidden bg-cover bg-center"
+        style={{
+          backgroundImage: `url(${previewUrl || ''})`,
+        }}
+      >
+        {/* Overlay Gradients */}
         <div className="absolute inset-0 bg-gradient-to-tr from-neon-pink/30 to-neon-blue/30"></div>
         <div className="absolute inset-0 bg-black/50 group-hover:opacity-0 transition-opacity duration-300"></div>
+        {/* Hover Content */}
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-tr from-neon-blue/70 to-neon-pink/70">
           <div className="text-center p-6">
             <h3 className="text-2xl font-['Orbitron'] font-bold text-neon-yellow mb-3">

@@ -1,6 +1,12 @@
 import React from "react";
 
-export const InterestField = ({ value, onChange, max = 5 }) => {
+export const InterestField = ({
+  value,
+  onChange,
+  max = 5,
+  showDescription = false,
+  showIcon = false,
+}) => {
   const handleChange = (index, key, val) => {
     const updated = [...value];
     updated[index] = { ...updated[index], [key]: val };
@@ -9,7 +15,10 @@ export const InterestField = ({ value, onChange, max = 5 }) => {
 
   const addInterest = () => {
     if (value.length < max) {
-      onChange([...value, { title: "", description: "", icon: "" }]);
+      onChange([
+        ...value,
+        { title: "", description: "", icon: "" },
+      ]);
     }
   };
 
@@ -29,19 +38,24 @@ export const InterestField = ({ value, onChange, max = 5 }) => {
             onChange={(e) => handleChange(idx, "title", e.target.value)}
             className="w-full border rounded px-2 py-1"
           />
-          <textarea
-            placeholder="Description"
-            value={item.description}
-            onChange={(e) => handleChange(idx, "description", e.target.value)}
-            className="w-full border rounded px-2 py-1"
-          />
-          <input
-            type="text"
-            placeholder="Icon (e.g. 🎨)"
-            value={item.icon}
-            onChange={(e) => handleChange(idx, "icon", e.target.value)}
-            className="w-full border rounded px-2 py-1"
-          />
+
+          {showDescription && (
+            <textarea
+              placeholder="Description"
+              value={item.description}
+              onChange={(e) => handleChange(idx, "description", e.target.value)}
+              className="w-full border rounded px-2 py-1"
+            />
+          )}
+          {showIcon && (
+            <input
+              type="text"
+              placeholder="Icon (e.g. 🎨) or Icon Name"
+              value={item.icon}
+              onChange={(e) => handleChange(idx, "icon", e.target.value)}
+              className="w-full border rounded px-2 py-1"
+            />
+          )}
           <button
             type="button"
             onClick={() => removeInterest(idx)}
