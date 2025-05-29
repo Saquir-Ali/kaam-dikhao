@@ -92,7 +92,6 @@ export default function FormSection({ formData, onChange }) {
           formData={{ ...userSubmittedValues, ...formData }}
           onChange={onChange}
         />
-
         <button
           type="submit"
           className="w-full px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition"
@@ -102,8 +101,12 @@ export default function FormSection({ formData, onChange }) {
             : isPurchased
               ? "Generate URI"
               : selectedPlan
-                ? `Pay ₹${selectedPlan.price}`
-                : `₹ ${template?.price} - Buy`}
+                ? selectedPlan.price === 0
+                  ? "Activate for Free"
+                  : `Pay ₹${selectedPlan.price}`
+                : template?.price === 0
+                  ? "Activate for Free"
+                  : `₹ ${template?.price} - Buy`}
         </button>
       </form>
 

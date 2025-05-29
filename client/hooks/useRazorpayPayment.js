@@ -16,7 +16,7 @@ export const useRazorpayPayment = () => {
     });
   };
 
-  const handleBuy = async (templateData, user, selectedPlanDuration = 1) => {
+  const handleBuy = async (templateData, user, selectedPlanDuration = 1) => { 
     if (!templateData || typeof templateData.price !== "number") {
       toast.error("Invalid template data.");
       return { success: false, message: "Invalid template data." };
@@ -27,6 +27,28 @@ export const useRazorpayPayment = () => {
       return { success: false, message: "User not available." };
     }
 
+
+    // ✅ Short-circuit for free templates
+    if (templateData.price === 0) {
+      // Simulate direct purchase without payment
+      const result = await dispatch(
+        verifyRazorpayPayment({
+          templateId: templateData.templateId,
+          planDuration: selectedPlanDuration,
+          free: true // Custom flag to indicate zero price
+        })
+      );
+
+      if (verifyRazorpayPayment.fulfilled.match(result)) {
+        toast.success("Template added for free.");
+        dispatch(getCurrentUser());
+        return { success: true, message: "Free template added successfully." };
+      } else {
+        toast.error("Failed to add free template.");
+        return { success: false, message: "Failed to mark as purchased." };
+      }
+    }
+
     const isScriptLoaded = await loadRazorpayScript();
     if (!isScriptLoaded) {
       toast.error("Failed to load Razorpay script.");
@@ -35,7 +57,7 @@ export const useRazorpayPayment = () => {
 
     const result = await dispatch(
       createRazorpayOrder({
-        amount: templateData.price * 100,
+        amount: templateData.price,
         templateId: templateData.templateId,
         planDuration: selectedPlanDuration, // ✅ optional: backend might not need this here
       })
@@ -64,7 +86,7 @@ export const useRazorpayPayment = () => {
             );
 
             if (verifyRazorpayPayment.fulfilled.match(verifyResult)) {
-              toast.success("Payment Successful! Template renewed.");
+              toast.success("Payment Successful!.");
               dispatch(getCurrentUser());
               resolve({ success: true, message: "Payment successful!" });
             } else {
@@ -87,6 +109,5 @@ export const useRazorpayPayment = () => {
       return { success: false, message: result.payload?.message || "Order creation failed" };
     }
   };
-  
   return { handleBuy };
 };

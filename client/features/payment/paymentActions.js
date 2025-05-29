@@ -6,11 +6,12 @@ const API_BASE = "http://localhost:5000/api/payment";
 
 export const createRazorpayOrder = createAsyncThunk(
   "payment/createOrder",
-  async ({ amount, templateId }, thunkAPI) => {
+  async ({ amount, templateId , planDuration}, thunkAPI) => {
     try {
       const response = await axios.post(`${API_BASE}/create-order`, {
         amount,
         templateId,
+        planDuration
       }, {withCredentials: true,});
       return response.data;
     } catch (err) {

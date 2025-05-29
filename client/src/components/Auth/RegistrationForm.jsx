@@ -33,7 +33,7 @@ const RegistrationForm = () => {
       }
 
       toast.success("Registration successful!");
-      navigate("/login");
+      navigate("/");
     } catch (error) {
       toast.error(error.message || "An error occurred");
     } finally {
