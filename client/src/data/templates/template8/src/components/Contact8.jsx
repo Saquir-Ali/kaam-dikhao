@@ -1,5 +1,38 @@
 import { motion } from "framer-motion";
-import { FiGithub, FiLinkedin, FiMail, FiTwitter } from "react-icons/fi";
+import * as FiIcons from "react-icons/fi";
+import * as SiIcons from "react-icons/si";
+import { FaLink } from "react-icons/fa";
+
+const iconMap = {
+  github: FiIcons.FiGithub,
+  linkedin: FiIcons.FiLinkedin,
+  email: FiIcons.FiMail,
+  twitter: FiIcons.FiTwitter,
+  // Add more feather mappings if needed
+};
+
+const renderIcon = (platform) => {
+  if (!platform) return FaLink;
+
+  const key = platform.toLowerCase().trim();
+
+  // 1. Try feather icons
+  if (iconMap[key]) return iconMap[key];
+
+  // 2. Try Simple Icons
+  const pascalCase = key
+    .split(/[\s-_]+/)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join("");
+  const simpleIconName = "Si" + pascalCase;
+
+  if (SiIcons[simpleIconName]) {
+    return SiIcons[simpleIconName];
+  }
+
+  // 3. Fallback
+  return FaLink;
+};
 
 const Contact8 = ({ social, email }) => {
   return (
@@ -75,32 +108,24 @@ const Contact8 = ({ social, email }) => {
                 Follow Me
               </h3>
               <div className="grid grid-cols-2 gap-4">
-                {social.map((item, index) => (
-                  <motion.a
-                    key={index}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-4 bg-gray-900/50 rounded-lg border border-gray-800 hover:border-cyan-400/50 transition-colors"
-                    whileHover={{ y: -5 }}
-                  >
-                    {item.platform === "github" && (
-                      <FiGithub className="text-rose-400" />
-                    )}
-                    {item.platform === "linkedin" && (
-                      <FiLinkedin className="text-rose-400" />
-                    )}
-                    {item.platform === "twitter" && (
-                      <FiTwitter className="text-rose-400" />
-                    )}
-                    {item.platform === "email" && (
-                      <FiMail className="text-rose-400" />
-                    )}
-                    <span className="text-gray-300 capitalize">
-                      {item.platform}
-                    </span>
-                  </motion.a>
-                ))}
+                {social.map((item, index) => {
+                  const Icon = renderIcon(item.platform);
+                  return (
+                    <motion.a
+                      key={index}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 p-4 bg-gray-900/50 rounded-lg border border-gray-800 hover:border-cyan-400/50 transition-colors"
+                      whileHover={{ y: -5 }}
+                    >
+                      <Icon className="text-rose-400" />
+                      <span className="text-gray-300 capitalize">
+                        {item.platform}
+                      </span>
+                    </motion.a>
+                  );
+                })}
               </div>
             </div>
           </motion.div>
