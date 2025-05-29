@@ -56,9 +56,33 @@ export default function Navbar() {
   return (
     <nav className="navbar fixed top-0 left-0 w-full z-50">
       <div className="max-w-7xl mx-auto flex justify-between items-center h-full px-4 md:px-6">
-        {/* Logo */}
-        <Link to="/" className="navbar-logo" aria-label="NextLayer Home">
-          NextLayer
+        {/* Logo and Name */}
+        <Link
+          to="/"
+          className="navbar-logo flex items-center"
+          aria-label="NextLayer Home"
+        >
+          {/* Logo Image */}
+          <img
+            src={nextLayerLogo}
+            alt="NextLayer Logo"
+            className="h-12 md:h-14"
+          />
+          {/* NextLayer Text */}
+          <span
+            className="
+              text-lg md:text-xl font-bold
+              bg-gradient-to-r from-cyan-400 via-blue-400 to-sky-500
+              bg-clip-text text-transparent
+              tracking-wide
+              drop-shadow-md
+            "
+            style={{
+              textShadow: "0 0 8px rgba(6, 182, 212, 0.7)",
+            }}
+          >
+            NextLayer
+          </span>
         </Link>
 
         {/* Status Message */}
@@ -76,9 +100,7 @@ export default function Navbar() {
               </span>
 
               {/* Profile Icon */}
-              <FaUserCircle
-                className="text-4xl text-cyan-300 hover:text-cyan-100 transition-colors duration-200 cursor-pointer p-1"
-              />
+              <FaUserCircle className="text-4xl text-cyan-300 hover:text-cyan-100 transition-colors duration-200 cursor-pointer p-1" />
 
               {/* Dropdown Menu */}
               <div className="absolute right-0 mt-2 w-44 bg-gray-800 border border-cyan-700 rounded-md shadow-lg opacity-0 group-hover:opacity-100 group-hover:translate-y-1 transition-all duration-200 z-50">
