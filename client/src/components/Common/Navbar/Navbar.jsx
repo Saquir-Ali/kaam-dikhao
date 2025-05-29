@@ -9,6 +9,7 @@ import "../../../styles/index.css";
 
 import nextLayerLogo from "../../../assets/navbar-logo.png";
 import { FaUserCircle } from "react-icons/fa";
+import { toast } from "react-toastify";
 
 export default function Navbar() {
   const dispatch = useDispatch();
@@ -28,8 +29,20 @@ export default function Navbar() {
     return () => clearInterval(interval);
   }, []);
 
-  const handleLogout = () => {
-    dispatch(logoutUser());
+  const handleLogout = async () => {
+    try {
+      const resultAction = await dispatch(logoutUser());
+      console.log(resultAction)
+      const response = resultAction.payload;
+
+      if (response?.message) {
+        toast.success(response.message);
+      } else {
+        toast.success("Logged out successfully.");
+      }
+    } catch (error) {
+      toast.error(error?.message || "Logout failed.");
+    }
   };
 
   const statusUser = usernames[statusIndex];

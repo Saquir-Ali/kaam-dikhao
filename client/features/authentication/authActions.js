@@ -58,12 +58,14 @@ export const logoutUser = createAsyncThunk(
   "auth/logout",
   async (_, { rejectWithValue }) => {
     try {
-      await axios.get(`${API_BASE}/logout`, {
+      const response = await axios.get(`${API_BASE}/logout`, {
         withCredentials: true,
       });
-      return true;
+      return response.data;
     } catch (error) {
-      return rejectWithValue("Logout failed");
+      return rejectWithValue(
+        error?.response?.data?.message || "Logout failed"
+      );
     }
   }
 );
