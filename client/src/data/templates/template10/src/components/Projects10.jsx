@@ -9,7 +9,7 @@ const ProjectCard = ({ title, description, tags, link, github, image }) => {
       className="flex-shrink-0 w-[280px] sm:w-[320px] bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -100px 0px" }}
+      viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.4 }}
     >
       {/* Image */}
@@ -68,7 +68,7 @@ const ProjectCard = ({ title, description, tags, link, github, image }) => {
 
 const Projects10 = ({ projects = [] }) => {
   return (
-    <section id="projects" className="scroll-mt-20">
+    <section id="projects" className="mt-20 min-h-[60vh]">
       <motion.h2
         className="text-3xl md:text-4xl font-bold text-center mb-10"
         initial={{ opacity: 0, y: 20 }}
@@ -83,7 +83,7 @@ const Projects10 = ({ projects = [] }) => {
 
       {/* Fixed horizontal scroll container */}
       <div className="relative">
-        <div className="overflow-x-auto scrollbar-none">
+        <div className="overflow-x-auto overflow-y-hidden scrollbar-none ">
           <div className="flex gap-6 px-1 pb-4 w-max mx-auto">
             {projects.map((project, index) => (
               <ProjectCard key={index} {...project} />

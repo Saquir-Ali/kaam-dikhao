@@ -63,27 +63,17 @@ const defaultData = {
       ],
     },
   ],
-
   social: [
     { platform: "github", url: "https://github.com/yourusername" },
     { platform: "linkedin", url: "https://linkedin.com/in/yourusername" },
     { platform: "email", url: "your.email@example.com" },
     { platform: "twitter", url: "https://twitter.com/yourusername" },
-  ]
+  ],
 };
 
 export default function Template3({ data = {} }) {
-  const [darkMode, setDarkMode] = useState(false);
   const finalData = { ...defaultData, ...data };
   const normalizedProjects = normalizeProjects(finalData.projects);
-  useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [darkMode]);
-
   const [resumeBlobUrl, setResumeBlobUrl] = useState(null);
 
   useEffect(() => {
@@ -91,7 +81,10 @@ export default function Template3({ data = {} }) {
       const blobUrl = URL.createObjectURL(finalData.resume);
       setResumeBlobUrl(blobUrl);
       return () => URL.revokeObjectURL(blobUrl);
-    } else if (typeof finalData.resume === "object" && finalData.resume?.secure_url) {
+    } else if (
+      typeof finalData.resume === "object" &&
+      finalData.resume?.secure_url
+    ) {
       setResumeBlobUrl(finalData.resume.secure_url);
     } else if (typeof finalData.resume === "string") {
       setResumeBlobUrl(finalData.resume); // fallback string URL
@@ -99,15 +92,11 @@ export default function Template3({ data = {} }) {
       setResumeBlobUrl(null);
     }
   }, [finalData.resume]);
+
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <div className="min-h-screen bg-gray-900 text-gray-100">
       <CodeBackground3 />
-      <Header3
-        name={finalData.fullName}
-        social={finalData.social}
-        darkMode={darkMode}
-        toggleDarkMode={() => setDarkMode(!darkMode)}
-      />
+      <Header3 name={finalData.fullName} social={finalData.social} />
       <main className="relative z-10">
         <Hero3
           name={finalData.fullName}
@@ -118,7 +107,11 @@ export default function Template3({ data = {} }) {
         <Projects3 projects={normalizedProjects} />
         <Experience3 experience={finalData.experience} />
       </main>
-      <Footer3 social={finalData.social} email={finalData.email} resumeUrl={finalData.resume?.secure_url || resumeBlobUrl} />
+      <Footer3
+        social={finalData.social}
+        email={finalData.email}
+        resumeUrl={finalData.resume?.secure_url || resumeBlobUrl}
+      />
     </div>
   );
 }

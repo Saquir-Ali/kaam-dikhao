@@ -6,19 +6,46 @@
     backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(20, 230, 255, 0.15);
     box-shadow: 0 2px 8px -4px #03798d30;
-    height: 5rem; /* Fixed height */
+    height: 4.5rem; /* Fixed height */
   }
 
   .navbar-logo {
-    @apply text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-cyan-400 via-blue-400 to-sky-500 bg-clip-text text-transparent tracking-wide cursor-pointer;
-    letter-spacing: 0.025em;
-    text-shadow: 0 2px 16px #06b6d4aa;
+    @apply cursor-pointer;
+    transition: all 0.25s ease;
+
+    display: flex;
+    align-items: center;
+    height: 2.5rem;
+
+    max-width: 100%;
+  }
+
+  .navbar-logo img {
+    height: 100%;
+    width: auto;
+    display: block;
     transition: all 0.25s ease;
   }
 
   .navbar-logo:hover {
-    filter: brightness(1.1) drop-shadow(0 4px 40px #1de6ffcc);
-    text-shadow: 0 4px 32px #1de6ff, 0 2px 8px #67e8f9cc;
+    filter: brightness(1) drop-shadow(0 4px 40px #1de6ffcc);
+  }
+
+  .navbar-logo:hover img {
+    transform: scale(1.05);
+
+    filter: drop-shadow(0 0 10px rgba(29, 230, 255, 0.8));
+  }
+  .navbar-profile-dropdown {
+    @apply absolute right-0 mt-2 w-44 bg-gray-800 border border-cyan-700 rounded-md shadow-lg z-50;
+    transition: all 0.2s ease-in-out;
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  .group:hover .navbar-profile-dropdown {
+    opacity: 1;
+    transform: translateY(4px);
   }
 
   .navbar-status {

@@ -117,8 +117,8 @@ const Testimonials = ({ siteStats }) => {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3, duration: 0.6 }}
         >
-          Join thousands of professionals who boosted their careers with Kaam
-          Dikhao
+          Join thousands of professionals who boosted their careers with Next
+          Layer
         </motion.p>
       </div>
 

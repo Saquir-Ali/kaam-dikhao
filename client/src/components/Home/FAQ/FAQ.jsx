@@ -32,7 +32,7 @@ const faqs = [
     id: 5,
     question: "How do I share my portfolio?",
     answer:
-      "You'll get a unique, permanent link to share anywhere. We also provide social media sharing buttons and QR code download options.",
+      "You'll get a unique, permanent link to share anywhere. We will also provide social media sharing buttons and QR code download options.",
   },
   {
     id: 6,

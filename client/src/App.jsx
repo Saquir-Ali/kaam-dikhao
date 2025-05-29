@@ -1,7 +1,7 @@
 import React, { Suspense, lazy } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
-
+import Loader from "./components/Common/Loader/Loader";
 
 // Lazy load components
 const Home = lazy(() => import("./pages/Home"));
@@ -15,11 +15,7 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 export default function App() {
   return (
     <Router>
-      <Suspense
-        fallback={
-          <div className="text-white text-center mt-10">Loading...</div>
-        }
-      >
+      <Suspense fallback={<Loader fullScreen={true} />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/create" element={<Create />} />

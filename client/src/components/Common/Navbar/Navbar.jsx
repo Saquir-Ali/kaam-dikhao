@@ -7,6 +7,9 @@ import {
 } from "../../../../features/authentication/authActions";
 import "../../../styles/index.css";
 
+import nextLayerLogo from "../../../assets/navbar-logo.png";
+import { FaUserCircle } from "react-icons/fa";
+
 export default function Navbar() {
   const dispatch = useDispatch();
   const user = useSelector((state) => state.auth.user);
@@ -53,18 +56,33 @@ export default function Navbar() {
         {/* Auth Buttons */}
         <div className="navbar-buttons">
           {user ? (
-            <>
-              <span className="hidden md:inline text-cyan-300 text-sm mr-2">
+            <div className="relative group flex items-center space-x-3 pr-2">
+              {/* Greeting */}
+              <span className="hidden md:inline text-cyan-300 text-sm">
                 Hello, <strong>{user?.username || "User"}</strong>
               </span>
-              <button
-                className="navbar-button-outline"
-                onClick={handleLogout}
-                aria-label="Log out"
-              >
-                Logout
-              </button>
-            </>
+
+              {/* Profile Icon */}
+              <FaUserCircle
+                className="text-4xl text-cyan-300 hover:text-cyan-100 transition-colors duration-200 cursor-pointer p-1"
+              />
+
+              {/* Dropdown Menu */}
+              <div className="absolute right-0 mt-2 w-44 bg-gray-800 border border-cyan-700 rounded-md shadow-lg opacity-0 group-hover:opacity-100 group-hover:translate-y-1 transition-all duration-200 z-50">
+                <Link
+                  to="/dashboard/templates"
+                  className="block px-4 py-2 text-sm text-cyan-100 hover:bg-cyan-700/30"
+                >
+                  Your Dashboard
+                </Link>
+                <button
+                  onClick={handleLogout}
+                  className="w-full text-left px-4 py-2 text-sm text-red-200 hover:bg-red-700/30"
+                >
+                  Logout
+                </button>
+              </div>
+            </div>
           ) : (
             <Link to="/auth/login" aria-label="Login Page">
               <button className="navbar-button-outline">Log In</button>

@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
 import { FiGithub, FiLinkedin, FiTwitter, FiMail } from "react-icons/fi";
+import { motion } from "framer-motion";
 
 const Header10 = ({ name, activeSection, social }) => {
   const navItems = [
@@ -10,8 +10,9 @@ const Header10 = ({ name, activeSection, social }) => {
   ];
 
   return (
-    <header className="h-12 flex items-center">
-      <div className="w-full flex items-center justify-between">
+    <header className="h-12 flex items-center w-full">
+      {/* 👇 Constrained inner layout matches Create.jsx width */}
+      <div className="w-[90%] max-w-7xl mx-auto flex items-center justify-between">
         {/* Name/Logo */}
         <div className="font-mono text-white text-sm tracking-wide">
           ~/<span className="text-pink-500">{name.split(" ").slice(-1)}</span>

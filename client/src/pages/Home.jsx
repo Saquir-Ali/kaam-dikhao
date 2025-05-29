@@ -1,4 +1,4 @@
-import { useEffect, lazy, Suspense } from "react";
+import { lazy, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAllTemplate } from "../../features/template/templateActions";
 import Loader from "../components/Common/Loader/Loader";
@@ -32,16 +32,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen text-white overflow-x-hidden font-inter bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
-      <Suspense
-        fallback={
-          <div className="flex-1 flex items-center justify-center bg-gray-950">
-            <div className="animate-pulse">
-              <Loader />
-            </div>
-          </div>
-        }
-      >
-        <Navbar />
+      <Navbar />
 
         <main className="flex-1 flex flex-col">
           <div className="flex-1">
@@ -57,9 +48,8 @@ export default function Home() {
           </div>
         </main>
 
-        <Footer />
-        <GlowEffect className="fixed inset-0 -z-10 pointer-events-none" />
-      </Suspense>
+      <Footer />
+      <GlowEffect className="fixed inset-0 -z-10 pointer-events-none" />
     </div>
   );
 }
