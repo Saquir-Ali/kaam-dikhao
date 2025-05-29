@@ -85,7 +85,7 @@ const defaultData = {
       title: "UI/UX + 3D",
       description: "Shifted focus to animations, storytelling, and 3D scenes.",
     },
-  ]
+  ],
 };
 
 export default function Template10({ data = {} }) {
@@ -118,8 +118,8 @@ export default function Template10({ data = {} }) {
 
   return (
     <div className="bg-black text-white font-sans">
-      <div className="relative top-0 w-[85%] space-y-32 mx-auto z-50 flex justify-center bg-black/30 backdrop-blur-md border-b border-white/10 py-2 ">
-        <div className=" justify-center w-[85%] max-w-5xl px-4">
+      <div className="top-0 left-0 w-full z-50 bg-black/30 backdrop-blur-md border-b border-white/10">
+        <div className="w-[85%] max-w-5xl mx-auto px-4 py-2">
           <Header10
             name={finalData.fullName}
             activeSection={activeSection}
@@ -128,13 +128,13 @@ export default function Template10({ data = {} }) {
         </div>
       </div>
 
-      <main className="relative z-10 w-[85%] max-w-5xl mx-auto space-y-32 pt-24 pb-16">
+      <main className="relative z-10 w-[85%] max-w-5xl mx-auto space-y-32 pt-14 pb-16">
         <Hero10
           name={finalData.fullName}
           title={finalData.title}
           bio={finalData.bio}
         />
-        <About10 aboutPoints={finalData.journey}/>
+        <About10 aboutPoints={finalData.journey} />
         <Skills10 skills={finalData.skills} />
         <Projects10 projects={finalData.projects} />
         <Contact10 social={finalData.social} email={finalData.email} />

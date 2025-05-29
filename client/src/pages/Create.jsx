@@ -54,7 +54,7 @@ export default function Create() {
         <FormSection formData={formData} onChange={handleChange} />
       </div>
       {/* Right Portfolio Preview Section (70% width) */}
-      <div className="w-2/3 h-full overflow-y-auto p-4 bg-gray-50">
+      <div className="w-2/3 h-full relative overflow-y-auto bg-gray-50">
         <div className="min-h-full w-full">
           <PreviewSection
             Component={Component}

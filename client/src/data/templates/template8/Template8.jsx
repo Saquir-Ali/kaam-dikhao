@@ -9,8 +9,6 @@ import Skills8 from "./src/components/Skills8";
 import Projects8 from "./src/components/Projects8";
 import Contact8 from "./src/components/Contact8";
 import Footer8 from "./src/components/Footer8";
-import GlitchBackground8 from "./src/components/GlitchBackground8";
-import ParticleRing8 from "./src/components/ParticleRing8";
 
 const defaultData = {
   fullName: "Babu Rao",
@@ -97,41 +95,33 @@ export default function Template8({ data = {} }) {
 
   return (
     <div className="min-h-screen bg-black text-white overflow-hidden relative">
-      {/* Background Particle Ring - Ensure it stays behind content */}
-      <div className="absolute inset-0 z-0 ">
-        <ParticleRing8 />
-      </div>
+      {/* Header - Always on top */}
+      <Header8
+        name={finalData.fullName}
+        activeSection={activeSection}
+        social={finalData.social}
+      />
 
-      {/* Header - Above particles but below main content */}
-      <div className="relative z-10">
-        <Header8
+      {/* Main Content */}
+      <main className="relative z-10">
+        <Hero8
           name={finalData.fullName}
-          activeSection={activeSection}
-          social={finalData.social}
+          title={finalData.title}
+          bio={finalData.bio}
         />
-      </div>
+        <About8 about={finalData.about} />
+        <Skills8 skills={finalData.skills} />
+        <Experience8 experience={finalData.experience} />
+        <Projects8 projects={finalData.projects} />
+        <Contact8 social={finalData.social} email={finalData.email} />
+      </main>
 
-      {/* Main Content - Above particles */}
-      <div className="relative z-10">
-        <main>
-          <Hero8
-            name={finalData.fullName}
-            title={finalData.title}
-            bio={finalData.bio}
-          />
-          <About8 about={finalData.about} />
-          <Skills8 skills={finalData.skills} />
-          <Experience8 experience={finalData.experience} />
-          <Projects8 projects={finalData.projects} />
-          <Contact8 social={finalData.social} email={finalData.email} />
-        </main>
-
-        <Footer8
-          social={finalData.social}
-          name={finalData.fullName}
-          activeSection={activeSection}
-        />
-      </div>
+      {/* Footer */}
+      <Footer8
+        social={finalData.social}
+        name={finalData.fullName}
+        activeSection={activeSection}
+      />
     </div>
   );
 }

@@ -5,9 +5,9 @@ const Hero3 = ({ name, title, bio }) => {
   return (
     <section
       id="about"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gray-900"
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-purple-600/10 dark:from-indigo-700/20 dark:to-purple-800/20"></div>
+      <div className="absolute inset-0 bg-gradient-to-br from-indigo-700/20 to-purple-800/20"></div>
 
       <div className="max-w-6xl mx-auto px-6 py-32 text-center relative z-10">
         <motion.div
@@ -15,13 +15,13 @@ const Hero3 = ({ name, title, bio }) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-indigo-600 dark:text-indigo-400">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-indigo-400">
             {name}
           </h1>
-          <h2 className="text-2xl md:text-3xl font-medium mb-8 text-gray-700 dark:text-gray-300">
+          <h2 className="text-2xl md:text-3xl font-medium mb-8 text-gray-300">
             {title}
           </h2>
-          <p className="text-lg md:text-xl max-w-2xl mx-auto text-gray-600 dark:text-gray-400 mb-12">
+          <p className="text-lg md:text-xl max-w-2xl mx-auto text-gray-400 mb-12">
             {bio}
           </p>
 
@@ -36,7 +36,7 @@ const Hero3 = ({ name, title, bio }) => {
             </motion.a>
             <motion.a
               href="#contact"
-              className="px-8 py-3 border-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-400 font-medium rounded-lg hover:bg-indigo-50 dark:hover:bg-gray-800 transition-colors"
+              className="px-8 py-3 border-2 border-indigo-400 text-indigo-400 font-medium rounded-lg hover:bg-gray-800 transition-colors"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -51,10 +51,7 @@ const Hero3 = ({ name, title, bio }) => {
           animate={{ y: [0, 10, 0] }}
           transition={{ repeat: Infinity, duration: 2 }}
         >
-          <FiChevronDown
-            size={24}
-            className="text-gray-600 dark:text-gray-400"
-          />
+          <FiChevronDown size={24} className="text-gray-400" />
         </motion.a>
       </div>
     </section>

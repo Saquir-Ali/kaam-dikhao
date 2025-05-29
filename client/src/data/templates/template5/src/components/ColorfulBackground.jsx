@@ -53,7 +53,7 @@ const ColorfulBackground = () => {
   };
 
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden">
+    <div className="fixed inset-0 overflow-hidden">
       {/* Vibrant gradient background with subtle animation */}
       <motion.div
         className="absolute inset-0"

@@ -66,7 +66,7 @@ const ParticleRing8 = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="absolutetop-0 left-0 w-full h-full inset-0 pointer-events-none z-0"
+      className="absolute left-0 w-full h-full pointer-events-none z-0"
     />
   );
 };
