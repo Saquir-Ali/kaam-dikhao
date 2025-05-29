@@ -1,11 +1,32 @@
 import { motion } from "framer-motion";
-import { FiMail, FiGithub, FiTwitter, FiLinkedin } from "react-icons/fi";
+import * as FiIcons from "react-icons/fi";
+import * as SiIcons from "react-icons/si";
+import { FaLink } from "react-icons/fa";
 
-const platformIcons = {
-  github: FiGithub,
-  linkedin: FiLinkedin,
-  twitter: FiTwitter,
-  email: FiMail,
+const iconMap = {
+  github: FiIcons.FiGithub,
+  linkedin: FiIcons.FiLinkedin,
+  twitter: FiIcons.FiTwitter,
+  email: FiIcons.FiMail,
+};
+
+const renderIcon = (platform) => {
+  if (!platform) return FaLink;
+
+  const key = platform.toLowerCase().trim();
+
+  // 1. Known feather icon
+  if (iconMap[key]) return iconMap[key];
+
+  // 2. Try Simple Icon dynamically
+  const pascalCase = key
+    .split(/[\s-_]+/)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join("");
+  const simpleIconName = `Si${pascalCase}`;
+
+  const DynamicIcon = SiIcons[simpleIconName];
+  return DynamicIcon || FaLink;
 };
 
 const Contact10 = ({ social = [], email }) => {
@@ -33,8 +54,8 @@ const Contact10 = ({ social = [], email }) => {
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 place-items-center">
         {allContacts.map((item, i) => {
-          const Icon = platformIcons[item.platform];
-          const isEmail = item.platform === "email";
+          const Icon = renderIcon(item.platform);
+          const isEmail = item.platform?.toLowerCase() === "email";
           const url = isEmail ? `mailto:${item.url}` : item.url;
 
           return (

@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
+import usePreviewImage from "../../../../../../hooks/usePreviewImage";
 
-const Hero10 = ({ name, title, bio }) => {
+const Hero10 = ({ name, title, bio, image}) => {
+ const previewUrl = usePreviewImage(image);
+
   return (
     <section id="home" className="pt-20">
       <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -56,12 +59,22 @@ const Hero10 = ({ name, title, bio }) => {
 
         {/* Right: Visual Illustration */}
         <motion.div
-          className="relative"
+          className="relative w-full h-[300px] md:h-[400px] rounded-3xl overflow-hidden shadow-lg shadow-pink-500/20"
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <div className="w-full h-[300px] md:h-[400px] bg-gradient-to-br from-pink-500 via-fuchsia-500 to-purple-600 rounded-3xl shadow-lg shadow-pink-500/20 animate-pulse" />
+          {/* Gradient background */}
+          <div className="absolute inset-0 bg-gradient-to-br from-pink-500 via-fuchsia-500 to-purple-600 animate-pulse" />
+
+          {/* Image layer */}
+          {image && (
+            <img
+              src={ previewUrl}
+              alt="Hero Visual"
+              className="absolute inset-0 w-full h-full object-cover mix-blend-overlay"
+            />
+          )}
         </motion.div>
       </div>
     </section>

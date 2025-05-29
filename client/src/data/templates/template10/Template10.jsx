@@ -11,10 +11,11 @@ import Footer10 from "./src/components/Footer10";
 import { useSelector } from "react-redux";
 import { getParsedSubmissionFieldValues } from "../../../../utils/parseFieldValues.js";
 import normalizeProjects from "../../../../utils/normalizeProjects";
-import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2, IMAGE_SECURE_URI_3 } from "../../../../src/config/constantConfig";
+import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2, IMAGE_SECURE_URI_3, USER_PREV_IMG } from "../../../../src/config/constantConfig";
 
 const defaultData = {
   fullName: "Your Name",
+  image:USER_PREV_IMG,
   title: "Creative Developer & Designer",
   bio: "Passionate about crafting beautiful web experiences with clean code and unique design aesthetics.",
   email: "you@example.com",
@@ -144,6 +145,7 @@ export default function Template10({ data = {} }) {
           name={finalData.fullName}
           title={finalData.title}
           bio={finalData.bio}
+          image={finalData.image}
         />
         <About10 aboutPoints={finalData.journey} />
         <Skills10 skills={finalData.skills} />
