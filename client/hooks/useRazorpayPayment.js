@@ -16,8 +16,7 @@ export const useRazorpayPayment = () => {
     });
   };
 
-  const handleBuy = async (templateData, user) => {
-    // Input validation
+  const handleBuy = async (templateData, user, selectedPlanDuration = 1) => {
     if (!templateData || typeof templateData.price !== "number") {
       toast.error("Invalid template data.");
       return { success: false, message: "Invalid template data." };
@@ -28,22 +27,20 @@ export const useRazorpayPayment = () => {
       return { success: false, message: "User not available." };
     }
 
-    // Load Razorpay script
     const isScriptLoaded = await loadRazorpayScript();
     if (!isScriptLoaded) {
       toast.error("Failed to load Razorpay script.");
       return { success: false, message: "Failed to load Razorpay script." };
     }
 
-    // Create Razorpay order
     const result = await dispatch(
       createRazorpayOrder({
         amount: templateData.price * 100,
         templateId: templateData.templateId,
+        planDuration: selectedPlanDuration, // ✅ optional: backend might not need this here
       })
     );
 
-    // Handle order creation success or failure
     if (createRazorpayOrder.fulfilled.match(result)) {
       const orderId = result.payload.id;
 
@@ -56,13 +53,13 @@ export const useRazorpayPayment = () => {
           description: `Template: ${templateData.name}`,
           order_id: orderId,
           handler: async function (response) {
-            // Verify payment
             const verifyResult = await dispatch(
               verifyRazorpayPayment({
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
                 templateId: templateData.templateId,
+                planDuration: selectedPlanDuration, // ✅ REQUIRED here!
               })
             );
 
@@ -90,6 +87,6 @@ export const useRazorpayPayment = () => {
       return { success: false, message: result.payload?.message || "Order creation failed" };
     }
   };
-
+  
   return { handleBuy };
 };

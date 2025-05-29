@@ -34,7 +34,9 @@ exports.submitTemplate = async (req, res) => {
     const { id: templateId } = req.params;
     const rawFieldValues = req.body;
     const template = await Template.findOne({ templateId });
-    if (!template) return res.status(404).json({ error: "Template not found" });
+    if (!template) {
+      return res.status(404).json({ error: "Template not found" });
+    }
 
     const user = await User.findById(userId);
     if (!user.purchasedTemplates.includes(templateId)) {
@@ -75,14 +77,13 @@ exports.submitTemplate = async (req, res) => {
       }
     }
 
-    // Inject file upload metadata into nested fields, parsing JSON strings if necessary
+    // Inject file upload metadata into nested fields
     for (const key in fileMap) {
-      const match = key.match(/^(\w+)\[(\d+)]\[(\w+)]$/); // e.g., projects[0][image]
+      const match = key.match(/^(\w+)\[(\d+)]\[(\w+)]$/);
       if (match) {
         const [, arrayField, indexStr, subField] = match;
         const index = Number(indexStr);
 
-        // Parse JSON if still a string
         if (typeof fieldValues[arrayField] === "string") {
           try {
             fieldValues[arrayField] = JSON.parse(fieldValues[arrayField]);
@@ -96,32 +97,39 @@ exports.submitTemplate = async (req, res) => {
 
         fieldValues[arrayField][index][subField] = fileMap[key];
       } else {
-        // Top-level file fields (e.g., resume, profilePic)
         fieldValues[key] = fileMap[key];
       }
     }
 
-    // Find existing submission
-    const submission = await TemplateSubmission.findOne({ userId, templateId });
-    if (!submission) {
+    // Check for existing submission
+    const existingSubmission = await TemplateSubmission.findOne({ userId, templateId });
+    if (!existingSubmission) {
       return await handleNewSubmission(fieldValues, template, user);
     } else {
-      return await handleUpdateSubmission(submission, fieldValues, template, user);
+      return await handleUpdateSubmission(existingSubmission, fieldValues, template, user);
     }
 
-    // -------------------------
+    // --------------------------------------------
     // Create new submission
-    async function handleNewSubmission() {
+    async function handleNewSubmission(fieldValues, template, user) {
+      const purchase = await Purchase.findOne({
+        user: user._id,
+        template: template.templateId,
+        isValid: true,
+      });
+
+      if (!purchase) {
+        return res.status(403).json({ message: "No valid purchase found" });
+      }
+
       const now = new Date();
+      const subscriptionEnd = purchase.subscriptionEnd;
 
-      const planPrice = parseFloat(req.body.planPrice) || template.price;
-      let months = 1;
-      if (planPrice >= template.price * 3 * 0.95 - 1) months = 3;
-      if (planPrice >= template.price * 6 * 0.9 - 1) months = 6;
+      if (!subscriptionEnd || now > subscriptionEnd) {
+        return res.status(403).json({ message: "Your subscription has expired" });
+      }
 
-      const subscriptionEnd = new Date(now.setMonth(now.getMonth() + months));
       const errors = [];
-
       template.fields.forEach((field) => {
         let value = fieldValues[field.name];
         validateAndParseField(field, value, fieldValues, errors);
@@ -162,9 +170,26 @@ exports.submitTemplate = async (req, res) => {
       });
     }
 
-    // -------------------------
+    // --------------------------------------------
     // Update existing submission
     async function handleUpdateSubmission(submission, fieldValues, template, user) {
+      const purchase = await Purchase.findOne({
+        user: user._id,
+        template: template.templateId,
+        isValid: true,
+      });
+
+      if (!purchase) {
+        return res.status(403).json({ message: "No valid purchase found" });
+      }
+
+      const now = new Date();
+      const subscriptionEnd = purchase.subscriptionEnd;
+
+      if (!subscriptionEnd || now > subscriptionEnd) {
+        return res.status(403).json({ message: "Your subscription has expired" });
+      }
+
       const errors = [];
       const updatedFieldValues = { ...submission.fieldValues };
 
@@ -218,7 +243,7 @@ exports.submitTemplate = async (req, res) => {
       });
     }
 
-    // -------------------------
+    // --------------------------------------------
     // Validation helper
     function validateAndParseField(field, value, fieldValues, errors) {
       if (
@@ -393,7 +418,6 @@ exports.getExpiredSubmissions = async (req, res) => {
 // controllers/templateController.js
 exports.renewSubmission = async (req, res) => {
   const { id } = req.params;
-  const { months = 1 } = req.body;
 
   try {
     // 1. Fetch expired submission
@@ -413,23 +437,26 @@ exports.renewSubmission = async (req, res) => {
       return res.status(403).json({ message: 'Template not purchased' });
     }
 
-    // 3. Check for valid purchase
+    // 3. Find the latest valid purchase for this user & template
     const purchase = await Purchase.findOne({
       user: expiredSub.userId,
       template: expiredSub.templateId,
       isValid: true
-    });
+    }).sort({ purchasedAt: -1 }); // latest purchase
 
     if (!purchase) {
       return res.status(400).json({ message: 'Payment required to renew the subscription' });
     }
 
-    // 4. Set new subscription start & end dates
+    // 4. Use the planDuration from purchase for renewal
+    const months = purchase.planDuration || 1;
+
+    // 5. Set new subscription start & end dates
     const submissionDate = new Date();
     const subscriptionEnd = new Date(submissionDate);
     subscriptionEnd.setMonth(subscriptionEnd.getMonth() + months);
 
-    // 5. Create a new active TemplateSubmission
+    // 6. Create a new active TemplateSubmission
     const newSubmission = await TemplateSubmission.create({
       userId: expiredSub.userId,
       templateId: expiredSub.templateId,
@@ -439,11 +466,11 @@ exports.renewSubmission = async (req, res) => {
       subscriptionEnd
     });
 
-    // 6. Add to user's submissions
+    // 7. Add to user's submissions
     user.templateSubmissions.push(newSubmission._id);
     await user.save();
 
-    // 7. Remove the expired record
+    // 8. Remove the expired record
     await expiredSub.deleteOne();
 
     return res.status(200).json({

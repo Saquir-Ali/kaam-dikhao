@@ -12,36 +12,57 @@ const ExpiredTemplates = ({ expiredSubmissions, loading, error, user, userPurcha
   const [showPricing, setShowPricing] = useState(false);
   const [selectedSubmission, setSelectedSubmission] = useState(null);
 
-  const openPricingModal = (submission) => {
-    setSelectedSubmission(submission);
-    setShowPricing(true);
-  };
-
   const closePricingModal = () => {
     setShowPricing(false);
     setSelectedSubmission(null);
+  };
+  console.log(userPurchased)
+
+  const openPricingModal = async (submission) => {
+    const isPurchased = userPurchased?.includes(submission?.template?.templateId);
+    console.log("isPurchased", isPurchased)
+    setSelectedSubmission(submission);
+
+    if (isPurchased) {
+      // Directly renew if already purchased
+      try {
+        const result = await dispatch(
+          renewExpiredSubmission({ expiredSubmissionId: submission._id })
+        );
+        if (result.error) {
+          toast.error(`Renewal failed: ${result.error.message || result.error}`);
+          return;
+        }
+        toast.success("Renewal successful!");
+        if (onRenewSuccess) onRenewSuccess();
+      } catch (err) {
+        toast.error(`Renewal error: ${err.message || err}`);
+      } finally {
+        closePricingModal();
+      }
+    } else {
+      // Show pricing modal for payment
+      setShowPricing(true);
+    }
   };
 
   const handlePlanSelect = async (plan) => {
     const { template, _id: submissionId } = selectedSubmission;
     try {
-      const isPurchased = userPurchased?.includes(template?.templateId);
-      let result = { success: true };
-
-      // 🛒 Payment if not already purchased
-      if (!isPurchased) {
-        result = await handleBuy({ ...template, price: plan.price }, user);
-        if (!result?.success) {
-          toast.error(`Payment failed: ${result?.message || "No result object."}`);
-          return;
-        }
+      const result = await handleBuy({ ...template, price: plan.price }, user);
+      if (!result?.success) {
+        toast.error(`Payment failed: ${result?.message || "No result object."}`);
+        return;
       }
 
-      // 🔁 Renew expired submission
       const renewalResult = await dispatch(
-        renewExpiredSubmission({ expiredSubmissionId: submissionId, months: plan.duration })
+        renewExpiredSubmission({ expiredSubmissionId: submissionId })
       );
-      console.log(renewalResult)
+
+      if (renewalResult.error) {
+        toast.error(`Renewal failed: ${renewalResult.error.message || renewalResult.error}`);
+        return;
+      }
 
       toast.success("Renewal successful!");
       if (onRenewSuccess) onRenewSuccess();
@@ -98,7 +119,7 @@ const ExpiredTemplates = ({ expiredSubmissions, loading, error, user, userPurcha
         })}
       </div>
 
-      {/* 💸 Pricing modal for renew */}
+      {/* 💸 Pricing modal for renew (only shown if not purchased) */}
       {showPricing && selectedSubmission && (
         <PricingModal
           template={selectedSubmission.template}
@@ -111,4 +132,3 @@ const ExpiredTemplates = ({ expiredSubmissions, loading, error, user, userPurcha
 };
 
 export default ExpiredTemplates;
-

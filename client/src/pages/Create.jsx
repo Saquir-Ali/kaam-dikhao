@@ -50,7 +50,7 @@ export default function Create() {
   return (
     <div className="flex w-full h-screen bg-gray-50">
       {/* Left Form Section (30% width) */}
-      <div className="w-1/3 h-full bg-white border-r border-gray-200 p-6 overflow-y-auto z-1">
+      <div className="w-1/3 h-full bg-white border-r border-gray-200 p-6 overflow-y-auto z-40">
         <FormSection formData={formData} onChange={handleChange} />
       </div>
       {/* Right Portfolio Preview Section (70% width) */}
