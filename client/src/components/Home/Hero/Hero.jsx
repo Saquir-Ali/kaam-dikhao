@@ -91,7 +91,7 @@ const Hero = () => {
                 ))}
               </div>
               <span>
-                Trusted by <span className="text-white">5,000+</span> creators
+                Trusted by <span className="text-white">1,000+</span> creators
               </span>
             </div>
           </motion.div>

@@ -9,7 +9,7 @@ const codeSnippets = [
   `router.get('/api', (req, res) => {\n  res.json({ success: true });\n});`,
 ];
 
-const CodeBackground = () => {
+const CodeBackground3 = () => {
   const [currentSnippet, setCurrentSnippet] = useState(0);
 
   useEffect(() => {
@@ -20,10 +20,10 @@ const CodeBackground = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 overflow-hidden pointer-events-none">
-      <div className="absolute inset-0 bg-gradient-to-b from-gray-50/80 to-white/80 dark:from-gray-900/80 dark:to-gray-900/80"></div>
-      <div className="absolute inset-0 flex items-center justify-center opacity-5 dark:opacity-[0.03]">
-        <pre className="font-mono text-2xl md:text-4xl whitespace-pre">
+    <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+      <div className="absolute inset-0 bg-black/90"></div>
+      <div className="absolute inset-0 flex items-center justify-center opacity-5">
+        <pre className="font-mono text-2xl md:text-4xl whitespace-pre text-white">
           <code>{codeSnippets[currentSnippet]}</code>
         </pre>
       </div>
@@ -31,4 +31,4 @@ const CodeBackground = () => {
   );
 };
 
-export default CodeBackground;
+export default CodeBackground3;

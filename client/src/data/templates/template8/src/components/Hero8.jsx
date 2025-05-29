@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useRef, useEffect } from "react";
+import ParticleRing8 from "./ParticleRing8"; // adjust path as needed
 
 const Hero8 = ({ name, title, bio }) => {
   const textRef = useRef(null);
@@ -24,8 +25,14 @@ const Hero8 = ({ name, title, bio }) => {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center px-6 relative overflow-hidden"
+      className="min-h-screen pt-20 flex items-center justify-center px-6 relative overflow-hidden"
     >
+      {/* Background Particle Ring - Positioned behind content */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <ParticleRing8 />
+      </div>
+
+      {/* Foreground Content */}
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <motion.div
           ref={textRef}

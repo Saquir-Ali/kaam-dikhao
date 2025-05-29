@@ -48,7 +48,7 @@ const Loader = ({ fullScreen = true }) => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: "backOut" }}
           >
-            Kaam Dikhao
+            Next Layer
           </motion.div>
           <motion.div
             className="absolute inset-0 rounded-full bg-cyan-400 blur-xl opacity-20"

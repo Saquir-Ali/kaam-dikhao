@@ -1,27 +1,20 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useMediaQuery } from "react-responsive";
-import { Link } from "react-router-dom";
+import TemplateCard from "../../Template/TemplateCard";
 
 const Showcase = ({ loading, error, data }) => {
   const isMobile = useMediaQuery({ maxWidth: 768 });
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.3 },
-    },
-  };
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: "backOut" },
-    },
-    hover: {
-      y: -8,
-      transition: { duration: 0.3 },
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.2,
+        when: "beforeChildren",
+      },
     },
   };
 
@@ -69,59 +62,11 @@ const Showcase = ({ loading, error, data }) => {
           animate="visible"
         >
           {Array.isArray(data) &&
-            data.slice(0, 6).map((template) => (
-              <motion.div
-                key={template._id}
-                className="group relative rounded-xl overflow-hidden p-0.5 bg-gradient-to-br from-cyan-500/20 via-blue-500/10 to-sky-500/10 shadow-xl"
-                variants={cardVariants}
-                whileHover="hover"
-                role="article"
-                aria-labelledby={`template-${template._id}-title`}
-              >
-                <div className="h-full bg-gradient-to-br from-gray-900 to-gray-800/90 rounded-xl p-6 backdrop-blur-sm border border-gray-800/50">
-                  <div className="relative overflow-hidden rounded-lg mb-6 border border-cyan-900/30">
-                    <img
-                      src={template.previewUrl?.secure_url}
-                      alt={template.name}
-                      className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                      <span className="text-white font-medium">
-                        Click to preview
-                      </span>
-                    </div>
-                  </div>
-                  <h3
-                    id={`template-${template._id}-title`}
-                    className="text-xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors"
-                  >
-                    {template.name}
-                  </h3>
-                  <p className="text-gray-300 mb-6 text-sm leading-relaxed">
-                    {template.description}
-                  </p>
-                  <div className="flex justify-center gap-3">
-                    <Link
-                      to={`/preview/${template.templateId}`}
-                      className="flex-1"
-                    >
-                      <button className="w-full px-4 py-2.5 text-sm font-medium rounded-lg bg-gradient-to-r from-gray-700/50 to-gray-800/70 border border-gray-700 hover:border-cyan-400/40 text-gray-200 hover:text-white transition-all duration-300 shadow-md hover:shadow-cyan-500/20">
-                        Preview
-                      </button>
-                    </Link>
-                    <Link
-                      to={`/create?template=${template.templateId}`}
-                      className="flex-1"
-                    >
-                      <button className="w-full px-4 py-2.5 text-sm font-medium rounded-lg bg-gradient-to-r from-cyan-600/90 to-blue-600/90 hover:from-cyan-500 hover:to-blue-500 text-white transition-all duration-300 shadow-md hover:shadow-cyan-500/30">
-                        Use Template
-                      </button>
-                    </Link>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+            data
+              .slice(0, 6)
+              .map((template) => (
+                <TemplateCard key={template._id} template={template} />
+              ))}
         </motion.div>
       )}
     </section>

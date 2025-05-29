@@ -69,7 +69,7 @@ const CTA = () => {
           variants={childVariants}
         >
           Join thousands of professionals who launched their dream portfolios
-          with Kaam Dikhao
+          with Next Layer
         </motion.p>
 
         <div className="flex flex-col sm:flex-row justify-center gap-4">

@@ -10,7 +10,11 @@ const Dashboard = () => {
   const user = useSelector((state) => state.auth.user);
   const userPurchased = user?.purchasedTemplates;
 
-  const { data: expiredSubmissions, loading, error } = useSelector((state) => state.expiredSubmissions);
+  const {
+    data: expiredSubmissions,
+    loading,
+    error,
+  } = useSelector((state) => state.expiredSubmissions);
   const { userSubmissions } = useSelector((state) => state.submission);
 
   useEffect(() => {
@@ -19,7 +23,7 @@ const Dashboard = () => {
     dispatch(getExpiredSubmissions());
   }, [dispatch]);
   useEffect(() => {
-    refreshData(); 
+    refreshData();
   }, [dispatch]);
 
   const refreshData = () => {
@@ -34,12 +38,14 @@ const Dashboard = () => {
   return (
     <div className="p-6 space-y-8">
       <ActiveTemplates user={user} userSubmissions={userSubmissions} />
-      <ExpiredTemplates expiredSubmissions={expiredSubmissions}
+      <ExpiredTemplates
+        expiredSubmissions={expiredSubmissions}
         loading={loading}
         error={error}
         user
         userPurchased={userPurchased}
-        onRenewSuccess={refreshData} />
+        onRenewSuccess={refreshData}
+      />
     </div>
   );
 };

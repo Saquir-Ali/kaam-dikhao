@@ -146,8 +146,6 @@
 //   );
 // };
 
-
-
 // import React, { useState } from "react";
 // import { useLocation, useNavigate } from "react-router-dom";
 // import { useDispatch } from "react-redux";
@@ -330,27 +328,36 @@
 
 // export default AuthForm;
 
-
-
 import React, { lazy, Suspense } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 
 // Lazy-load all auth components
-const RegistrationForm = lazy(() => import("../components/Auth/RegistrationForm"));
-const ForgotPasswordForm = lazy(() => import("../components/Auth/ForgotPasswordForm"));
-const ResetPasswordForm = lazy(() => import("../components/Auth/ResetPasswordForm"));
+const RegistrationForm = lazy(() =>
+  import("../components/Auth/RegistrationForm")
+);
+const ForgotPasswordForm = lazy(() =>
+  import("../components/Auth/ForgotPasswordForm")
+);
+const ResetPasswordForm = lazy(() =>
+  import("../components/Auth/ResetPasswordForm")
+);
 const LoginForm = lazy(() => import("../components/Auth/LoginForm"));
-const ParticleBackground = lazy(() => import("../data/templates/template4/src/components/ParticleBackground"));
+const ParticleBackground = lazy(() =>
+  import("../data/templates/template4/src/components/ParticleBackground")
+);
 
 const AuthPage = () => {
   const location = useLocation();
 
   return (
     <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
-      
       {/* Background */}
       <div className="fixed inset-0 z-0">
-        <Suspense fallback={<div className="text-white text-center">Loading background...</div>}>
+        <Suspense
+          fallback={
+            <div className="text-white text-center">Loading background...</div>
+          }
+        >
           <ParticleBackground />
         </Suspense>
         <div className="absolute inset-0 bg-gradient-to-br from-gray-900/80 via-gray-800/80 to-gray-900/80"></div>
@@ -387,7 +394,10 @@ const AuthPage = () => {
             <Route path="login" element={<LoginForm />} />
             <Route path="signup" element={<RegistrationForm />} />
             <Route path="forgot-password" element={<ForgotPasswordForm />} />
-            <Route path="reset-password/:token" element={<ResetPasswordForm />} />
+            <Route
+              path="reset-password/:token"
+              element={<ResetPasswordForm />}
+            />
           </Routes>
         </Suspense>
       </div>
