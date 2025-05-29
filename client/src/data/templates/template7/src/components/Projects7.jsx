@@ -7,7 +7,7 @@ const ProjectCard = ({
   title,
   description,
   tags,
-  link,
+  liveURI,
   github,
   image,
   flip,
@@ -32,9 +32,9 @@ const ProjectCard = ({
           ))}
         </div>
         <div className="pt-2 space-x-6 text-sm text-green-400 font-medium">
-          {link && (
+          {liveURI && (
             <a
-              href={link}
+              href={liveURI}
               className="inline-flex items-center gap-1 hover:underline"
               target="_blank"
               rel="noopener noreferrer"

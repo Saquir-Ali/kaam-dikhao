@@ -11,12 +11,14 @@ import Footer7 from "./src/components/Footer7";
 import { useSelector } from "react-redux";
 import { getParsedSubmissionFieldValues } from "../../../../utils/parseFieldValues.js";
 import normalizeProjects from "../../../../utils/normalizeProjects";
-import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2, IMAGE_SECURE_URI_3 } from "../../../../src/config/constantConfig";
+import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2, IMAGE_SECURE_URI_3, USER_PREV_IMG } from "../../../../src/config/constantConfig";
 
 const defaultData = {
   fullName: "Alex Carter",
+  image : USER_PREV_IMG,
   title: "Senior Software Engineer",
   bio: "Crafting high-performance applications with cutting-edge technologies. Specializing in scalable architectures and immersive user experiences.",
+
   email: "alex@example.com",
   skills: [
     { name: "React", level: 95 },
@@ -34,7 +36,7 @@ const defaultData = {
       description:
         "Interactive dashboard with real-time data visualization and custom widgets",
       tags: ["React", "D3.js", "WebSockets"],
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_1
@@ -45,7 +47,7 @@ const defaultData = {
       description:
         "High-performance API gateway with built-in analytics and caching",
       tags: ["Node.js", "Redis", "TypeScript"],
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_2
@@ -55,7 +57,7 @@ const defaultData = {
       title: "CodeHologram",
       description: "3D code visualization tool for educational purposes",
       tags: ["Three.js", "React", "WebGL"],
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_3
@@ -129,6 +131,7 @@ export default function Template7({ data = {} }) {
           name={finalData.fullName}
           title={finalData.title}
           bio={finalData.bio}
+          image={finalData.image}
         />
         <Skills7 skills={finalData.skills} />
         <Projects7 projects={normalizedProjects} />

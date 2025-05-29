@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
+import usePreviewImage from "../../../../../../hooks/usePreviewImage";
 
-const Hero7 = ({ name, title, bio }) => {
+const Hero7 = ({ name, title, bio,image }) => {
+    const previewUrl = usePreviewImage(image);
   return (
     <section
       id="home"
@@ -49,7 +51,7 @@ const Hero7 = ({ name, title, bio }) => {
           className="hidden md:block"
         >
           <img
-            src="/lottie-dev-illustration.svg"
+            src={previewUrl}
             alt="Developer Illustration"
             className="w-full max-w-md mx-auto"
           />
