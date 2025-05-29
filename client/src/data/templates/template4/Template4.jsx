@@ -34,7 +34,7 @@ const defaultData = {
       description:
         "Interactive dashboard with real-time data visualization and custom widgets",
       tags: ["React", "D3.js", "WebSockets"],
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_1
@@ -45,7 +45,7 @@ const defaultData = {
       description:
         "High-performance API gateway with built-in analytics and caching",
       tags: ["Node.js", "Redis", "TypeScript"],
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_2
@@ -55,7 +55,7 @@ const defaultData = {
       title: "CodeHologram",
       description: "3D code visualization tool for educational purposes",
       tags: ["Three.js", "React", "WebGL"],
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_3

@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
 import usePreviewImage from "../../../../../../hooks/usePreviewImage";
 
-const ProjectCard = ({ title, description, tags, link, github, image }) => {
+const ProjectCard = ({ title, description, tags, liveURI, github, image }) => {
   const previewUrl = usePreviewImage(image);
   return (
     <motion.div
@@ -49,9 +49,9 @@ const ProjectCard = ({ title, description, tags, link, github, image }) => {
               <FiGithub className="mr-2" /> Code
             </a>
           )}
-          {link && (
+          {liveURI && (
             <a
-              href={link}
+              href={liveURI}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center text-gray-500 hover:text-pink-500 transition-colors"

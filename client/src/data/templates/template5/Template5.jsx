@@ -41,7 +41,7 @@ const defaultData = {
       title: "Neon Dreams",
       description: "Interactive art installation with generative visuals",
       tags: ["Three.js", "GLSL", "React"],
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_1
@@ -51,7 +51,7 @@ const defaultData = {
       title: "Moodify",
       description: "Music visualizer that reacts to your emotions",
       tags: ["WebAudio API", "Machine Learning", "CSS"],
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_2
@@ -61,7 +61,7 @@ const defaultData = {
       title: "Wanderlust",
       description: "Travel journal app with beautiful map integrations",
       tags: ["React", "Mapbox", "Node.js"],
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_3

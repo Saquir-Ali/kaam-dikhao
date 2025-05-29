@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
 
-const ProjectCard = ({ title, description, tags, link, github }) => {
+const ProjectCard = ({ title, description, tags, liveURI, github }) => {
+  console.log(liveURI)
   return (
     <motion.div
       className="bg-gray-900/50 rounded-xl overflow-hidden border border-gray-800 hover:border-cyan-400/50 transition-colors group relative"
@@ -39,9 +40,9 @@ const ProjectCard = ({ title, description, tags, link, github }) => {
               <FiGithub className="mr-2" /> CODE
             </a>
           )}
-          {link && (
+          {liveURI && (
             <a
-              href={link}
+              href={liveURI}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center text-gray-400 hover:text-cyan-400 transition-colors"
@@ -56,6 +57,7 @@ const ProjectCard = ({ title, description, tags, link, github }) => {
 };
 
 const Projects6 = ({ projects = [] }) => {
+  console.log(projects)
   return (
     <section id="projects" className="py-20 border-b border-gray-800">
       <div className="max-w-6xl mx-auto px-6">

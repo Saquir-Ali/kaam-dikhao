@@ -1,23 +1,42 @@
 import { motion } from "framer-motion";
-import { FiMail, FiGithub, FiInstagram } from "react-icons/fi";
+import * as FiIcons from "react-icons/fi";
+import * as SiIcons from "react-icons/si";
+import { FaLink } from "react-icons/fa";
+
+// Optional: Add specific non-Feather icons like Dribbble
 import { FaDribbble } from "react-icons/fa";
 
-const Contact5 = ({ social = [], email }) => {
-  const getSocialIcon = (platform) => {
-    switch (platform.toLowerCase()) {
-      case "github":
-        return <FiGithub size={24} />;
-      case "dribbble":
-        return <FaDribbble size={24} />;
-      case "instagram":
-        return <FiInstagram size={24} />;
-      case "email":
-        return <FiMail size={24} />;
-      default:
-        return null;
-    }
-  };
+// Custom Feather map for known platforms
+const iconMap = {
+  github: FiIcons.FiGithub,
+  instagram: FiIcons.FiInstagram,
+  email: FiIcons.FiMail,
+  dribbble: FaDribbble, // Manually added since not in Fi/Si sets
+};
 
+// Dynamic icon resolver
+const renderIcon = (platform) => {
+  if (!platform) return FaLink;
+
+  const key = platform.toLowerCase().trim();
+
+  // 1. Try known icons
+  if (iconMap[key]) return iconMap[key];
+
+  // 2. Try Simple Icons (SiX)
+  const pascalCase = key
+    .split(/[\s-_]+/)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join("");
+  const simpleIconName = "Si" + pascalCase;
+
+  if (SiIcons[simpleIconName]) return SiIcons[simpleIconName];
+
+  // 3. Fallback
+  return FaLink;
+};
+
+const Contact5 = ({ social = [], email }) => {
   return (
     <section id="contact" className="py-20 relative">
       <div className="max-w-6xl mx-auto px-6">
@@ -43,7 +62,7 @@ const Contact5 = ({ social = [], email }) => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <FiMail className="mr-2" />
+              <FiIcons.FiMail className="mr-2" />
               Send Me A Message
             </motion.a>
           </div>
@@ -53,25 +72,27 @@ const Contact5 = ({ social = [], email }) => {
               Find Me <span className="text-pink-500">Online</span>
             </h4>
             <div className="grid grid-cols-2 gap-4">
-              {social.map((item, index) => (
-                <motion.a
-                  key={index}
-                  href={
-                    item.platform.toLowerCase() === "email"
-                      ? `mailto:${item.url}`
-                      : item.url
-                  }
-                  target={item.platform === "email" ? "_self" : "_blank"}
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-3 p-4  rounded-lg border border-gray-200 hover:border-pink-300 transition-colors"
-                  whileHover={{ y: -5 }}
-                >
-                  <span className="text-pink-500 text-2xl">
-                    {getSocialIcon(item.platform)}
-                  </span>
-                  <span className="font-medium">{item.label}</span>
-                </motion.a>
-              ))}
+              {social.map((item, index) => {
+                const Icon = renderIcon(item.platform);
+                const isEmail = item.platform?.toLowerCase() === "email";
+                const url = isEmail ? `mailto:${item.url}` : item.url;
+
+                return (
+                  <motion.a
+                    key={index}
+                    href={url}
+                    target={isEmail ? "_self" : "_blank"}
+                    rel="noopener noreferrer"
+                    className="flex items-center space-x-3 p-4 rounded-lg border border-gray-200 hover:border-pink-300 transition-colors"
+                    whileHover={{ y: -5 }}
+                  >
+                    <span className="text-pink-500 text-2xl">
+                      <Icon size={24} />
+                    </span>
+                    <span className="font-medium">{item.label}</span>
+                  </motion.a>
+                );
+              })}
             </div>
           </div>
         </motion.div>
