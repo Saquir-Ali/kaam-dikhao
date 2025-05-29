@@ -16,7 +16,6 @@ const ExpiredTemplates = ({ expiredSubmissions, loading, error, user, userPurcha
     setShowPricing(false);
     setSelectedSubmission(null);
   };
-  console.log(userPurchased)
 
   const openPricingModal = async (submission) => {
     const isPurchased = userPurchased?.includes(submission?.template?.templateId);
@@ -49,7 +48,11 @@ const ExpiredTemplates = ({ expiredSubmissions, loading, error, user, userPurcha
   const handlePlanSelect = async (plan) => {
     const { template, _id: submissionId } = selectedSubmission;
     try {
-      const result = await handleBuy({ ...template, price: plan.price }, user);
+      const result = await handleBuy(
+      { ...template, price: plan.price },
+        user,
+        plan.duration
+      );
       if (!result?.success) {
         toast.error(`Payment failed: ${result?.message || "No result object."}`);
         return;
