@@ -1,27 +1,37 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-const bootLines = [
-  "Initializing neural modules...",
-  "Establishing uplink...",
-  "Authenticating identity...",
-  "Access granted.",
-  '>> system.user = "Neo Syntax"',
-  ">> role: Neural Web Architect",
-];
-
 const Hero11 = ({ name, title, bio }) => {
+  const safeName = typeof name === "string" && name.trim() !== "" ? name : "Unknown";
+  const safeTitle = typeof title === "string" && title.trim() !== "" ? title : "No Title";
+  const safeBio = typeof bio === "string" && bio.trim() !== "" ? bio : "";
+
+  const bootLines = [
+    "Initializing neural modules...",
+    "Establishing uplink...",
+    "Authenticating identity...",
+    "Access granted.",
+    `>> system.user = "${safeName}"`,
+    `>> role: ${safeTitle}`,
+  ];
+
   const [displayedLines, setDisplayedLines] = useState([]);
 
   useEffect(() => {
+    setDisplayedLines([]);
     let index = 0;
+
     const interval = setInterval(() => {
-      setDisplayedLines((lines) => [...lines, bootLines[index]]);
-      index++;
-      if (index === bootLines.length) clearInterval(interval);
+      if (index < bootLines.length) {
+        setDisplayedLines((lines) => [...lines, bootLines[index]]);
+        index++;
+      } else {
+        clearInterval(interval);
+      }
     }, 800);
+
     return () => clearInterval(interval);
-  }, []);
+  }, [safeName, safeTitle]);
 
   return (
     <section id="home" className="min-h-[50vh] pt-10">
@@ -34,18 +44,35 @@ const Hero11 = ({ name, title, bio }) => {
         >
           {displayedLines.map((line, idx) => (
             <div key={idx} className="whitespace-pre">
-              <span className="text-cyan-500">~</span> {line}
+              <span className="text-cyan-500">~</span>{" "}
+              {typeof line === "string" &&
+              typeof safeName === "string" &&
+              line.includes(safeName) ? (
+                <span className="text-neon-blue font-bold">{line}</span>
+              ) : typeof line === "string" &&
+                typeof safeTitle === "string" &&
+                line.includes(safeTitle) ? (
+                <span className="text-neon-pink font-semibold">{line}</span>
+              ) : (
+                line
+              )}
             </div>
           ))}
 
           {displayedLines.length === bootLines.length && (
             <motion.div
-              className="pt-4 text-magenta-400"
+              className="pt-6 space-y-2"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
             >
-              "{bio}"
+              <h1 className="text-3xl md:text-4xl font-extrabold text-neon-blue drop-shadow-lg tracking-wide">
+                {safeName}
+              </h1>
+              <h2 className="text-xl md:text-2xl text-neon-pink font-medium tracking-wide">
+                {safeTitle}
+              </h2>
+              <p className="text-cyan-200 pt-2 italic">"{safeBio}"</p>
             </motion.div>
           )}
         </motion.div>

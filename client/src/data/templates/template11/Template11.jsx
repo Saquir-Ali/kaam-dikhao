@@ -12,7 +12,7 @@ import { useSelector } from "react-redux";
 import { getParsedSubmissionFieldValues } from "../../../../utils/parseFieldValues.js";
 
 const defaultData = {
-  fullName: "Neo Syntax",
+  fullName: "Jacks will",
   title: "Neural Web Architect",
   bio: "Querying across dimensions to build intelligent, reactive web interfaces. Powered by logic. Trained on curiosity.",
   email: "neo@aiwave.dev",
@@ -28,17 +28,15 @@ const defaultData = {
       description:
         "A brain-inspired UI engine with adaptive inputs and predictive flows.",
       tags: ["AI", "Next.js", "Tailwind", "Neural UX"],
-      link: "#",
+      liveURI: "#",
       github: "#",
-      image: "/neurosynth.jpg",
     },
     {
       title: "CortexMesh",
       description: "3D neural net visualizer for Web3 protocols.",
       tags: ["Three.js", "WebGL", "Blockchain"],
-      link: "#",
+      liveURI: "#",
       github: "#",
-      image: "/cortexmesh.jpg",
     },
   ],
   social: [

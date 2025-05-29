@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { FiGithub, FiExternalLink } from "react-icons/fi";
 
-const ProjectNode = ({ title, description, tags, link, github, image }) => {
+const ProjectNode = ({ title, description, tags, liveURI, github, image }) => {
   return (
     <motion.div
       className="relative bg-black border border-cyan-800/40 rounded-lg p-5 w-full shadow-md shadow-cyan-500/10 hover:shadow-magenta-500/20 transition-all duration-300"
@@ -22,9 +22,9 @@ const ProjectNode = ({ title, description, tags, link, github, image }) => {
       </div>
 
       <div className="flex gap-4 text-magenta-400 text-sm">
-        {link && (
+        {liveURI && (
           <a
-            href={link}
+            href={liveURI}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1 hover:underline"
