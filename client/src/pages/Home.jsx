@@ -41,7 +41,7 @@ export default function Home() {
 
           <div className="relative z-10">
             <Showcase loading={loading} error={error} data={all} />
-            <Features />
+            <Features trustedUser={siteStats?.totalUsers} />
             <Testimonials siteStats={siteStats}/>
             <FAQ />
             <CTA />

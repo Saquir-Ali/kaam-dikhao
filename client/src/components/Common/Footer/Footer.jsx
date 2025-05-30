@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaLinkedin, FaTwitter, FaGithub, FaEnvelope } from "react-icons/fa";
 import "../../../styles/index.css";
+import { PLATFORM_EMAIL, PLATFORM_GITHUB, PLATFORM_LINKDIN, PLATFORM_TWITTER } from "../../../../src/config/constantConfig";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -53,28 +54,28 @@ const Footer = () => {
 
           <div className="flex justify-center md:justify-start gap-4 mt-6">
             <motion.a
-              href="#"
+              href={PLATFORM_LINKDIN}
               className="footer-social-link"
               whileHover={{ y: -3 }}
             >
               <FaLinkedin className="text-lg" />
             </motion.a>
             <motion.a
-              href="#"
+              href={PLATFORM_TWITTER}
               className="footer-social-link"
               whileHover={{ y: -3 }}
             >
               <FaTwitter className="text-lg" />
             </motion.a>
             <motion.a
-              href="#"
+              href={PLATFORM_GITHUB}
               className="footer-social-link"
               whileHover={{ y: -3 }}
             >
               <FaGithub className="text-lg" />
             </motion.a>
             <motion.a
-              href="mailto:support@kaamdikhao.in"
+              href={`mailto:${PLATFORM_EMAIL}`}
               className="footer-social-link"
               whileHover={{ y: -3 }}
             >
@@ -100,11 +101,6 @@ const Footer = () => {
             <motion.li variants={itemVariants}>
               <Link to="/templates" className="footer-link">
                 Templates
-              </Link>
-            </motion.li>
-            <motion.li variants={itemVariants}>
-              <Link to="/pricing" className="footer-link">
-                Pricing
               </Link>
             </motion.li>
           </ul>

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useMediaQuery } from "react-responsive";
 import { FaChevronDown, FaQuestionCircle } from "react-icons/fa";
+import { PLATFORM_EMAIL } from "../../../../src/config/constantConfig";
 
 const faqs = [
   {
@@ -14,7 +15,7 @@ const faqs = [
     id: 2,
     question: "Are all templates free to use?",
     answer:
-      "We offer a selection of free templates to get you started, plus premium templates with advanced features. All templates come with our 30-day satisfaction guarantee.",
+      "We offer a selection of free templates to get you started, plus premium templates with advanced features.",
   },
   {
     id: 3,
@@ -24,15 +25,14 @@ const faqs = [
   },
   {
     id: 4,
-    question: "Can I change templates later?",
-    answer:
-      "Yes, you can switch templates anytime without losing your content. Our system seamlessly transfers your information to the new design.",
+    question: "What should I do after my template plan expires?",
+    answer: "After your template plan expires, you can renew it anytime from the 'Your Dashboard' tab under your profile icon in the top-right corner. You can also try a different design.",
   },
   {
     id: 5,
     question: "How do I share my portfolio?",
     answer:
-      "You'll get a unique, permanent link to share anywhere. We will also provide social media sharing buttons and QR code download options.",
+      "You'll get a unique, permanent link to share anywhere.",
   },
   {
     id: 6,
@@ -152,9 +152,8 @@ const FAQ = () => {
                   </h3>
                 </div>
                 <FaChevronDown
-                  className={`text-cyan-400 transition-transform duration-300 ${
-                    openId === faq.id ? "rotate-180" : ""
-                  }`}
+                  className={`text-cyan-400 transition-transform duration-300 ${openId === faq.id ? "rotate-180" : ""
+                    }`}
                 />
               </button>
 
@@ -188,7 +187,7 @@ const FAQ = () => {
       >
         <p className="text-gray-300 mb-6">Still have questions?</p>
         <a
-          href="/contact"
+          href={`mailto:${PLATFORM_EMAIL}`}
           className="inline-block px-8 py-3 text-lg font-semibold rounded-xl bg-gradient-to-r from-cyan-600/90 to-blue-600/90 hover:from-cyan-500 hover:to-blue-500 text-white transition-all duration-300 shadow-md hover:shadow-cyan-500/30"
         >
           Contact Our Support Team

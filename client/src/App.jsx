@@ -11,6 +11,8 @@ const Templates = lazy(() => import("./pages/Templates"));
 const TemplateByCustomURI = lazy(() => import("./pages/TemplateByCustomURI"));
 const AuthPage = lazy(() => import("./pages/AuthPage"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
+const FeedbackPage = lazy(() => import("./pages/FeedbackPage"));
+const ComingSoonPage = lazy(() => import("./pages/ComingSoonPage"));
 
 export default function App() {
   return (
@@ -25,6 +27,12 @@ export default function App() {
           {/* All auth-related forms handled here */}
           <Route path="/auth/*" element={<AuthPage />} />
           <Route path="/dashboard/templates" element={<Dashboard />} />
+          <Route path="/feedback" element={<FeedbackPage />} />
+          <Route path="/about" element={<ComingSoonPage />} />
+          <Route path="/blog" element={<ComingSoonPage />} />
+          <Route path="/docs" element={<ComingSoonPage />} />
+          <Route path="/privacy" element={<ComingSoonPage />} />
+          <Route path="/terms" element={<ComingSoonPage />} /> 
         </Routes>
         <ToastContainer position="bottom-right" />
       </Suspense>

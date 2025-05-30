@@ -68,7 +68,7 @@ const features = [
   },
 ];
 
-const Features = () => {
+const Features = ({trustedUser}) => {
   const isMobile = useMediaQuery({ maxWidth: 768 });
 
   const containerVariants = {
@@ -194,7 +194,7 @@ const Features = () => {
         transition={{ delay: 0.8, duration: 0.6 }}
       >
         <RiShieldCheckFill className="text-lg" />
-        Trusted by 10,000+ professionals
+        Trusted by {trustedUser}+ professionals
       </motion.div>
     </section>
   );

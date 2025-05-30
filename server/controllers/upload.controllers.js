@@ -1,14 +1,12 @@
 const fs = require('fs');
 const uploadToCloudinary = require('../utils/uploadToCloudinary');
-
 const handleImageUpload = async (req, res) => {
-  const { type, templateName, imageName, projectId } = req.body;
+  const { type = 'image', templateName, imageName, projectId } = req.body;
   const userId = req.user?._id || 'guest';
-
   // Handle both single and multiple files
-  const files = req.files?.length ? req.files : [req.file];
+  const files = req.files?.length ? req.files : req.file ? [req.file] : [];
 
-  if (!files || !files[0]) {
+  if (!files.length) {
     return res.status(400).json({ success: false, message: 'No file uploaded' });
   }
 
@@ -18,10 +16,9 @@ const handleImageUpload = async (req, res) => {
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
 
-      // Use imageName from body, or fallback to filename per file in multiple upload
       const currentImageName =
         files.length > 1
-          ? file.originalname.split('.')[0] // Strip file extension
+          ? file.originalname.split('.')[0] // Strip file extension for multiple files
           : imageName || file.originalname.split('.')[0];
 
       const result = await uploadToCloudinary({
@@ -33,7 +30,8 @@ const handleImageUpload = async (req, res) => {
         imageName: currentImageName,
       });
 
-      fs.unlinkSync(file.path); // Clean up temp file
+      fs.unlinkSync(file.path);
+
 
       if (result.success) {
         uploadResults.push({
@@ -57,7 +55,7 @@ const handleImageUpload = async (req, res) => {
       message: allSuccessful ? 'Upload successful' : 'Some uploads failed',
     });
   } catch (err) {
-    console.error('Upload controller error:', err.message);
+    console.error('Upload controller unexpected error:', err);
     return res.status(500).json({ success: false, message: 'Server error' });
   }
 };
@@ -126,4 +124,4 @@ const handleFileUpload = async (req, res) => {
     return res.status(500).json({ success: false, message: 'Server error' });
   }
 };
-module.exports = { handleFileUpload , handleImageUpload};
+module.exports = { handleFileUpload, handleImageUpload };

@@ -74,7 +74,7 @@ const CTA = () => {
 
         <div className="flex flex-col sm:flex-row justify-center gap-4">
           <motion.a
-            href="/create"
+            href="/templates"
             className="cta-btn-primary px-8 py-4 text-lg font-semibold rounded-xl"
             variants={childVariants}
             whileHover="hover"
@@ -95,12 +95,12 @@ const CTA = () => {
           </motion.a>
         </div>
 
-        <motion.div
+        {/* <motion.div
           className="mt-8 text-sm text-gray-400"
           variants={childVariants}
         >
           No credit card required • 30-day satisfaction guarantee
-        </motion.div>
+        </motion.div> */}
       </motion.div>
     </section>
   );

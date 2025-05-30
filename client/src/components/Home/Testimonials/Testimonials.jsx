@@ -2,53 +2,36 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useMediaQuery } from "react-responsive";
 import { FaQuoteLeft, FaStar } from "react-icons/fa";
+import { TESTIMONIALS_PHOTO_1, TESTIMONIALS_PHOTO_2, TESTIMONIALS_PHOTO_3 } from "../../../../src/config/constantConfig";
 
 const testimonials = [
   {
     id: 1,
-    name: "Aarav Sharma",
+    name: "Shoaib Khalique",
     role: "Freelance Developer",
     quote:
       "NextLayer transformed my portfolio in minutes! I landed 3 new clients within a week of using it.",
-    avatar: "https://randomuser.me/api/portraits/men/32.jpg",
+    avatar:TESTIMONIALS_PHOTO_1,
     rating: 5,
   },
   {
     id: 2,
-    name: "Priya Patel",
-    role: "Graphic Designer",
+    name: "Shiksha upadhyay",
+    role: "Software developer",
     quote:
       "The futuristic design templates made my work stand out. My interview call rate increased by 40%!",
-    avatar: "https://randomuser.me/api/portraits/women/44.jpg",
+    avatar:TESTIMONIALS_PHOTO_2,
     rating: 5,
   },
   {
     id: 3,
-    name: "Vikram Singh",
+    name: "Vishal Dangi",
     role: "Startup Founder",
     quote:
       "The customization options are fantastic. We built our entire team portfolio in one afternoon.",
-    avatar: "https://randomuser.me/api/portraits/men/67.jpg",
+    avatar:TESTIMONIALS_PHOTO_3,
     rating: 4,
   },
-  // {
-  //   id: 4,
-  //   name: "Neha Gupta",
-  //   role: "UX Designer",
-  //   quote:
-  //     "Best portfolio builder I've used. The live link feature saved me so much time with recruiters.",
-  //   avatar: "https://randomuser.me/api/portraits/women/68.jpg",
-  //   rating: 5,
-  // },
-  // {
-  //   id: 5,
-  //   name: "Rahul Mehta",
-  //   role: "Photographer",
-  //   quote:
-  //     "My visual portfolio looks stunning on all devices. Got featured in two design magazines!",
-  //   avatar: "https://randomuser.me/api/portraits/men/75.jpg",
-  //   rating: 5,
-  // },
 ];
 
 const Testimonials = ({ siteStats }) => {

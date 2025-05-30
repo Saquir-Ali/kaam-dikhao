@@ -40,7 +40,8 @@ const buildPublicId = ({ type, userId, templateName, projectId, imageName }) => 
     case 'file':
       if (!userId) throw new Error('User ID is required for file upload');
       return `portfolio-gen/users/${sanitizedUserId}/files/${sanitizedImageName}`;
-
+    case 'image':
+      return `portfolio-gen/images/${sanitizedImageName}`;
     default:
       throw new Error('Invalid asset type');
   }
@@ -62,10 +63,9 @@ const uploadToCloudinary = async ({ filePath, type, userId, templateName, projec
       public_id: result.public_id,
     };
   } catch (error) {
-    console.error('Cloudinary upload error:', error.message);
     return {
       success: false,
-      error: error.message,
+      error: error.message || JSON.stringify(error),
     };
   }
 };

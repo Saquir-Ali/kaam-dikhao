@@ -110,6 +110,12 @@ export default function Navbar() {
                 >
                   Your Dashboard
                 </Link>
+                <Link
+                  to="/feedback"
+                  className="block px-4 py-2 text-sm text-cyan-100 hover:bg-cyan-700/30"
+                >
+                  Feedback
+                </Link>
                 <button
                   onClick={handleLogout}
                   className="w-full text-left px-4 py-2 text-sm text-red-200 hover:bg-red-700/30"

@@ -42,6 +42,7 @@ app.use('/api/webhook',require('./routes/webhook.routes'));
 app.use('/api/user',require('./routes/user.routes'))
 app.use('/api/feedback',require('./routes/feedback.routes'))
 app.use('/api/stats', require('./routes/stats.routes'));
+app.use('/api', require('./routes/upload.routes'));
 
 // Port
 const PORT = process.env.PORT || 5000;
