@@ -1,23 +1,28 @@
+import { submitFeedback } from "../../features/feedback/feedbackActions";
 import React, { useState } from "react";
-import axios from "axios";
+import { useDispatch, useSelector } from "react-redux";
+import { toast } from "react-toastify";
 
 const FeedbackPage = () => {
   const [rating, setRating] = useState(5);
   const [isSatisfied, setIsSatisfied] = useState(true);
   const [comment, setComment] = useState("");
 
+  const dispatch = useDispatch();
+  const { loading } = useSelector((state) => state.feedback);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
-      await axios.post("/api/feedback", {
-        rating,
-        isSatisfied,
-        comment,
-      });
-      alert("Thank you for your feedback!");
-    } catch (err) {
-      console.error(err);
-      alert("Failed to submit feedback.");
+
+    const resultAction = await dispatch(
+      submitFeedback({ rating, isSatisfied, comment })
+    );
+
+    if (submitFeedback.fulfilled.match(resultAction)) {
+      toast.success("Feedback submitted successfully!");
+      setComment("");
+    } else {
+      toast.error(resultAction.payload || "❌ Failed to submit feedback.");
     }
   };
 
@@ -67,8 +72,9 @@ const FeedbackPage = () => {
         <button
           type="submit"
           className="bg-cyan-600 hover:bg-cyan-700 transition-colors w-full py-2 rounded font-semibold"
+          disabled={loading}
         >
-          Submit Feedback
+          {loading ? "Submitting..." : "Submit Feedback"}
         </button>
       </form>
     </div>
