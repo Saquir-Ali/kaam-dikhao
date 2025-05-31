@@ -10,7 +10,7 @@ import Footer14 from "./src/components/Footer14";
 import BackgroundParticles14 from "./src/components/BackgroundParticles14";
 import Experience14 from "./src/components/Experience14"; // New component
 import normalizeProjects from "../../../../utils/normalizeProjects";
-import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2 } from "../../../../src/config/constantConfig";
+import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2, IMAGE_SECURE_URI_3 } from "../../../../src/config/constantConfig";
 
 const defaultData = {
   fullName: "Aditya",
@@ -48,6 +48,18 @@ const defaultData = {
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_2
+      }
+    },
+    {
+      title: "AlgoMaster",
+      description:
+        "A web app to visualize algorithms in real-time with custom input and animation speed.",
+      tags: ["React", "DSA", "Framer Motion"],
+      image: "/algomaster.png",
+      link: "#",
+      github: "#",
+      image: {
+        secure_url: IMAGE_SECURE_URI_3
       }
     },
   ],

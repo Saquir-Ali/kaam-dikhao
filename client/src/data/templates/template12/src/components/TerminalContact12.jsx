@@ -3,16 +3,12 @@ const TerminalContact12 = ({ data }) => {
     <div>
       <p className="text-green-600"># contact_methods</p>
       <div className="ml-4 mt-2">
-        <p className="text-green-400">
-          Email: <span className="text-green-300">hire@{data.user}.dev</span>
-        </p>
-        <p className="text-green-400 mt-2">
-          Github: <span className="text-green-300">github.com/{data.user}</span>
-        </p>
-        <p className="text-green-400 mt-2">
-          Keybase:{" "}
-          <span className="text-green-300">keybase.io/{data.user}</span>
-        </p>
+        {data.map((item, i) => (
+          <p key={i} className="text-green-400 mt-2">
+            {item.platform}:{" "}
+            <span className="text-green-300">{item.url}</span>
+          </p>
+        ))}
       </div>
       <p className="text-green-600 mt-4"># gpg_fingerprint</p>
       <p className="ml-4 text-green-300">

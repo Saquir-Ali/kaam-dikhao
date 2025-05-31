@@ -10,8 +10,8 @@ import TerminalContact12 from "./src/components/TerminalContact12";
 import TerminalFooter12 from "./src/components/TerminalFooter12";
 
 const defaultData = {
-  user: "visitor",
-  host: "portfolio-terminal",
+  fullName: "visitor",
+  title: "portfolio-terminal",
   prompt: "$",
   about: [
     "Senior Software Engineer specializing in low-level systems",
@@ -25,9 +25,9 @@ const defaultData = {
   ],
   projects: [
     {
-      name: "kernmon",
+      title: "kernmon",
       description: "Linux kernel monitoring tool",
-      tech: ["C", "eBPF", "Perf"],
+      tags: ["C", "eBPF", "Perf"],
       status: "ACTIVE",
     },
   ],
@@ -35,9 +35,14 @@ const defaultData = {
     {
       role: "Kernel Developer",
       company: "Red Hat",
-      period: "2021-Present",
-      tasks: ["Contributed to ext4 filesystem", "Maintained device drivers"],
+      time: "2021-Present",
+      achievements: ["Contributed to ext4 filesystem", "Maintained device drivers"],
     },
+  ],
+  social: [
+    { platform: "github", url: "https://github.com/neo" },
+    { platform: "linkedin", url: "https://linkedin.com/in/neo" },
+    { platform: "email", url: "neo@aiwave.dev" },
   ],
 };
 
@@ -58,7 +63,7 @@ export default function Template12({ data = {} }) {
       case "experience":
         return <TerminalExperience12 data={finalData} />;
       case "contact":
-        return <TerminalContact12 data={finalData} />;
+        return <TerminalContact12 data={finalData.social} />;
       default:
         return (
           <div className="text-green-400">
@@ -81,8 +86,8 @@ export default function Template12({ data = {} }) {
       style={{ fontSize: "1.1rem" }}
     >
       <TerminalHeader12
-        user={finalData.user}
-        host={finalData.host}
+        user={finalData.fullName}
+        host={finalData.title}
         command={command}
         setCommand={setCommand}
       />
