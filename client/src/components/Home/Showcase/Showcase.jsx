@@ -55,19 +55,34 @@ const Showcase = ({ loading, error, data }) => {
           Error: {error}
         </motion.p>
       ) : (
-        <motion.div
-          className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
-          variants={isMobile ? {} : containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {Array.isArray(data) &&
-            data
-              .slice(0, 6)
-              .map((template) => (
-                <TemplateCard key={template._id} template={template} />
-              ))}
-        </motion.div>
+        <>
+          <motion.div
+            className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+            variants={isMobile ? {} : containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            {Array.isArray(data) &&
+              data
+                .slice(0, 6)
+                .map((template) => (
+                  <TemplateCard key={template._id} template={template} />
+                ))}
+          </motion.div>
+          <motion.div
+            className="relative z-10 mt-16 text-center"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, duration: 0.6 }}
+          >
+            <a
+              href={`/templates`}
+              className="inline-block px-8 py-3 text-lg font-semibold rounded-xl bg-gradient-to-r from-cyan-600/90 to-blue-600/90 hover:from-cyan-500 hover:to-blue-500 text-white transition-all duration-300 shadow-md hover:shadow-cyan-500/30"
+            >
+              All Templates
+            </a>
+          </motion.div>
+        </>
       )}
     </section>
   );

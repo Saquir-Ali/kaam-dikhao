@@ -10,6 +10,7 @@ import { parseSubmissionFieldValues } from "../../../utils/parseFieldValues.js";
 import { PricingModal } from "../Common/PricingModal";
 
 export default function FormSection({ formData, onChange }) {
+  const [copied, setCopied] = useState(false);
   const dispatch = useDispatch();
   const { user, template, submission } = useSelector((state) => ({
     user: state.user.user,
@@ -111,16 +112,37 @@ export default function FormSection({ formData, onChange }) {
       </form>
 
       {generatedUri && (
-        <div className="mt-6 p-4 border border-green-300 rounded-md bg-green-50">
-          <p className="text-sm text-green-800 font-medium mb-1">Your Portfolio Link:</p>
-          <a
-            href={`portfolio/${generatedUri}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-600 hover:underline break-words"
-          >
-            {generatedUri}
-          </a>
+        <div className="mt-6 p-4 border border-green-300 rounded-lg bg-green-50">
+          <p className="text-sm text-green-800 font-semibold mb-2">Your Portfolio Link:</p>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={`portfolio/${generatedUri}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-700 font-mono text-sm hover:underline break-all"
+            >
+              {`http://localhost:5173/portfolio/${generatedUri}`}
+            </a>
+
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard.writeText(`http://localhost:5173/portfolio/${generatedUri}`);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+              }}
+              className="px-3 py-1 text-sm bg-blue-100 text-blue-700 border border-blue-300 rounded-md hover:bg-blue-200 transition duration-150"
+            >
+              📋 Copy
+            </button>
+
+            {copied && (
+              <span className="text-sm text-green-600 font-medium animate-pulse">
+                Copied to clipboard!
+              </span>
+            )}
+          </div>
         </div>
       )}
     </div>
