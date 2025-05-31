@@ -34,8 +34,8 @@ const Hero11 = ({ name, title, bio }) => {
   }, [safeName, safeTitle]);
 
   return (
-    <section id="home" className="min-h-[50vh] pt-10">
-      <div className="bg-black/30 border border-cyan-800/30 rounded-xl p-6 md:p-10 shadow-lg shadow-cyan-500/10">
+    <section id="home" className="min-h-[50vh] -mt-15">
+      <div className="bg-black/30 border border-cyan-800/30 rounded-xl md:p-10 shadow-lg shadow-cyan-500/10">
         <motion.div
           className="text-sm md:text-base font-mono text-cyan-300 leading-relaxed space-y-2"
           initial={{ opacity: 0 }}

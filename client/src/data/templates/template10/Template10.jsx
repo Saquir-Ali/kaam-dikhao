@@ -30,7 +30,7 @@ const defaultData = {
       title: "GradientWave",
       description: "Interactive landing page powered by GSAP and Three.js.",
       tags: ["Next.js", "Three.js", "GSAP"],
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_1
@@ -41,7 +41,7 @@ const defaultData = {
       description:
         "Marketplace platform for digital creators to showcase and sell.",
       tags: ["React", "Firebase", "Stripe"],
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_2
@@ -51,7 +51,7 @@ const defaultData = {
       title: "GradientWave",
       description: "Interactive landing page powered by GSAP and Three.js.",
       tags: ["Next.js", "Three.js", "GSAP"],
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_3
@@ -62,7 +62,7 @@ const defaultData = {
       description:
         "Marketplace platform for digital creators to showcase and sell.",
       tags: ["React", "Firebase", "Stripe"],
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_1
@@ -140,7 +140,7 @@ export default function Template10({ data = {} }) {
         </div>
       </div>
 
-      <main className="relative z-10 w-[85%] max-w-5xl mx-auto space-y-32 pt-14 pb-16">
+      <main className="relative z-10 w-[85%] max-w-5xl mx-auto space-y-32 pt-4 pb-4">
         <Hero10
           name={finalData.fullName}
           title={finalData.title}

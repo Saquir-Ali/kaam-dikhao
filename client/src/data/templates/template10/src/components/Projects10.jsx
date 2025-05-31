@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { FiGithub, FiExternalLink } from "react-icons/fi";
 import usePreviewImage from "../../../../../../hooks/usePreviewImage";
 
-const ProjectCard = ({ title, description, tags, link, github, image }) => {
+const ProjectCard = ({ title, description, tags, liveURI, github, image }) => {
   const previewUrl = usePreviewImage(image);
   return (
     <motion.div
@@ -40,9 +40,9 @@ const ProjectCard = ({ title, description, tags, link, github, image }) => {
 
         {/* Links */}
         <div className="flex gap-4 pt-3 text-pink-400 text-sm">
-          {link && (
+          {liveURI && (
             <a
-              href={link}
+              href={liveURI}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1 hover:underline"

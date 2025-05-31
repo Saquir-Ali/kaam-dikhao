@@ -55,8 +55,8 @@ const Stats9 = ({ stats=[] }) => {
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <div className="mb-3">{renderDynamicIcon(item.icon)}</div>
-              <h3 className="text-2xl font-extrabold">{item.value}</h3>
-              <p className="text-sm text-white/90 mt-1">{item.label}</p>
+              <h3 className="text-2xl font-extrabold">{item.title}</h3>
+              <p className="text-sm text-white/90 mt-1">{item.description}</p>
             </motion.div>
           ))}
         </div>

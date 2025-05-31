@@ -1,6 +1,11 @@
 import React from "react";
 
-export const ExpertiseField = ({ value, onChange, max = 5 }) => {
+export const ExpertiseField = ({
+  value,
+  onChange,
+  max = 5,
+  showIcon = false,
+}) => {
   const handleChange = (index, key, val) => {
     const updated = [...value];
     updated[index] = { ...updated[index], [key]: val };
@@ -9,7 +14,10 @@ export const ExpertiseField = ({ value, onChange, max = 5 }) => {
 
   const addExpertise = () => {
     if (value.length < max) {
-      onChange([...value, { name: "", description: "" }]);
+      onChange([
+        ...value,
+        { name: "", description: "", icon: "" },
+      ]);
     }
   };
 
@@ -35,6 +43,15 @@ export const ExpertiseField = ({ value, onChange, max = 5 }) => {
             onChange={(e) => handleChange(idx, "description", e.target.value)}
             className="w-full border rounded px-2 py-1"
           />
+          {showIcon && (
+            <input
+              type="text"
+              placeholder="Icon (e.g. 💡) or Icon Name"
+              value={exp.icon}
+              onChange={(e) => handleChange(idx, "icon", e.target.value)}
+              className="w-full border rounded px-2 py-1"
+            />
+          )}
           <button
             type="button"
             onClick={() => removeExpertise(idx)}

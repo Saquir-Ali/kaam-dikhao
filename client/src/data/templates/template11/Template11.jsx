@@ -32,7 +32,7 @@ const defaultData = {
       github: "#",
     },
     {
-      title: "CortexMesh",
+      title: "CodeMesh",
       description: "3D neural net visualizer for Web3 protocols.",
       tags: ["Three.js", "WebGL", "Blockchain"],
       liveURI: "#",
@@ -40,9 +40,9 @@ const defaultData = {
     },
   ],
   social: [
-    { platform: "github", url: "https://github.com/neo" },
-    { platform: "linkedin", url: "https://linkedin.com/in/neo" },
-    { platform: "email", url: "neo@aiwave.dev" },
+    { platform: "github", url: "https://github.com/" },
+    { platform: "linkedin", url: "https://linkedin.com/" },
+    { platform: "email", url: "@gmail.com" },
   ],
 };
 
@@ -93,7 +93,7 @@ export default function Template11({ data = {} }) {
 
       {/* Main Layout */}
       <div className="relative z-10 max-w-6xl mx-auto px-6 pt-10 space-y-32">
-        <Header11 activeCommand={activeCommand} />
+        <Header11 activeCommand={activeCommand} name={finalData.fullName}  />
         <Hero11
           name={finalData.fullName}
           title={finalData.title}

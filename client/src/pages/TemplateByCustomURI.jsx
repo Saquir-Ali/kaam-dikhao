@@ -40,7 +40,7 @@ if (error) {
   );
 }
   return (
-    <div className="p-4">
+    <div className="">
       <Suspense fallback={<p>Loading component...</p>}>
         {Component && templateData ? (
           <Component data={templateData.data} />

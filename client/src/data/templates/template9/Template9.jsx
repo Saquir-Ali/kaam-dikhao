@@ -33,7 +33,7 @@ const defaultData = {
       description:
         "A smart web scraping tool using ML and XPath optimization techniques.",
       tags: ["Python", "Automation", "ML"],
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_1
@@ -44,7 +44,7 @@ const defaultData = {
       description:
         "MySQL/Postgres optimizer dashboard for slow-query analytics.",
       tags: ["SQL", "React", "Charts"],
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_2
@@ -59,11 +59,11 @@ const defaultData = {
     { platform: "twitter", url: "https://twitter.com/parthcodes" },
   ],
   stats: [
-    { icon: "code", label: "Projects Completed", value: "28+" },
-    { icon: "🔥", label: "Open Source Heat", value: "1.2k Stars" },
-    { icon: "users", label: "Team Collaborations", value: "12+" },
-    { icon: "book-open", label: "Technical Articles", value: "35+" },
-    { icon: "activity", label: "Uptime Monitoring", value: "99.98%" },
+    { icon: "code", description: "Projects Completed", title: "28+" },
+    { icon: "🔥", description: "Open Source Heat", title: "1.2k Stars" },
+    { icon: "users", description: "Team Collaborations", title: "12+" },
+    { icon: "book-open", description: "Technical Articles", title: "35+" },
+    { icon: "activity", description: "Uptime Monitoring", title: "99.98%" },
   ],
   interests: [
     { icon: "music", title: "Lo-fi Lover", description: "I code best with chillhop." },
@@ -78,6 +78,25 @@ export default function Template9({ data = {} }) {
   const parsedFieldValues = getParsedSubmissionFieldValues(user, "9");
   const finalData = { ...defaultData, ...parsedFieldValues, ...data };
   const normalizedProjects = normalizeProjects(finalData.projects);
+
+  const [resumeBlobUrl, setResumeBlobUrl] = useState(null);
+
+  useEffect(() => {
+    if (finalData.resume instanceof File) {
+      const blobUrl = URL.createObjectURL(finalData.resume);
+      setResumeBlobUrl(blobUrl);
+      return () => URL.revokeObjectURL(blobUrl);
+    } else if (
+      typeof finalData.resume === "object" &&
+      finalData.resume?.secure_url
+    ) {
+      setResumeBlobUrl(finalData.resume.secure_url);
+    } else if (typeof finalData.resume === "string") {
+      setResumeBlobUrl(finalData.resume); // fallback string URL
+    } else {
+      setResumeBlobUrl(null);
+    }
+  }, [finalData.resume]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -117,11 +136,12 @@ export default function Template9({ data = {} }) {
           name={finalData.fullName}
           title={finalData.title}
           bio={finalData.bio}
+          resumeUrl={finalData.resume?.secure_url || resumeBlobUrl}
         />
         <Stats9 stats={finalData.stats} />
         <Skills9 skills={finalData.skills} />
         <Projects9 projects={normalizedProjects} />
-        <Spotlight9 highlights={finalData.interests}/>
+        <Spotlight9 highlights={finalData.interests} />
         <Contact9 social={finalData.social} email={finalData.email} />
       </main>
       <Footer9 social={finalData.social} name={finalData.fullName} />

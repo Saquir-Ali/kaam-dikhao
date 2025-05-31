@@ -183,6 +183,7 @@ export const DynamicFormFields = ({ fields, formData, onChange }) => {
             key={field.name}
             value={formData[field.name] || []}
             max={config.max || 6}
+            showIcon={config.showIcons !== false}
             onChange={(newValue) => onChange(field.name, newValue)}
           />
         );

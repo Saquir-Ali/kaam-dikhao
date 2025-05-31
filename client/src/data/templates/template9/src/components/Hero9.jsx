@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-const Hero9 = ({ name, title, bio }) => {
+const Hero9 = ({ name, title, bio, resumeUrl = "#" }) => {
   return (
     <section
       id="home"
@@ -61,7 +61,9 @@ const Hero9 = ({ name, title, bio }) => {
             </span>
           </a>
           <a
-            href="#contact"
+            href={resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-full sm:w-auto flex justify-between items-center bg-neutral-900 border border-pink-600/40 px-6 py-3 rounded-lg text-white hover:border-pink-400 transition shadow-md hover:shadow-pink-400/30"
           >
             <span className="text-left">

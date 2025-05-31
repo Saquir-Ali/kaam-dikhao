@@ -5,7 +5,7 @@ const ProjectCard = ({
   title,
   description,
   tags,
-  link,
+  liveURI,
   github,
   image,
   flip,
@@ -44,9 +44,9 @@ const ProjectCard = ({
           ))}
         </div>
         <div className="flex gap-6 pt-2 text-sm text-pink-400 font-medium">
-          {link && (
+          {liveURI && (
             <a
-              href={link}
+              href={liveURI}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:underline flex items-center gap-1"

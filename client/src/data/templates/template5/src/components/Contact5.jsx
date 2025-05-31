@@ -89,7 +89,7 @@ const Contact5 = ({ social = [], email }) => {
                     <span className="text-pink-500 text-2xl">
                       <Icon size={24} />
                     </span>
-                    <span className="font-medium">{item.label}</span>
+                    <span className="font-medium">{item.platform}</span>
                   </motion.a>
                 );
               })}

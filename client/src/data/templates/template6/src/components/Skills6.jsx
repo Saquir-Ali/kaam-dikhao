@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { renderDynamicIcon } from "../../../../../../utils/iconUtils";
 
 const Skills6 = ({ skills = [] }) => {
   return (
@@ -14,15 +15,13 @@ const Skills6 = ({ skills = [] }) => {
           TECHNICAL TOOLBOX
         </motion.h2>
 
-        {/* Flex container with wrapping and justification */}
         <div className="flex flex-wrap justify-center gap-6">
           {skills.map((skill, i) => (
             <motion.div
               key={i}
               className="group relative"
               style={{
-                // Flexible width that maintains square aspect ratio
-                width: "calc(50% - 12px)", // 2 cols by default
+                width: "calc(50% - 12px)",
                 minWidth: "120px",
                 maxWidth: "200px",
               }}
@@ -32,10 +31,11 @@ const Skills6 = ({ skills = [] }) => {
               transition={{ duration: 0.5, delay: i * 0.05 }}
             >
               <div className="aspect-square bg-gray-900/50 rounded-xl border border-gray-800 group-hover:border-cyan-400/50 transition-colors p-4 flex flex-col items-center justify-center w-full">
-                <div className="text-4xl mb-3">{skill.icon}</div>
+                <div className="mb-3">
+                  {renderDynamicIcon(skill.name, "Fi", 36) || skill.icon}
+                </div>
                 <h3 className="font-mono text-sm text-center">{skill.name}</h3>
 
-                {/* Visual indicator - dot system */}
                 <div className="mt-2 flex space-x-1">
                   {[...Array(5)].map((_, idx) => (
                     <div
@@ -50,7 +50,6 @@ const Skills6 = ({ skills = [] }) => {
                 </div>
               </div>
 
-              {/* Hover tooltip */}
               <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                 <div className="bg-gray-800 px-2 py-1 rounded text-xs text-cyan-400 whitespace-nowrap">
                   {skill.level}% mastery

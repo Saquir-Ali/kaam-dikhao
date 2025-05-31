@@ -6,7 +6,7 @@ const commands = [
   { label: "/uplink contact", target: "contact" },
 ];
 
-const Header11 = ({ activeCommand }) => {
+const Header11 = ({ activeCommand  , name }) => {
   return (
     <header className="text-sm md:text-base font-mono tracking-wide border-b border-cyan-700/20 pb-1 mt-4">
       <motion.div
@@ -15,7 +15,7 @@ const Header11 = ({ activeCommand }) => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
-        <span className="text-cyan-400">neural@terminal:</span>
+        <span className="text-cyan-400">{name}@terminal:</span>
 
         {commands.map((cmd, index) => (
           <motion.a

@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { renderDynamicIcon } from "../../../../../../utils/iconUtils";
 
 const Interests5 = ({ interests = [] }) => {
   return (
@@ -26,7 +27,9 @@ const Interests5 = ({ interests = [] }) => {
               transition={{ duration: 0.5, delay: i * 0.1 }}
               whileHover={{ scale: 1.03 }}
             >
-              <div className="text-5xl mb-4">{interest.icon}</div>
+              <div className="mb-4">
+                {renderDynamicIcon(interest.icon, "Fi", 48)}
+              </div>
               <h3 className="text-xl font-bold mb-2 text-gray-800">
                 {interest.title}
               </h3>

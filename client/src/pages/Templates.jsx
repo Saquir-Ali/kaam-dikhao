@@ -2,6 +2,7 @@ import { useEffect, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAllTemplate } from "../../features/template/templateActions";
 import TemplateCard from "../components/Template/TemplateCard";
+import ParticleBackground from "../data/templates/template4/src/components/ParticleBackground";
 
 export default function Templates() {
   const dispatch = useDispatch();
@@ -19,38 +20,43 @@ export default function Templates() {
   }, [all]);
 
   return (
-    <div className="py-16 px-4 sm:px-6 lg:px-8 bg-white min-h-screen">
-      <h2 className="text-4xl font-bold text-center text-slate-800 mb-12">
-        Browse Templates
-      </h2>
+    <div className="relative min-h-screen bg-gradient-to-br from-[#0b1120] via-[#112239] to-[#181f2b] overflow-hidden">
+      <ParticleBackground particleDensity={60} />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-0" />
+      
+      <div className="relative z-10 py-16 px-4 sm:px-6 lg:px-8 text-white min-h-screen">
+        <h2 className="text-4xl font-bold text-center text-white mb-12">
+          Browse Templates
+        </h2>
 
-      {loading ? (
-        <p className="text-center text-lg">Loading templates...</p>
-      ) : error ? (
-        <p className="text-center text-red-500">Error: {error}</p>
-      ) : all.length === 0 ? (
-        <p className="text-center text-gray-600">No templates available.</p>
-      ) : (
-        <>
-          {freeTemplates.length > 0 && (
-            <>
-              <h3 className="text-2xl font-semibold text-slate-700 mb-6">
-                🆓 Free Templates
-              </h3>
-              <TemplateList templates={freeTemplates} />
-            </>
-          )}
+        {loading ? (
+          <p className="text-center text-lg">Loading templates...</p>
+        ) : error ? (
+          <p className="text-center text-red-400">Error: {error}</p>
+        ) : all.length === 0 ? (
+          <p className="text-center text-gray-400">No templates available.</p>
+        ) : (
+          <>
+            {freeTemplates.length > 0 && (
+              <>
+                <h3 className="text-2xl font-semibold text-cyan-300 mb-6">
+                  🆓 Free Templates
+                </h3>
+                <TemplateList templates={freeTemplates} />
+              </>
+            )}
 
-          {paidTemplates.length > 0 && (
-            <>
-              <h3 className="text-2xl font-semibold text-slate-700 mt-12 mb-6">
-                💰 Premium Templates
-              </h3>
-              <TemplateList templates={paidTemplates} />
-            </>
-          )}
-        </>
-      )}
+            {paidTemplates.length > 0 && (
+              <>
+                <h3 className="text-2xl font-semibold text-yellow-400 mt-12 mb-6">
+                  💰 Premium Templates
+                </h3>
+                <TemplateList templates={paidTemplates} />
+              </>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 }
