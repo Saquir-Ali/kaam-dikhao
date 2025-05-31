@@ -19,7 +19,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(cors({
   // origin: ['http://localhost:5173', '*'],
-  origin: '*',
+  origin: 'https://3901-106-77-141-15.ngrok-free.app',
   credentials: true
 }));
 app.use(express.json());
