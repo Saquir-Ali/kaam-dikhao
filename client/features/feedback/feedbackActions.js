@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const API_BASE = "http://localhost:5000/api/feedback";
+const API_BASE = "https://nextlyaerin-backend.onrender.com/api/feedback";
 
 // Submit feedback
 export const submitFeedback = createAsyncThunk(

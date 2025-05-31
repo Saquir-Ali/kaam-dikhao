@@ -2,7 +2,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const API_BASE = "http://localhost:5000/api/templates";
+const API_BASE = "https://nextlyaerin-backend.onrender.com/api/templates";
 
 // Thunk for fetching template by ID
 export const fetchTemplateById = createAsyncThunk(
