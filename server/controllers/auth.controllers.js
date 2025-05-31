@@ -30,12 +30,11 @@ exports.login = async (req, res) => {
     const token = generateToken(user._id);
     // Cookie options
     const options = {
-      sameSite: process.env.NODE_ENV === 'production' ? 'None' : 'Lax',
       httpOnly: true,
+      sameSite: process.env.NODE_ENV === 'production' ? 'None' : 'Lax',
+      secure: process.env.NODE_ENV === 'production',
       maxAge: 90 * 24 * 60 * 60 * 1000,
-      secure: process.env.NODE_ENV === 'production'
     };
-
     // Remove password from response
     const userResponse = user.toObject();
     delete userResponse.password;
