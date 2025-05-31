@@ -17,13 +17,14 @@ connectDB();
 // Middlewares
 app.use(cookieParser());
 app.use(cors({
-  origin: ['http://localhost:5173'],
+  // origin: ['http://localhost:5173', '*'],
+  origin: '*',
   credentials: true
 }));
 app.use(express.json());
 
 // Sample route
-app.get('/', isAuthenticated , (req, res) => {
+app.get('/', isAuthenticated, (req, res) => {
   res.status(200).json({
     message: 'Welcome to KAAMDIKHAO API 🚀',
     status: 'Running',
@@ -34,16 +35,16 @@ app.get('/', isAuthenticated , (req, res) => {
 
 // Routes
 app.use('/api/auth', require('./routes/auth.routes'));
-app.use('/api/admin' ,require('./routes/admin.routes'));
-app.use('/api/templates',require('./routes/template.routes'));
-app.use('/api/profile',require('./routes/profile.routes'));
-app.use('/api/payment',require('./routes/payment.routes'));
-app.use('/api/webhook',require('./routes/webhook.routes'));
-app.use('/api/user',require('./routes/user.routes'))
-app.use('/api/feedback',require('./routes/feedback.routes'))
+app.use('/api/admin', require('./routes/admin.routes'));
+app.use('/api/templates', require('./routes/template.routes'));
+app.use('/api/profile', require('./routes/profile.routes'));
+app.use('/api/payment', require('./routes/payment.routes'));
+app.use('/api/webhook', require('./routes/webhook.routes'));
+app.use('/api/user', require('./routes/user.routes'))
+app.use('/api/feedback', require('./routes/feedback.routes'))
 app.use('/api/stats', require('./routes/stats.routes'));
 app.use('/api', require('./routes/upload.routes'));
 
 // Port
 const PORT = process.env.PORT || 5000;
-app.listen(PORT,'0.0.0.0',() => console.log(`Server running on port ${PORT}`));
+app.listen(PORT, '0.0.0.0', () => console.log(`Server running on port ${PORT}`));

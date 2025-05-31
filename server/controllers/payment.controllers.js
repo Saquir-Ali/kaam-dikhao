@@ -5,9 +5,11 @@ const Purchase = require('../models/Purchase');
 const Template = require('../models/Template');
 const User = require('../models/Users');
 
+const isLive = process.env.RAZORPAY_MODE === 'live';
+
 const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID,
-  key_secret: process.env.RAZORPAY_KEY_SECRET
+  key_id: isLive ? process.env.RAZORPAY_KEY_ID_LIVE : process.env.RAZORPAY_KEY_ID,
+  key_secret: isLive ? process.env.RAZORPAY_KEY_SECRET_LIVE : process.env.RAZORPAY_KEY_SECRET
 });
 
 exports.createOrder = async (req, res) => {
