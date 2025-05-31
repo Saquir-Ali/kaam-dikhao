@@ -31,9 +31,9 @@ exports.login = async (req, res) => {
     // Cookie options
     const options = {
       httpOnly: true,
-      sameSite: process.env.NODE_ENV === 'production' ? 'None' : 'Lax',
-      secure: process.env.NODE_ENV === 'production',
-      maxAge: 90 * 24 * 60 * 60 * 1000,
+      secure: false, // or true in production
+      sameSite: 'Lax',
+      expires: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000) // 90 days
     };
     // Remove password from response
     const userResponse = user.toObject();
