@@ -12,7 +12,7 @@ const ProjectCard = ({
   image,
   flip,
 }) => {
- const previewUrl = usePreviewImage(image);
+  const previewUrl = usePreviewImage(image);
   const content = (
     <>
       <div className="flex-1 space-y-4">
@@ -54,13 +54,14 @@ const ProjectCard = ({
           )}
         </div>
       </div>
-
       <div className="flex-1">
-        <img
-          src={previewUrl}
-          alt={`${title} Preview`}
-          className="rounded-xl border border-gray-800 shadow-lg w-full"
-        />
+        <div className="w-full max-w-md h-64 mx-auto overflow-hidden rounded-xl border border-gray-800 shadow-lg bg-black">
+          <img
+            src={previewUrl}
+            alt={`${title} Preview`}
+            className="w-full h-full object-contain"
+          />
+        </div>
       </div>
     </>
   );

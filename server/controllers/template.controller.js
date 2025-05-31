@@ -98,7 +98,7 @@ exports.submitTemplate = async (req, res) => {
 
         fieldValues[arrayField][index][subField] = fileMap[key];
       } else {
-        fieldValues[key] = fileMap[key];
+        fieldValues[key] = fileMap[key].secure_url; 
       }
     }
 

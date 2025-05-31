@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import usePreviewImage from "../../../../../../hooks/usePreviewImage";
 
-const Hero7 = ({ name, title, bio,image }) => {
-    const previewUrl = usePreviewImage(image);
+const Hero7 = ({ name, title, bio, image }) => {
+  const previewUrl = usePreviewImage(image);
   return (
     <section
       id="home"
@@ -53,7 +53,7 @@ const Hero7 = ({ name, title, bio,image }) => {
           <img
             src={previewUrl}
             alt="Developer Illustration"
-            className="w-full max-w-md mx-auto"
+            className="w-64 h-64 object-cover rounded-lg mx-auto shadow-lg"
           />
         </motion.div>
       </div>
