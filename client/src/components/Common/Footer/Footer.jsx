@@ -3,7 +3,12 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaLinkedin, FaTwitter, FaGithub, FaEnvelope } from "react-icons/fa";
 import "../../../styles/index.css";
-import { PLATFORM_EMAIL, PLATFORM_GITHUB, PLATFORM_LINKDIN, PLATFORM_TWITTER } from "../../../../src/config/constantConfig";
+import {
+  PLATFORM_EMAIL,
+  PLATFORM_GITHUB,
+  PLATFORM_LINKDIN,
+  PLATFORM_TWITTER,
+} from "../../../../src/config/constantConfig";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
