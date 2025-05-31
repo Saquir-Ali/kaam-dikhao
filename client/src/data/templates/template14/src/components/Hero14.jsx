@@ -1,31 +1,47 @@
 import { motion } from "framer-motion";
-import { SiGithub, SiLinkedin, SiX, SiDevpost, SiGmail } from "react-icons/si";
+import * as FiIcons from "react-icons/fi";
+import * as SiIcons from "react-icons/si";
+import { FaLink } from "react-icons/fa";
 
-const socialIcons = {
-  github: SiGithub,
-  linkedin: SiLinkedin,
-  x: SiX,
-  devpost: SiDevpost,
-  email: SiGmail,
+// Dynamic icon resolver
+const iconMap = {
+  github: FiIcons.FiGithub,
+  linkedin: FiIcons.FiLinkedin,
+  twitter: FiIcons.FiTwitter,
+  email: FiIcons.FiMail,
 };
 
-const Hero14 = ({ name, title, bio, social = [], resumeLink }) => {
+const renderIcon = (platform) => {
+  if (!platform) return FaLink;
+
+  const key = platform.toLowerCase().trim();
+
+  if (iconMap[key]) return iconMap[key];
+
+  const pascalCase = key
+    .split(/[\s-_]+/)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join("");
+
+  const simpleIconName = `Si${pascalCase}`;
+  const DynamicIcon = SiIcons[simpleIconName];
+
+  return DynamicIcon || FaLink;
+};
+
+const Hero14 = ({ name, title, bio, social = [], resumeUrl = "#" }) => {
   return (
     <section
       id="home"
       className="relative h-screen w-full flex items-center justify-center px-4 sm:px-8 md:px-16 lg:px-24"
-      // style={{
-      //   background: "rgba(26, 26, 46, 0.5)", // Subtle overlay for readability
-      // }}
     >
-      {/* Hero Content */}
       <motion.div
         className="space-y-4 max-w-2xl text-center z-10"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
-        {/* Top Label */}
+        {/* Welcome Label */}
         <motion.p
           className="text-xs sm:text-sm uppercase tracking-widest text-purple-300 flex items-center justify-center gap-2"
           initial={{ opacity: 0 }}
@@ -73,7 +89,7 @@ const Hero14 = ({ name, title, bio, social = [], resumeLink }) => {
           transition={{ delay: 0.6 }}
         >
           {social.map((item, index) => {
-            const Icon = socialIcons[item.platform];
+            const Icon = renderIcon(item.platform);
             const href =
               item.platform === "email" ? `mailto:${item.url}` : item.url;
             return (
@@ -93,10 +109,11 @@ const Hero14 = ({ name, title, bio, social = [], resumeLink }) => {
         </motion.div>
 
         {/* Resume Button */}
-        {resumeLink && (
+        {resumeUrl && resumeUrl !== "#" && (
           <motion.a
-            href={resumeLink}
+            href={resumeUrl}
             target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 text-sm sm:text-base font-bold text-white rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-md hover:shadow-purple-500/40 transition-all"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}

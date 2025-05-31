@@ -3,6 +3,7 @@ import * as FiIcons from "react-icons/fi";
 import * as SiIcons from "react-icons/si";
 import { FaLink } from "react-icons/fa";
 
+// Dynamic icon resolver
 const iconMap = {
   github: FiIcons.FiGithub,
   linkedin: FiIcons.FiLinkedin,
@@ -15,79 +16,118 @@ const renderIcon = (platform) => {
 
   const key = platform.toLowerCase().trim();
 
-  // 1. Known feather icon
   if (iconMap[key]) return iconMap[key];
 
-  // 2. Try Simple Icon dynamically
   const pascalCase = key
     .split(/[\s-_]+/)
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join("");
-  const simpleIconName = `Si${pascalCase}`;
 
+  const simpleIconName = `Si${pascalCase}`;
   const DynamicIcon = SiIcons[simpleIconName];
+
   return DynamicIcon || FaLink;
 };
 
-const Contact10 = ({ social = [], email }) => {
-  const emailAlreadyIncluded = social.some((s) => s.platform === "email");
-  const allContacts = emailAlreadyIncluded
-    ? social
-    : [...social, { platform: "email", url: email }];
+const Contact14 = ({ email, social = [] }) => {
+  const allContacts = [...social, { platform: "email", url: email }].filter(
+    (item) => item.platform && item.url
+  );
 
   return (
-    <section id="contact" className="relative scroll-mt-20">
-      {/* Diagonal BG */}
-      <div className="absolute inset-0 bg-gradient-to-br from-pink-900/10 via-black to-purple-900/10 rotate-1 z-[-1]" />
-
-      <motion.h2
-        className="text-3xl md:text-4xl font-bold text-center mb-12"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+    <section
+      id="contact"
+      className="scroll-mt-24 py-16 px-4 sm:px-8 md:px-16 lg:px-24 text-white backdrop-blur-md"
+    >
+      <motion.div
+        className="max-w-5xl mx-auto"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.6 }}
       >
-        <span className="text-transparent bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-500 bg-clip-text">
-          Let’s Connect
-        </span>
-      </motion.h2>
+        <div className="flex items-center gap-3 mb-10">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
+            Contact
+          </h2>
+          <div className="flex-1 h-px bg-gradient-to-r from-purple-500/50 via-pink-500/50 to-blue-500/50" />
+        </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 place-items-center">
-        {allContacts.map((item, i) => {
-          const Icon = renderIcon(item.platform);
-          const isEmail = item.platform?.toLowerCase() === "email";
-          const url = isEmail ? `mailto:${item.url}` : item.url;
+        <div className="grid md:grid-cols-2 gap-6">
+          <motion.div
+            className="relative bg-[rgba(26,26,46,0.7)] backdrop-blur-md border border-[rgba(255,255,255,0.1)] rounded-xl p-5 shadow-lg hover:shadow-purple-500/30 transition-all group"
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            whileHover={{ y: -8, scale: 1.02 }}
+          >
+            <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-500/20 to-pink-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <h3 className="text-lg font-semibold text-white mb-3 relative z-10">
+              Let's work together
+            </h3>
+            <p className="text-gray-400 mb-6 relative z-10">
+              Have a project in mind or want to discuss potential opportunities?
+              Feel free to reach out!
+            </p>
+            <div className="space-y-4 relative z-10">
+              <div className="flex items-center gap-4">
+                <div className="p-3 rounded-full bg-gradient-to-r from-purple-500 to-pink-500">
+                  <FiIcons.FiMail className="text-white" />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-400">Email me at</p>
+                  <a
+                    href={`mailto:${email}`}
+                    className="text-white hover:text-purple-400 transition-colors"
+                  >
+                    {email}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </motion.div>
 
-          return (
-            <motion.a
-              key={i}
-              href={url}
-              target={isEmail ? "_self" : "_blank"}
-              rel="noopener noreferrer"
-              className="bg-neutral-900 border border-neutral-800 w-full text-center p-6 rounded-xl hover:shadow-xl hover:shadow-pink-500/20 transition flex flex-col items-center"
-              whileHover={{ y: -4 }}
-            >
-              <Icon size={24} className="text-pink-400 mb-2" />
-              <span className="text-sm font-mono text-gray-200 capitalize">
-                {item.platform}
-              </span>
-            </motion.a>
-          );
-        })}
-      </div>
+          <motion.div
+            className="relative bg-[rgba(26,26,46,0.7)] backdrop-blur-md border border-[rgba(255,255,255,0.1)] rounded-xl p-5 shadow-lg hover:shadow-purple-500/30 transition-all group"
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            whileHover={{ y: -8, scale: 1.02 }}
+          >
+            <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-500/20 to-pink-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <h3 className="text-lg font-semibold text-white mb-3 relative z-10">
+              Connect with me
+            </h3>
+            <p className="text-gray-400 mb-6 relative z-10">
+              I'm active on these platforms. Let's connect and chat!
+            </p>
+            <div className="flex flex-wrap gap-4 relative z-10">
+              {allContacts.map((item, i) => {
+                const Icon = renderIcon(item.platform);
+                const isEmail = item.platform?.toLowerCase() === "email";
+                const url = isEmail ? `mailto:${item.url}` : item.url;
 
-      <div className="text-center text-sm text-gray-500 pt-10">
-        Or just send me a{" "}
-        <a
-          href={`mailto:${email}`}
-          className="text-pink-400 font-semibold underline underline-offset-2 hover:text-pink-300"
-        >
-          message
-        </a>{" "}
-        directly.
-      </div>
+                return (
+                  <motion.a
+                    key={i}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-4 rounded-lg bg-[rgba(42,42,42,0.7)] hover:bg-gradient-to-r from-purple-500 to-pink-500 transition-all text-gray-300 hover:text-white"
+                    whileHover={{ y: -3 }}
+                  >
+                    <Icon className="text-xl" />
+                  </motion.a>
+                );
+              })}
+            </div>
+          </motion.div>
+        </div>
+      </motion.div>
     </section>
   );
 };
 
-export default Contact10;
+export default Contact14;

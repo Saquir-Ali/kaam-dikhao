@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { getParsedSubmissionFieldValues } from "../../../../utils/parseFieldValues.js";
 
@@ -13,7 +14,7 @@ import normalizeProjects from "../../../../utils/normalizeProjects";
 import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2, IMAGE_SECURE_URI_3 } from "../../../../src/config/constantConfig";
 
 const defaultData = {
-  fullName: "Aditya",
+  fullName: "Vishal Dangi",
   title: "Competitive Programmer",
   bio: "Contributor @ SSoC'24, GSSoC'24 & Hacktoberfest",
   resumeLink: "/resume.pdf",
@@ -32,7 +33,7 @@ const defaultData = {
         "A web app to visualize algorithms in real-time with custom input and animation speed.",
       tags: ["React", "DSA", "Framer Motion"],
       image: "/algomaster.png",
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_1
@@ -44,7 +45,7 @@ const defaultData = {
         "Track upcoming programming contests across multiple platforms in one place.",
       tags: ["React", "API", "Tailwind"],
       image: "/contest.png",
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_2
@@ -56,7 +57,7 @@ const defaultData = {
         "A web app to visualize algorithms in real-time with custom input and animation speed.",
       tags: ["React", "DSA", "Framer Motion"],
       image: "/algomaster.png",
-      link: "#",
+      liveURI: "#",
       github: "#",
       image: {
         secure_url: IMAGE_SECURE_URI_3
@@ -90,7 +91,27 @@ export default function Template14({ data = {} }) {
   const user = useSelector((state) => state.user.user);
   const parsedFieldValues = getParsedSubmissionFieldValues(user, "14");
   const finalData = { ...defaultData, ...parsedFieldValues, ...data };
-  const normalizedProjects = normalizeProjects(finalData.projects); 
+  const normalizedProjects = normalizeProjects(finalData.projects);
+  const [resumeBlobUrl, setResumeBlobUrl] = useState(null);
+
+
+  useEffect(() => {
+    if (finalData.resume instanceof File) {
+      const blobUrl = URL.createObjectURL(finalData.resume);
+      setResumeBlobUrl(blobUrl);
+      return () => URL.revokeObjectURL(blobUrl);
+    } else if (
+      typeof finalData.resume === "object" &&
+      finalData.resume?.secure_url
+    ) {
+      setResumeBlobUrl(finalData.resume.secure_url);
+    } else if (typeof finalData.resume === "string") {
+      setResumeBlobUrl(finalData.resume); // fallback string URL
+    } else {
+      setResumeBlobUrl(null);
+    }
+  }, [finalData.resume]);
+
 
   return (
     <div className="text-white font-poppins">
@@ -108,7 +129,7 @@ export default function Template14({ data = {} }) {
             title={finalData.title}
             bio={finalData.bio}
             social={finalData.social}
-            resumeLink={finalData.resumeLink}
+            resumeUrl={finalData.resume?.secure_url || resumeBlobUrl}
           />
         </div>
 

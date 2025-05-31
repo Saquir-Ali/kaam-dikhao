@@ -5,7 +5,7 @@ const ProjectCard = ({
   title,
   description,
   tags,
-  link,
+  liveURI,
   github,
   image,
   index,
@@ -68,9 +68,9 @@ const ProjectCard = ({
               <span className="text-sm">Code</span>
             </motion.a>
           )}
-          {link && (
+          {liveURI && (
             <motion.a
-              href={link}
+              href={liveURI}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-purple-300 hover:text-purple-200 transition-colors px-2 py-1 rounded-md hover:bg-[rgba(147,51,234,0.1)]"
