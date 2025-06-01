@@ -122,13 +122,13 @@ export default function FormSection({ formData, onChange }) {
               rel="noopener noreferrer"
               className="text-blue-700 font-mono text-sm hover:underline break-all"
             >
-              {`http://localhost:5173/portfolio/${generatedUri}`}
+              {`https://nextlyaerin-frontend.onrender.com/portfolio/${generatedUri}`}
             </a>
 
             <button
               type="button"
               onClick={() => {
-                navigator.clipboard.writeText(`http://localhost:5173/portfolio/${generatedUri}`);
+                navigator.clipboard.writeText(`https://nextlyaerin-frontend.onrender.com/portfolio/${generatedUri}`);
                 setCopied(true);
                 setTimeout(() => setCopied(false), 2000);
               }}
