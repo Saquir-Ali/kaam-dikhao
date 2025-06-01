@@ -4,9 +4,10 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 const cookieParser = require('cookie-parser');
 const { isAuthenticated } = require('./middlewares/auth.middleware');
+const axios = require('axios'); // add axios here
 
 // Import the cleanup job
-require('./jobs/cleanupJob'); // This will automatically start the cron job when the server starts
+require('./jobs/cleanupJob');
 
 dotenv.config();
 const app = express();
@@ -44,6 +45,22 @@ app.use('/api/user', require('./routes/user.routes'))
 app.use('/api/feedback', require('./routes/feedback.routes'))
 app.use('/api/stats', require('./routes/stats.routes'));
 app.use('/api', require('./routes/upload.routes'));
+
+// Keep the app awake by pinging itself every 5 minutes
+const urlToPing = process.env.RENDER_SERVICE_URL || 'https://nextlyaerin-backend.onrender.com'; // Put your actual render url here
+const pingInterval = 5 * 60 * 1000; // 5 minutes in milliseconds
+
+function pingSelf() {
+  axios.get(urlToPing)
+    .then(() => {
+      console.log(`Pinged ${urlToPing} successfully at ${new Date().toISOString()}`);
+    })
+    .catch((error) => {
+      console.error(`Error pinging ${urlToPing}:`, error.message);
+    });
+}
+
+setInterval(pingSelf, pingInterval);
 
 // Port
 const PORT = process.env.PORT || 5000;
