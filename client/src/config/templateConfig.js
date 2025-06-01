@@ -1,7 +1,7 @@
 // templateConfig.js
 export const templateMap = {
   2: {
-    import: () => import("../data/templates/template2/template2"),
+    import: () => import("../data/templates/template2/Template2"),
   },
   3: {
     import: () => import("../data/templates/template3/Template3"),
