@@ -117,7 +117,7 @@ exports.forgotPassword = async (req, res) => {
 
   const resetToken = await user.generateResetPasswordToken();
   await user.save();
-  const resetUrl = `http://localhost:5173/api/auth/reset-password/${resetToken}`;
+  const resetUrl = `https://nextlyaerin-frontend.onrender.com/reset-password/${resetToken}`;
   const message = `Reset your password by clicking the link: \n\n ${resetUrl}`;
 
   try {
