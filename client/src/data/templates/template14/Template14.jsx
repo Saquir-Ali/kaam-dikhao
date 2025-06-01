@@ -32,7 +32,6 @@ const defaultData = {
       description:
         "A web app to visualize algorithms in real-time with custom input and animation speed.",
       tags: ["React", "DSA", "Framer Motion"],
-      image: "/algomaster.png",
       liveURI: "#",
       github: "#",
       image: {
@@ -44,7 +43,6 @@ const defaultData = {
       description:
         "Track upcoming programming contests across multiple platforms in one place.",
       tags: ["React", "API", "Tailwind"],
-      image: "/contest.png",
       liveURI: "#",
       github: "#",
       image: {
@@ -56,7 +54,6 @@ const defaultData = {
       description:
         "A web app to visualize algorithms in real-time with custom input and animation speed.",
       tags: ["React", "DSA", "Framer Motion"],
-      image: "/algomaster.png",
       liveURI: "#",
       github: "#",
       image: {
