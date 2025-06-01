@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import ParticleBackground from "./src/components/Particlebackground";
+import ParticleBackground from "./src/components/ParticleBackground";
 import GlowEffect from "./src/components/GlowEffect";
 import Header4 from "./src/components/Header4";
 import Hero4 from "./src/components/Hero4";
