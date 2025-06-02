@@ -1,4 +1,5 @@
 export const PLATFORM_NAME ="NextLayer"
+export const PLATFORM_LOGO="https://res.cloudinary.com/drze6g0wa/image/upload/v1748857518/portfolio-gen/images/file_00000000cad8622fb19b916bf4e1405b.png"
 
 export const IMAGE_SECURE_URI_1 = "https://www.wintotal.de/media/2019/12/Script.jpg"
 export const IMAGE_SECURE_URI_2 = "https://images.cointelegraph.com/cdn-cgi/image/format=auto,onerror=redirect,quality=90,width=1434/https://s3.cointelegraph.com/uploads/2023-01/158029af-a86a-402f-a5b5-e915cc69f138.JPG"
@@ -11,3 +12,5 @@ export const PLATFORM_GITHUB = ""
 export const TESTIMONIALS_PHOTO_1="https://res.cloudinary.com/drze6g0wa/image/upload/v1748643847/portfolio-gen/images/WhatsApp-Image-2025-05-31-at-3.jpg"
 export const TESTIMONIALS_PHOTO_2="https://res.cloudinary.com/drze6g0wa/image/upload/v1748643938/portfolio-gen/images/Screenshot-2025-05-31-035046.png"
 export const TESTIMONIALS_PHOTO_3="https://res.cloudinary.com/drze6g0wa/image/upload/v1748643904/portfolio-gen/images/WhatsApp-Image-2025-05-30-at-1.jpg"
+export const MOSIN_PHOTO_URI="https://res.cloudinary.com/drze6g0wa/image/upload/v1748731983/portfolio-gen/images/190adda0-9007-4479-9bc5-05ca518824ec.png"
+export const ALI_PHOTO_URI="https://res.cloudinary.com/drze6g0wa/image/upload/v1748732026/portfolio-gen/images/f2b637b8-70be-44de-b255-3397dbd239a4-_2_.png"

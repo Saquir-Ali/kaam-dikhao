@@ -2,7 +2,7 @@ import React, { Suspense, lazy } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import Loader from "./components/Common/Loader/Loader";
-import AboutPage from "./pages/AboutPage";
+// import AboutPage from "./pages/AboutPage";
 
 // Lazy load components
 const Home = lazy(() => import("./pages/Home"));
@@ -14,6 +14,7 @@ const AuthPage = lazy(() => import("./pages/AuthPage"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const FeedbackPage = lazy(() => import("./pages/FeedbackPage"));
 const ComingSoonPage = lazy(() => import("./pages/ComingSoonPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
 
 export default function App() {
   return (

@@ -27,7 +27,6 @@ export default function Home() {
     dispatch(fetchAllTemplate());
     dispatch(fetchSiteStats());
   }, [dispatch]);
-  console.log(siteStats);
 
   return (
     <div className="flex flex-col min-h-screen text-white overflow-x-hidden font-inter bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">

@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router";
+import { ALI_PHOTO_URI, MOSIN_PHOTO_URI, PLATFORM_LINKDIN, PLATFORM_LOGO } from "../config/constantConfig";
 const AboutPage = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 text-gray-100 font-inter px-4 py-10 sm:px-10">
@@ -62,7 +63,7 @@ const AboutPage = () => {
           </div>
           <div className="md:col-span-1 flex justify-center">
             <img
-              src="https://placehold.co/250x250/000000/FFFFFF?text=NextLayer+Logo"
+              src={PLATFORM_LOGO}
               alt="NextLayer Logo"
               className="w-48 sm:w-60 h-auto object-contain rounded-xl shadow-lg"
             />
@@ -82,8 +83,7 @@ const AboutPage = () => {
               name: "Mosin Shaikh",
               role: "Co-Founder & Backend Architect",
               desc: "Dedicated to building robust and scalable systems that power seamless user experiences. Focused on backend infrastructure, database management, and API design.",
-              image:
-                "https://placehold.co/150x150/000000/FFFFFF?text=Your+Photo",
+              image:MOSIN_PHOTO_URI,
               border: "border-blue-400",
               nameColor: "text-blue-300",
               socials: {
@@ -96,8 +96,7 @@ const AboutPage = () => {
               name: "Saquir Ali",
               role: "Co-Founder & Designer",
               desc: "Passionate about creating intuitive web experiences and empowering users to build their online presence. Specializing in front-end development and user interface design.",
-              image:
-                "https://placehold.co/150x150/000000/FFFFFF?text=Saquir's+Photo",
+              image:ALI_PHOTO_URI,
               border: "border-purple-400",
               nameColor: "text-purple-300",
               socials: {
