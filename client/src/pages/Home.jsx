@@ -1,7 +1,6 @@
 import { lazy, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAllTemplate } from "../../features/template/templateActions";
-import Loader from "../components/Common/Loader/Loader";
 import { fetchSiteStats } from "../../features/stats/statsActions";
 
 // Lazy-loaded components
@@ -23,30 +22,30 @@ export default function Home() {
   const dispatch = useDispatch();
   const { all, loading, error } = useSelector((state) => state.template);
   const { siteStats } = useSelector((state) => state.stats);
-  
+
   useEffect(() => {
     dispatch(fetchAllTemplate());
     dispatch(fetchSiteStats());
   }, [dispatch]);
-  console.log(siteStats)
+  console.log(siteStats);
 
   return (
     <div className="flex flex-col min-h-screen text-white overflow-x-hidden font-inter bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
       <Navbar />
 
-        <main className="flex-1 flex flex-col">
-          <div className="flex-1">
-            <Hero trustedUser={siteStats?.totalUsers}/>
-          </div>
+      <main className="flex-1 flex flex-col">
+        <div className="flex-1">
+          <Hero trustedUser={siteStats?.totalUsers} />
+        </div>
 
-          <div className="relative z-10">
-            <Showcase loading={loading} error={error} data={all} />
-            <Features trustedUser={siteStats?.totalUsers} />
-            <Testimonials siteStats={siteStats}/>
-            <FAQ />
-            <CTA />
-          </div>
-        </main>
+        <div className="relative z-10">
+          <Showcase loading={loading} error={error} data={all} />
+          <Features trustedUser={siteStats?.totalUsers} />
+          <Testimonials siteStats={siteStats} />
+          <FAQ />
+          <CTA />
+        </div>
+      </main>
 
       <Footer />
       <GlowEffect className="fixed inset-0 -z-10 pointer-events-none" />
