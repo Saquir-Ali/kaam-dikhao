@@ -42,7 +42,7 @@ const GlitchEffect12 = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-70"
+      className="mt-10 md:mt-0 fixed inset-0 w-full h-full pointer-events-none z-0 opacity-70"
     />
   );
 };

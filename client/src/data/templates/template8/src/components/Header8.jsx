@@ -23,7 +23,7 @@ const Header8 = ({ name, activeSection, social }) => {
 
   return (
     <header
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+      className={`md:fixed top-0 w-full z-50 transition-all duration-300 ${
         scrolled ? "bg-black/90 backdrop-blur-lg" : "bg-black/70"
       }`}
     >

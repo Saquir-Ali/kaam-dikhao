@@ -15,7 +15,7 @@ export default function FormSection({ formData, onChange }) {
   const { user, template, submission } = useSelector((state) => ({
     user: state.user.user,
     template: state.template.current,
-    submission: state.submission
+    submission: state.submission,
   }));
 
   const { userSubmissions, loading } = submission;
@@ -26,8 +26,15 @@ export default function FormSection({ formData, onChange }) {
   const [showPricing, setShowPricing] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState(null);
 
-  const userSubmittedValues = parseSubmissionFieldValues(userSubmissions, template?.templateId);
-  const { generatedUri, setGeneratedUri } = useGeneratedUri(template?.templateId, userSubmissions, loading);
+  const userSubmittedValues = parseSubmissionFieldValues(
+    userSubmissions,
+    template?.templateId
+  );
+  const { generatedUri, setGeneratedUri } = useGeneratedUri(
+    template?.templateId,
+    userSubmissions,
+    loading
+  );
   useEffect(() => {
     dispatch(getCurrentUser());
     dispatch(getUserSubmissions());
@@ -40,7 +47,7 @@ export default function FormSection({ formData, onChange }) {
     const submissionData = {
       ...formData,
       planDuration: selectedPlan?.duration || 1,
-      planPrice: selectedPlan?.price || template.price
+      planPrice: selectedPlan?.price || template.price,
     };
 
     if (isPurchased) {
@@ -77,7 +84,12 @@ export default function FormSection({ formData, onChange }) {
 
   return (
     <div className="p-6 bg-white shadow-md border-r border-gray-200 h-full overflow-y-auto">
-      <h2 className="text-xl font-semibold text-gray-800 mb-6">Edit Portfolio</h2>
+      <h2 className="text-2xl font-bold text-gray-900">
+        Customize Your Portfolio
+      </h2>
+      <p className="text-sm text-gray-500 mt-1">
+        Fill out the form to generate your live link
+      </p>
 
       {showPricing && (
         <PricingModal
@@ -87,7 +99,11 @@ export default function FormSection({ formData, onChange }) {
         />
       )}
 
-      <form noValidate onSubmit={handleFormSubmit} className="space-y-5">
+      <form
+        noValidate
+        onSubmit={handleFormSubmit}
+        className="space-y-6 bg-gray-50 rounded-xl p-5 border border-gray-200 shadow-sm"
+      >
         <DynamicFormFields
           fields={template.fields}
           formData={{ ...userSubmittedValues, ...formData }}
@@ -95,32 +111,34 @@ export default function FormSection({ formData, onChange }) {
         />
         <button
           type="submit"
-          className="w-full px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition"
+          className="w-full py-2 rounded-md bg-cyan-600 hover:bg-cyan-700 text-white font-semibold transition duration-150"
         >
           {generatedUri
             ? "Update Portfolio"
             : isPurchased
-              ? "Generate URI"
-              : selectedPlan
-                ? selectedPlan.price === 0
-                  ? "Activate for Free"
-                  : `Pay ₹${selectedPlan.price}`
-                : template?.price === 0
-                  ? "Activate for Free"
-                  : `₹ ${template?.price} - Buy`}
+            ? "Generate URI"
+            : selectedPlan
+            ? selectedPlan.price === 0
+              ? "Activate for Free"
+              : `Pay ₹${selectedPlan.price}`
+            : template?.price === 0
+            ? "Activate for Free"
+            : `₹ ${template?.price} - Buy`}
         </button>
       </form>
 
       {generatedUri && (
-        <div className="mt-6 p-4 border border-green-300 rounded-lg bg-green-50">
-          <p className="text-sm text-green-800 font-semibold mb-2">Your Portfolio Link:</p>
+        <div className="mt-6 p-4 border border-cyan-300 rounded-md bg-cyan-50">
+          <p className="text-sm text-cyan-800 font-semibold mb-1">
+            Your Portfolio Link:
+          </p>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href={`portfolio/${generatedUri}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-700 font-mono text-sm hover:underline break-all"
+              className="text-blue-700 font-mono text-sm underline break-all"
             >
               {`https://nextlyaerin-frontend.onrender.com/portfolio/${generatedUri}`}
             </a>
@@ -128,18 +146,20 @@ export default function FormSection({ formData, onChange }) {
             <button
               type="button"
               onClick={() => {
-                navigator.clipboard.writeText(`https://nextlyaerin-frontend.onrender.com/portfolio/${generatedUri}`);
+                navigator.clipboard.writeText(
+                  `https://nextlyaerin-frontend.onrender.com/portfolio/${generatedUri}`
+                );
                 setCopied(true);
                 setTimeout(() => setCopied(false), 2000);
               }}
-              className="px-3 py-1 text-sm bg-blue-100 text-blue-700 border border-blue-300 rounded-md hover:bg-blue-200 transition duration-150"
+              className="px-3 py-1 text-xs bg-blue-100 text-blue-700 border border-blue-300 rounded hover:bg-blue-200 transition"
             >
               📋 Copy
             </button>
 
             {copied && (
-              <span className="text-sm text-green-600 font-medium animate-pulse">
-                Copied to clipboard!
+              <span className="text-xs text-green-600 font-medium animate-pulse">
+                Copied!
               </span>
             )}
           </div>

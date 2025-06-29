@@ -1,4 +1,4 @@
-// // Used in Dynamic Form 
+// // Used in Dynamic Form
 
 // import React from "react";
 
@@ -73,14 +73,16 @@
 //   );
 // };
 
-
-
 import React, { useState } from "react";
 
-export const SkillField = ({ value = [], onChange, max = 10, showLevel = true }) => {
+export const SkillField = ({
+  value = [],
+  onChange,
+  max = 10,
+  showLevel = true,
+}) => {
   const [newSkill, setNewSkill] = useState({ name: "", level: 0 });
 
-  // Update skill name or level
   const handleChange = (key, val) => {
     setNewSkill((prev) => ({
       ...prev,
@@ -88,15 +90,12 @@ export const SkillField = ({ value = [], onChange, max = 10, showLevel = true })
     }));
   };
 
-  // Add a new skill tag
   const addSkill = () => {
-    if (value.length >= max) return; // Prevent adding more than max
-    if (!newSkill.name.trim()) return; // Avoid adding empty skill
+    if (value.length >= max || !newSkill.name.trim()) return;
     onChange([...value, newSkill]);
-    setNewSkill({ name: "", level: 0 }); // Reset the input
+    setNewSkill({ name: "", level: 0 });
   };
 
-  // Remove a specific skill
   const removeSkill = (index) => {
     const updated = [...value];
     updated.splice(index, 1);
@@ -104,36 +103,43 @@ export const SkillField = ({ value = [], onChange, max = 10, showLevel = true })
   };
 
   return (
-    <div className="space-y-4">
-      {/* Displaying existing skills as tags */}
+    <div className="space-y-5">
+        {/* Existing skill tags */} {" "}
       <div className="flex flex-wrap gap-2">
+           {" "}
         {value.map((skill, index) => (
           <div
             key={index}
-            className="flex items-center bg-blue-200 text-blue-800 px-3 py-1 rounded-full"
+            className="flex items-center bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs shadow"
           >
-            <span>{skill.name}</span>
-            {showLevel && <span className="ml-2 text-sm">({skill.level}%)</span>}
+                    <span className="font-semibold">{skill.name}</span>       {" "}
+            {showLevel && (
+              <span className="ml-1 text-gray-600">({skill.level}%)</span>
+            )}
+                   {" "}
             <button
               type="button"
               onClick={() => removeSkill(index)}
-              className="ml-2 text-red-500 text-xs hover:underline"
+              className="ml-2 text-red-500 hover:text-red-700 font-bold"
             >
-              x
+                        ×        {" "}
             </button>
+                 {" "}
           </div>
         ))}
+         {" "}
       </div>
-
-      {/* New skill input area */}
-      <div className="flex items-center gap-2 mt-3">
+        {/* Input Section */} {" "}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+           {" "}
         <input
           type="text"
-          placeholder="Add a skill"
+          placeholder="Skill name"
           value={newSkill.name}
           onChange={(e) => handleChange("name", e.target.value)}
-          className="w-1/2 border rounded px-2 py-1"
+          className="w-full sm:flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500"
         />
+           {" "}
         {showLevel && (
           <input
             type="number"
@@ -142,22 +148,23 @@ export const SkillField = ({ value = [], onChange, max = 10, showLevel = true })
             min="0"
             max="100"
             onChange={(e) => handleChange("level", e.target.value)}
-            className="w-1/4 border rounded px-2 py-1"
+            className="w-full sm:w-24 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500"
           />
         )}
+           {" "}
         <button
           type="button"
           onClick={addSkill}
-          className="text-blue-600 text-sm hover:underline"
+          className="w-full sm:w-auto px-4 py-2 bg-blue-600 text-white rounded-md text-sm hover:bg-blue-700 transition"
         >
-          + Add Skill
+                + Add Skill    {" "}
         </button>
+         {" "}
       </div>
-
-      {/* Message if max limit is reached */}
+        {/* Max limit warning */} {" "}
       {value.length >= max && (
-        <p className="text-xs text-gray-500 mt-1">
-          Maximum of {max} skills reached.
+        <p className="text-xs text-gray-500">
+                Maximum of {max} skills reached.    {" "}
         </p>
       )}
     </div>
