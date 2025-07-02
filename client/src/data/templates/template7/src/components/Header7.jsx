@@ -10,7 +10,7 @@ const Header7 = ({ name, activeSection, social }) => {
   ];
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-black/80 backdrop-blur border-b border-neutral-800">
+    <header className="md:fixed top-0 w-full z-50 bg-black/80 backdrop-blur border-b border-neutral-800">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between text-white">
         {/* Logo / Name */}
         <div className="flex items-center space-x-3 font-bold text-lg tracking-tight text-white">

@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchAllTemplate } from "../../features/template/templateActions";
 import TemplateCard from "../components/Template/TemplateCard";
 import ParticleBackground from "../data/templates/template4/src/components/ParticleBackground";
+import MiniLoader from "../components/Common/MiniLoader";
 
 export default function Templates() {
   const dispatch = useDispatch();
@@ -30,7 +31,7 @@ export default function Templates() {
         </h2>
 
         {loading ? (
-          <p className="text-center text-lg">Loading templates...</p>
+          <MiniLoader />
         ) : error ? (
           <p className="text-center text-red-400">Error: {error}</p>
         ) : all.length === 0 ? (

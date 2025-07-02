@@ -105,7 +105,7 @@ const BackgroundParticles14 = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed top-0 left-0 w-full h-full z-0 pointer-events-none"
+      className="mt-10 md:mt-0 fixed top-0 left-0 w-full h-full z-0 pointer-events-none"
       style={{
         background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
       }}
