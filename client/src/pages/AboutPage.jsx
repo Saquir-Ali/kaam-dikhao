@@ -1,6 +1,8 @@
 import React from "react";
 import { Link } from "react-router";
 import { ALI_PHOTO_URI, MOSIN_PHOTO_URI, PLATFORM_LINKDIN, PLATFORM_LOGO } from "../config/constantConfig";
+
+
 const AboutPage = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 text-gray-100 font-inter px-4 py-10 sm:px-10">
@@ -63,7 +65,7 @@ const AboutPage = () => {
           </div>
           <div className="md:col-span-1 flex justify-center">
             <img
-              src={PLATFORM_LOGO}
+              src="/nextlayer.png"
               alt="NextLayer Logo"
               className="w-48 sm:w-60 h-auto object-contain rounded-xl shadow-lg"
             />

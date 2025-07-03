@@ -83,11 +83,11 @@ export default function FormSection({ formData, onChange }) {
   }
 
   return (
-    <div className="p-6 bg-white shadow-md border-r border-gray-200 h-full overflow-y-auto">
+    <div className="p-4 bg-white shadow-md border-r border-gray-200 h-full overflow-y-auto">
       <h2 className="text-2xl font-bold text-gray-900">
         Customize Your Portfolio
       </h2>
-      <p className="text-sm text-gray-500 mt-1">
+      <p className="text-sm text-gray-500 p-2">
         Fill out the form to generate your live link
       </p>
 

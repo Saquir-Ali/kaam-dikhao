@@ -20,7 +20,7 @@ const CodeBackground3 = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div className="mt-10 md:mt-0 fixed inset-0 overflow-hidden pointer-events-none z-0">
       <div className="absolute inset-0 bg-black/90"></div>
       <div className="absolute inset-0 flex items-center justify-center opacity-5">
         <pre className="font-mono text-2xl md:text-4xl whitespace-pre text-white">

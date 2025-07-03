@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   checkLogin,
@@ -7,8 +7,7 @@ import {
 } from "../../../../features/authentication/authActions";
 import "../../../styles/index.css";
 
-import nextLayerLogo from "../../../assets/navbar-logo.png";
-import { FaUserCircle } from "react-icons/fa";
+import { FaChevronDown, FaUserCircle } from "react-icons/fa";
 import { toast } from "react-toastify";
 
 export default function Navbar() {
@@ -17,6 +16,8 @@ export default function Navbar() {
 
   const usernames = ["mosin", "paras", "shoaib", "saquir", "vishal"];
   const [statusIndex, setStatusIndex] = useState(0);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
   useEffect(() => {
     dispatch(checkLogin());
@@ -29,10 +30,23 @@ export default function Navbar() {
     return () => clearInterval(interval);
   }, []);
 
+  // Close dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   const handleLogout = async () => {
     try {
       const resultAction = await dispatch(logoutUser());
-      console.log(resultAction)
+      console.log(resultAction);
       const response = resultAction.payload;
 
       if (response?.message) {
@@ -64,9 +78,9 @@ export default function Navbar() {
         >
           {/* Logo Image */}
           <img
-            src={nextLayerLogo}
+            src="/nextlayer.png"
             alt="NextLayer Logo"
-            className="h-12 md:h-14"
+            className="h-8 md:h-10"
           />
           {/* NextLayer Text */}
           <span
@@ -75,7 +89,7 @@ export default function Navbar() {
               bg-gradient-to-r from-cyan-400 via-blue-400 to-sky-500
               bg-clip-text text-transparent
               tracking-wide
-              drop-shadow-md
+              drop-shadow-md ml-2
             "
             style={{
               textShadow: "0 0 8px rgba(6, 182, 212, 0.7)",
@@ -91,38 +105,51 @@ export default function Navbar() {
         </div>
 
         {/* Auth Buttons */}
-        <div className="navbar-buttons">
+        <div className="navbar-buttons" ref={dropdownRef}>
           {user ? (
-            <div className="relative group flex items-center space-x-3 pr-2">
-              {/* Greeting */}
+            <div className="relative flex items-center space-x-3 pr-2">
               <span className="hidden md:inline text-cyan-300 text-sm">
                 Hello, <strong>{user?.username || "User"}</strong>
               </span>
 
-              {/* Profile Icon */}
-              <FaUserCircle className="text-4xl text-cyan-300 hover:text-cyan-100 transition-colors duration-200 cursor-pointer p-1" />
-
-              {/* Dropdown Menu */}
-              <div className="absolute right-0 mt-2 w-44 bg-gray-800 border border-cyan-700 rounded-md shadow-lg opacity-0 group-hover:opacity-100 group-hover:translate-y-1 transition-all duration-200 z-50">
-                <Link
-                  to="/dashboard/templates"
-                  className="block px-4 py-2 text-sm text-cyan-100 hover:bg-cyan-700/30"
-                >
-                  Your Dashboard
-                </Link>
-                <Link
-                  to="/feedback"
-                  className="block px-4 py-2 text-sm text-cyan-100 hover:bg-cyan-700/30"
-                >
-                  Feedback
-                </Link>
-                <button
-                  onClick={handleLogout}
-                  className="w-full text-left px-4 py-2 text-sm text-red-200 hover:bg-red-700/30"
-                >
-                  Logout
-                </button>
+              {/* Icon that toggles dropdown */}
+              <div
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+                className="flex items-center gap-1 text-cyan-300 cursor-pointer hover:text-cyan-100 transition-colors duration-200 p-1"
+              >
+                  <FaUserCircle className="text-3xl" /> {" "}
+                <FaChevronDown
+                  className={`text-sm mt-1 transition-transform duration-300 ${
+                    dropdownOpen ? "rotate-180" : "rotate-0"
+                  }`}
+                />
               </div>
+
+              {/* Dropdown */}
+              {dropdownOpen && (
+                <div className="absolute right-0 mt-40 mr-4 w-48 bg-gray-800/80 backdrop-blur border border-cyan-600/50 rounded-lg shadow-2xl z-50 animate-fadeIn ring-1 ring-cyan-400/10">
+                  <div className="absolute -top-2 right-4 w-3 h-3 bg-gray-800 rotate-45 border-l border-t border-cyan-600/50"></div>
+
+                  <Link
+                    to="/dashboard/templates"
+                    className="block px-4 py-2 text-sm text-cyan-100 hover:bg-cyan-700/30 transition"
+                  >
+                    Your Dashboard
+                  </Link>
+                  <Link
+                    to="/feedback"
+                    className="block px-4 py-2 text-sm text-cyan-100 hover:bg-cyan-700/30 transition"
+                  >
+                    Feedback
+                  </Link>
+                  <button
+                    onClick={handleLogout}
+                    className="w-full text-left px-4 py-2 text-sm text-red-200 hover:bg-red-700/30 transition"
+                  >
+                    Logout
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
             <Link to="/auth/login" aria-label="Login Page">
