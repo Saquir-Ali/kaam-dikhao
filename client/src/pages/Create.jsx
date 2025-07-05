@@ -136,34 +136,40 @@ export default function Create() {
   // Error states
   if (!templateId)
     return <p className="p-4">Invalid or missing template ID.</p>;
-  if (loading) return <p className="p-4">Loading template...</p>;
+  if (loading) return <MiniLoader />;
   if (error) return <p className="p-4 text-red-600">Error: {error}</p>;
 
   return (
     <div className="block md:flex w-full h-screen overflow-hidden bg-gray-50">
       {/* Mobile tabs with accessibility attributes */}
-      <div className="md:hidden flex border-b border-gray-200" role="tablist">
+      <div className="md:hidden flex border-b border-gray-300" role="tablist">
+         {" "}
         <button
           role="tab"
           aria-selected={activeTab === "form"}
           aria-controls="form-section"
-          className={`flex-1 py-2 ${
-            activeTab === "form" ? "bg-white font-medium" : "bg-gray-100"
+          className={`flex-1 py-2 text-sm transition-all ${
+            activeTab === "form"
+              ? "bg-white text-blue-600 font-semibold border-b-2 border-blue-600"
+              : "bg-gray-100 text-gray-600"
           }`}
           onClick={() => setActiveTab("form")}
         >
-          Form
+              Form  {" "}
         </button>
+         {" "}
         <button
           role="tab"
           aria-selected={activeTab === "preview"}
           aria-controls="preview-section"
-          className={`flex-1 py-2 ${
-            activeTab === "preview" ? "bg-white font-medium" : "bg-gray-100"
+          className={`flex-1 py-2 text-sm transition-all ${
+            activeTab === "preview"
+              ? "bg-white text-blue-600 font-semibold border-b-2 border-blue-600"
+              : "bg-gray-100 text-gray-600"
           }`}
           onClick={() => setActiveTab("preview")}
         >
-          Preview
+              Preview  {" "}
         </button>
       </div>
 
@@ -173,7 +179,7 @@ export default function Create() {
         role="tabpanel"
         className={`${
           activeTab === "form" ? "block" : "hidden"
-        } md:block w-full md:w-1/3 h-full bg-white border-r border-gray-200 p-4 md:p-6 overflow-y-auto z-40`}
+        } md:block w-full md:w-1/3 h-full bg-white border-r border-gray-200 p-2 md:p-4 overflow-y-auto z-40`}
       >
         <FormSection formData={formData} onChange={handleChange} />
       </div>
