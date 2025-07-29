@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
+import { FiHeart } from "react-icons/fi";
 
-const Footer8 = ({ social, name }) => {
+const Footer8 = ({ name = "Your Name" }) => {
   return (
     <footer className="py-12 px-6 bg-black border-t border-gray-800/50">
       <div className="max-w-4xl mx-auto">
@@ -18,26 +19,28 @@ const Footer8 = ({ social, name }) => {
             <p className="text-gray-500 text-sm mt-2">
               Crafting digital experiences with passion
             </p>
-          </div>
-
-          <div className="flex items-center gap-6">
-            {social.map((item, index) => (
-              <motion.a
-                key={index}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-rose-400 transition-colors"
-                whileHover={{ y: -3 }}
-              >
-                {item.platform}
-              </motion.a>
-            ))}
+            {/* Attribution with heart and NextLayer link */}
+            <p className="mt-4 font-mono text-gray-400 flex flex-wrap items-center gap-1 justify-center md:justify-start text-sm">
+              <span className="font-semibold">{name}&apos;s Portfolio — Made with</span>
+              <FiHeart className="text-pink-400 mx-1" aria-label="love" />
+              <span>
+                and{" "}
+                <a
+                  href="https://nextlayer.so"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cyan-400 underline hover:text-pink-400"
+                  aria-label="Visit NextLayer website"
+                >
+                  NextLayer
+                </a>
+              </span>
+            </p>
           </div>
         </motion.div>
 
         <motion.div
-          className="mt-12 pt-6 border-t border-gray-800/30 text-center text-gray-600 text-sm"
+          className="mt-12 pt-6 border-t border-gray-800/30 text-center text-gray-600 text-xs sm:text-sm"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}

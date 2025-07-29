@@ -21,7 +21,7 @@ const ProjectCard = ({
       whileHover={{ y: -8, scale: 1.02 }}
     >
       {/* Glow effect on hover */}
-      <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-500/20 to-pink-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-500/20 to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
       <div className="h-48 w-full overflow-hidden relative">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60 z-10" />
@@ -31,7 +31,7 @@ const ProjectCard = ({
           className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110"
         />
         <div className="absolute bottom-0 left-0 p-4 z-20">
-          <h3 className="text-lg sm:text-xl font-bold  bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
+          <h3 className="text-lg sm:text-xl font-bold  bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
             {title}
           </h3>
         </div>
@@ -101,10 +101,10 @@ const Projects14 = ({ projects = [] }) => {
         transition={{ duration: 0.6 }}
       >
         <div className="flex items-center gap-3 mb-10">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
             Projects
           </h2>
-          <div className="flex-1 h-px bg-gradient-to-r from-purple-500/50 via-pink-500/50 to-blue-500/50" />
+          <div className="flex-1 h-px bg-gradient-to-r from-purple-500/50 to-blue-500/50" />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
