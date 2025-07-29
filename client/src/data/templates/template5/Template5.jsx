@@ -11,7 +11,11 @@ import { useSelector } from "react-redux";
 import { getParsedSubmissionFieldValues } from "../../../../utils/parseFieldValues.js";
 import ColorfulBackground from "./src/components/ColorfulBackground";
 import normalizeProjects from "../../../../utils/normalizeProjects";
-import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2, IMAGE_SECURE_URI_3 } from "../../../../src/config/constantConfig";
+import {
+  IMAGE_SECURE_URI_1,
+  IMAGE_SECURE_URI_2,
+  IMAGE_SECURE_URI_3,
+} from "../../../../src/config/constantConfig";
 
 const defaultData = {
   fullName: "Elon Musk",
@@ -44,8 +48,8 @@ const defaultData = {
       liveURI: "#",
       github: "#",
       image: {
-        secure_url: IMAGE_SECURE_URI_1
-      }
+        secure_url: IMAGE_SECURE_URI_1,
+      },
     },
     {
       title: "Moodify",
@@ -54,8 +58,8 @@ const defaultData = {
       liveURI: "#",
       github: "#",
       image: {
-        secure_url: IMAGE_SECURE_URI_2
-      }
+        secure_url: IMAGE_SECURE_URI_2,
+      },
     },
     {
       title: "Wanderlust",
@@ -64,8 +68,8 @@ const defaultData = {
       liveURI: "#",
       github: "#",
       image: {
-        secure_url: IMAGE_SECURE_URI_3
-      }
+        secure_url: IMAGE_SECURE_URI_3,
+      },
     },
   ],
   education: [
@@ -163,7 +167,7 @@ export default function Template5({ data = {} }) {
   }, []);
 
   return (
-    <div className="min-h-screen text-gray-800">
+    <div className="min-h-screen text-gray-800 relative">
       <ColorfulBackground />
       <Header5
         name={finalData.fullName}

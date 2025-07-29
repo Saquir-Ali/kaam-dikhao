@@ -3,11 +3,10 @@ import { motion } from "framer-motion";
 import { useMediaQuery } from "react-responsive";
 import {
   FaRocket,
-  FaPaintBrush,
   FaMobileAlt,
-  FaGlobe,
   FaChartLine,
-  FaMagic,
+  FaEye,
+  FaClone,
 } from "react-icons/fa";
 import { IoMdRocket } from "react-icons/io";
 import { RiShieldCheckFill } from "react-icons/ri";
@@ -24,10 +23,10 @@ const features = [
   },
   {
     id: 2,
-    title: "Customizable Designs",
+    title: "Multiple Templates",
     description:
-      "Tailor every element to match your unique style with our powerful editor.",
-    icon: <FaPaintBrush className="text-4xl" />,
+      "Choose from a growing library of beautifully crafted portfolio templates.",
+    icon: <FaClone className="text-4xl" />,
     color: "text-purple-400",
     bg: "bg-purple-500/10",
   },
@@ -41,10 +40,10 @@ const features = [
   },
   {
     id: 4,
-    title: "Global Reach",
+    title: "Live Preview",
     description:
-      "Built-in SEO optimization to help you get discovered worldwide.",
-    icon: <FaGlobe className="text-4xl" />,
+      "Instantly see your changes in real-time as you customize your portfolio.",
+    icon: <FaEye className="text-4xl" />,
     color: "text-emerald-400",
     bg: "bg-emerald-500/10",
   },
@@ -59,10 +58,10 @@ const features = [
   },
   {
     id: 6,
-    title: "One-Click Magic",
+    title: "Optimized Experience",
     description:
-      "AI-powered suggestions to make your portfolio stand out instantly.",
-    icon: <FaMagic className="text-4xl" />,
+      "Smooth animations and responsive layouts for a seamless user journey.",
+    icon: <FaRocket className="text-4xl" />,
     color: "text-pink-400",
     bg: "bg-pink-500/10",
   },

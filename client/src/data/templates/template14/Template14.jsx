@@ -11,14 +11,18 @@ import Footer14 from "./src/components/Footer14";
 import BackgroundParticles14 from "./src/components/BackgroundParticles14";
 import Experience14 from "./src/components/Experience14"; // New component
 import normalizeProjects from "../../../../utils/normalizeProjects";
-import { IMAGE_SECURE_URI_1, IMAGE_SECURE_URI_2, IMAGE_SECURE_URI_3 } from "../../../../src/config/constantConfig";
+import {
+  IMAGE_SECURE_URI_1,
+  IMAGE_SECURE_URI_2,
+  IMAGE_SECURE_URI_3,
+} from "../../../../src/config/constantConfig";
 
 const defaultData = {
   fullName: "Vishal Dangi",
   title: "Competitive Programmer",
   bio: "Contributor @ SSoC'24, GSSoC'24 & Hacktoberfest",
   resumeLink: "/resume.pdf",
-  email: "aditya@example.dev",
+  email: "@example.dev",
   skills: [
     { name: "C++", level: 95 },
     { name: "DSA", level: 92 },
@@ -35,8 +39,8 @@ const defaultData = {
       liveURI: "#",
       github: "#",
       image: {
-        secure_url: IMAGE_SECURE_URI_1
-      }
+        secure_url: IMAGE_SECURE_URI_1,
+      },
     },
     {
       title: "Contest Tracker",
@@ -46,8 +50,8 @@ const defaultData = {
       liveURI: "#",
       github: "#",
       image: {
-        secure_url: IMAGE_SECURE_URI_2
-      }
+        secure_url: IMAGE_SECURE_URI_2,
+      },
     },
     {
       title: "AlgoMaster",
@@ -57,8 +61,8 @@ const defaultData = {
       liveURI: "#",
       github: "#",
       image: {
-        secure_url: IMAGE_SECURE_URI_3
-      }
+        secure_url: IMAGE_SECURE_URI_3,
+      },
     },
   ],
   experience: [
@@ -77,11 +81,11 @@ const defaultData = {
     },
   ],
   social: [
-    { platform: "github", url: "https://github.com/adityajhaa" },
-    { platform: "linkedin", url: "https://linkedin.com/in/adityajhaa" },
-    { platform: "x", url: "https://x.com/adityajhaa" },
-    { platform: "devpost", url: "https://devpost.com/aditya" },
-    { platform: "email", url: "aditya@example.dev" },
+    { platform: "github", url: "https://github.com/" },
+    { platform: "linkedin", url: "https://linkedin.com/in/" },
+    { platform: "x", url: "https://x.com/" },
+    { platform: "devpost", url: "https://devpost.com/" },
+    { platform: "email", url: "@example.dev" },
   ],
 };
 export default function Template14({ data = {} }) {
@@ -90,7 +94,6 @@ export default function Template14({ data = {} }) {
   const finalData = { ...defaultData, ...parsedFieldValues, ...data };
   const normalizedProjects = normalizeProjects(finalData.projects);
   const [resumeBlobUrl, setResumeBlobUrl] = useState(null);
-
 
   useEffect(() => {
     if (finalData.resume instanceof File) {
@@ -108,7 +111,6 @@ export default function Template14({ data = {} }) {
       setResumeBlobUrl(null);
     }
   }, [finalData.resume]);
-
 
   return (
     <div className="text-white font-poppins">

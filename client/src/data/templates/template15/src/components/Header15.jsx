@@ -11,7 +11,7 @@ const Header15 = ({ name, activeSection, social }) => {
   ];
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-neon-pink/50">
+    <header className="md:fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-neon-pink/50">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <div className="flex items-center space-x-3">
           <div className="w-4 h-4 rounded-full bg-neon-green animate-pulse-glow"></div>

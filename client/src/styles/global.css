@@ -40,10 +40,13 @@
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
   input:-webkit-autofill:active {
-    -webkit-text-fill-color: white !important;
-    -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+    -webkit-box-shadow: 0 0 0px 1000px white inset !important;
+    box-shadow: 0 0 0px 1000px white inset !important;
+    -webkit-text-fill-color: #111827 !important; /* Tailwind's text-gray-900 */
+    caret-color: #111827;
     transition: background-color 5000s ease-in-out 0s;
   }
+
   .divider-bar {
     height: 2px;
     background: rgba(var(--accent-rgb), 0.5);
@@ -61,12 +64,17 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  .animate-fadeIn {
+  animation: fadeIn 0.2s ease-in-out;
+}
   @keyframes fadeIn {
     from {
       opacity: 0;
+      transform: translateY(-4px);
     }
     to {
       opacity: 1;
+      transform: translateY(0);
     }
   }
 }

@@ -20,47 +20,67 @@ export const StatsField = ({ value, onChange, max = 6 }) => {
 
   return (
     <div className="space-y-4">
+           {" "}
       {value.map((stat, idx) => (
-        <div key={idx} className="border p-3 rounded bg-gray-50 space-y-2">
+        <div
+          key={idx}
+          className="space-y-3 border p-4 rounded bg-gray-50 shadow-sm"
+        >
+                   {" "}
           <input
             type="text"
-            placeholder="Title"
+            placeholder="Stat Title (e.g., Projects Completed)"
             value={stat.title}
             onChange={(e) => handleChange(idx, "title", e.target.value)}
-            className="w-full border rounded px-2 py-1"
+            className="w-full border rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500"
           />
+                   {" "}
           <input
             type="text"
-            placeholder="Icon (name or emoji)"
+            placeholder="Icon (e.g., 💼 or icon name)"
             value={stat.icon}
             onChange={(e) => handleChange(idx, "icon", e.target.value)}
-            className="w-full border rounded px-2 py-1"
+            className="w-full border rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500"
           />
+                   {" "}
           <textarea
-            placeholder="Description"
+            placeholder="Short Description"
             value={stat.description}
             onChange={(e) => handleChange(idx, "description", e.target.value)}
-            className="w-full border rounded px-2 py-1"
+            className="w-full border rounded px-3 py-2 text-sm resize-none focus:ring-2 focus:ring-blue-500"
           />
-          <button
-            type="button"
-            onClick={() => removeStat(idx)}
-            className="text-red-500 text-sm hover:underline"
-          >
-            Remove Stat
-          </button>
+                   {" "}
+          <div className="text-right">
+                       {" "}
+            <button
+              type="button"
+              onClick={() => removeStat(idx)}
+              className="text-red-500 text-sm hover:underline"
+            >
+                            Remove Stat            {" "}
+            </button>
+                     {" "}
+          </div>
+                 {" "}
         </div>
       ))}
-
+           {" "}
       {value.length < max && (
         <button
           type="button"
           onClick={addStat}
-          className="text-blue-600 text-sm hover:underline"
+          className="px-4 py-2 bg-blue-600 text-white rounded text-sm hover:bg-blue-700 transition"
         >
-          + Add Stat
+                    + Add Stat        {" "}
         </button>
       )}
+           {" "}
+      {value.length >= max && (
+        <p className="text-xs text-gray-500">
+                    Maximum of {max} stats reached.        {" "}
+        </p>
+      )}
+         {" "}
     </div>
   );
 };

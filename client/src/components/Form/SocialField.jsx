@@ -65,7 +65,7 @@
 //   );
 // };
 
-
+import React from "react";
 
 export const SocialField = ({ socialData = [], onChange, max = 4 }) => {
   const handleChange = (index, key, value) => {
@@ -85,48 +85,61 @@ export const SocialField = ({ socialData = [], onChange, max = 4 }) => {
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
+           {" "}
       {socialData.map((social, idx) => (
-        <div key={idx} className="space-y-2 border p-3 rounded bg-gray-50">
+        <div
+          key={idx}
+          className="space-y-3 border p-4 rounded bg-gray-50 shadow-sm"
+        >
+                   {" "}
           <input
             type="text"
-            placeholder="Platform (e.g., GitHub)"
+            placeholder="Platform (e.g., GitHub, LinkedIn)"
             value={social.platform}
             onChange={(e) => handleChange(idx, "platform", e.target.value)}
-            className="w-full border rounded px-2 py-1"
+            className="w-full border rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500"
           />
+                   {" "}
           <input
-            type="text"
+            type="url"
             placeholder="Enter URL"
             value={social.url}
             onChange={(e) => handleChange(idx, "url", e.target.value)}
-            className="w-full border rounded px-2 py-1"
+            className="w-full border rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500"
           />
-          <button
-            type="button"
-            onClick={() => removeSocial(idx)}
-            className="text-red-500 text-sm hover:underline"
-          >
-            Remove
-          </button>
+                   {" "}
+          <div className="text-right">
+                       {" "}
+            <button
+              type="button"
+              onClick={() => removeSocial(idx)}
+              className="text-red-500 text-sm hover:underline"
+            >
+                            Remove Link            {" "}
+            </button>
+                     {" "}
+          </div>
+                 {" "}
         </div>
       ))}
-
+           {" "}
       {socialData.length < max && (
         <button
           type="button"
           onClick={addSocial}
-          className="text-blue-600 text-sm hover:underline mt-2"
+          className="px-4 py-2 bg-blue-600 text-white rounded text-sm hover:bg-blue-700 transition"
         >
-          + Add Social Link
+                    + Add Social Link        {" "}
         </button>
       )}
-
+           {" "}
       {socialData.length >= max && (
-        <p className="text-xs text-gray-500 mt-1">
-          Maximum of {max} social links reached.
+        <p className="text-xs text-gray-500">
+                    Maximum of {max} social links reached.        {" "}
         </p>
       )}
+         {" "}
     </div>
   );
 };

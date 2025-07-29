@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import Loader from "./components/Common/Loader/Loader";
+import MiniLoader from "./components/Common/MiniLoader";
 // import AboutPage from "./pages/AboutPage";
 
 // Lazy load components
@@ -17,27 +18,28 @@ const ComingSoonPage = lazy(() => import("./pages/ComingSoonPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 
 export default function App() {
-  return (
+ return (
     <Router>
-      <Suspense fallback={<Loader fullScreen={true} />}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/create" element={<Create />} />
-          <Route path="/portfolio/:slug" element={<TemplateByCustomURI />} />
-          <Route path="/preview/:templateId" element={<TemplatePreview />} />
-          <Route path="/templates" element={<Templates />} />
-          {/* All auth-related forms handled here */}
-          <Route path="/auth/*" element={<AuthPage />} />
-          <Route path="/dashboard/templates" element={<Dashboard />} />
-          <Route path="/feedback" element={<FeedbackPage />} />
-          <Route path="/blog" element={<ComingSoonPage />} />
-          <Route path="/docs" element={<ComingSoonPage />} />
-          <Route path="/privacy" element={<ComingSoonPage />} />
-          <Route path="/terms" element={<ComingSoonPage />} />
-          <Route path="/about" element={<AboutPage />} />
-        </Routes>
-        <ToastContainer position="bottom-right" />
-      </Suspense>
+      <Routes>
+        {/* Routes with full Loader */}
+        <Route path="/" element={<Suspense fallback={<Loader fullScreen={true} />}><Home /></Suspense>} />
+        <Route path="/create" element={<Suspense fallback={<Loader fullScreen={true} />}><Create /></Suspense>} />
+        <Route path="/preview/:templateId" element={<Suspense fallback={<Loader fullScreen={true} />}><TemplatePreview /></Suspense>} />
+        <Route path="/portfolio/:slug" element={<Suspense fallback={<Loader fullScreen={true} />}><TemplateByCustomURI /></Suspense>} />
+        <Route path="/templates" element={<Suspense fallback={<Loader fullScreen={true} />}><Templates /></Suspense>} />
+        <Route path="/auth/*" element={<Suspense fallback={<Loader fullScreen={true} />}><AuthPage /></Suspense>} />
+        <Route path="/dashboard/templates" element={<Suspense fallback={<Loader fullScreen={true} />}><Dashboard /></Suspense>} />
+
+        {/* Routes with MiniLoader */}
+        <Route path="/feedback" element={<Suspense fallback={<MiniLoader />}><FeedbackPage /></Suspense>} />
+        <Route path="/about" element={<Suspense fallback={<MiniLoader />}><AboutPage /></Suspense>} />
+        <Route path="/privacy" element={<Suspense fallback={<MiniLoader />}><ComingSoonPage /></Suspense>} />
+        <Route path="/terms" element={<Suspense fallback={<MiniLoader />}><ComingSoonPage /></Suspense>} />
+        <Route path="/blog" element={<Suspense fallback={<MiniLoader />}><ComingSoonPage /></Suspense>} />
+        <Route path="/docs" element={<Suspense fallback={<MiniLoader />}><ComingSoonPage /></Suspense>} />
+      </Routes>
+
+      <ToastContainer position="bottom-right" />
     </Router>
   );
 }

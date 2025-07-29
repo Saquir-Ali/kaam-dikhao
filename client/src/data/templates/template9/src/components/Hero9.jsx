@@ -4,7 +4,7 @@ const Hero9 = ({ name, title, bio, resumeUrl = "#" }) => {
   return (
     <section
       id="home"
-      className="min-h-screen flex flex-col justify-center px-6 pb-40 bg-black text-white"
+      className="min-h-screen flex flex-col justify-center px-6 pb-40 bg-black text-white mt-20 md:mt-0"
     >
       <div className="max-w-5xl mx-auto text-left space-y-6">
         {/* Heading */}

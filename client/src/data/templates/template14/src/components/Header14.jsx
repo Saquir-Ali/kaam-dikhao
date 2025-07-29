@@ -18,7 +18,7 @@ const navItems = [
 const Header14 = () => {
   return (
     <motion.header
-      className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-5xl bg-[rgba(26,26,46,0.7)] backdrop-blur-lg border border-[rgba(255,255,255,0.1)] rounded-2xl px-4 py-2.5 flex justify-between items-center shadow-xl shadow-purple-500/10"
+      className="mt-10 md:mt-0 fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-5xl bg-[rgba(26,26,46,0.7)] backdrop-blur-lg border border-[rgba(255,255,255,0.1)] rounded-2xl px-4 py-2.5 flex justify-between items-center shadow-xl shadow-purple-500/10"
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}

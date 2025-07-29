@@ -25,7 +25,7 @@ const Header5 = ({ name, activeSection, social }) => {
   };
 
   return (
-    <header className="fixed top-0 w-full z-50 backdrop-blur-md border-b border-gray-300">
+    <header className="md:fixed top-0 w-full z-50 backdrop-blur-md border-b border-gray-300">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <motion.div
           className="flex items-center space-x-2"
