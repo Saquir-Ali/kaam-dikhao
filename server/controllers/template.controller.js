@@ -77,8 +77,6 @@ exports.submitTemplate = async (req, res) => {
         };
       }
     }
-
-    // Inject file upload metadata into nested fields
     for (const key in fileMap) {
       const match = key.match(/^(\w+)\[(\d+)]\[(\w+)]$/);
       if (match) {

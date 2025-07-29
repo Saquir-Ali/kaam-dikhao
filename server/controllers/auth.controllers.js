@@ -3,6 +3,8 @@ const User = require('../models/Users');
 const generateToken = require('../utils/generateToken');
 const sendEmail = require('../utils/sendEmail');
 const crypto = require('crypto');
+const validatePassword = require('../utils/validatePassword');
+const { console } = require('inspector');
 
 exports.login = async (req, res) => {
   try {
@@ -61,6 +63,9 @@ exports.login = async (req, res) => {
 };
 exports.signup = async (req, res) => {
   const { username, email, password } = req.body;
+
+  const passwordError = validatePassword(password);
+  if (passwordError) return res.status(400).json({ message: passwordError });
   try {
     const existingUser = await User.findOne({ email });
     if (existingUser) return res.status(400).json({ message: 'User already exists' });
@@ -190,6 +195,10 @@ exports.forgotPassword = async (req, res) => {
 
 // POST /api/auth/reset-password/:token
 exports.resetPassword = async (req, res) => {
+
+  const passwordError = validatePassword(req.body.password);
+  if (passwordError) return res.status(400).json({ message: passwordError });
+
   const hashedToken = crypto.createHash('sha256').update(req.params.token).digest('hex');
 
   const user = await User.findOne({
