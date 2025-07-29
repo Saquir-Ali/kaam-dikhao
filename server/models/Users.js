@@ -25,6 +25,10 @@ const userSchema = new mongoose.Schema({
   type: Boolean,
   default: false,
   },
+  consent: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: 'UserConsent',
+  },
   verificationCode: {
   type: String,
   },

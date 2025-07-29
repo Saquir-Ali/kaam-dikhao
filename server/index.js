@@ -36,6 +36,7 @@ app.get('/', isAuthenticated, (req, res) => {
 
 // Routes
 app.use('/api/auth', require('./routes/auth.routes'));
+app.use('/api/consent' , require('./routes/user.consent.route'))
 app.use('/api/admin', require('./routes/admin.routes'));
 app.use('/api/templates', require('./routes/template.routes'));
 app.use('/api/profile', require('./routes/profile.routes'));
