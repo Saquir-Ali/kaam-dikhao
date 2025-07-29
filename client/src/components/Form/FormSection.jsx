@@ -8,6 +8,7 @@ import { DynamicFormFields } from "./DynamicFormFields";
 import { useGeneratedUri } from "../../../hooks/useGeneratedUri";
 import { parseSubmissionFieldValues } from "../../../utils/parseFieldValues.js";
 import { PricingModal } from "../Common/PricingModal";
+import { toast } from "react-toastify";
 
 export default function FormSection({ formData, onChange }) {
   const [copied, setCopied] = useState(false);
@@ -35,8 +36,15 @@ export default function FormSection({ formData, onChange }) {
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
-    if (!template || !user) return;
+    if (!template) {
+      toast.error('Something went wrong. Please try again.');
+      return;
+    }
 
+    if (!user) {
+      toast.error('Please login first.');
+      return;
+    }
     const submissionData = {
       ...formData,
       planDuration: selectedPlan?.duration || 1,
