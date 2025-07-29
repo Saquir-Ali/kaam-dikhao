@@ -1,7 +1,8 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const API_BASE = "https://nextlyaerin-backend.onrender.com/api/auth";
+// const API_BASE = "https://nextlyaerin-backend.onrender.com/api/auth";
+const API_BASE = "http://localhost:5000/api/auth";
 export const loginUser = createAsyncThunk(
   "auth/login",
   async ({ email, password }, { rejectWithValue }) => {
@@ -18,8 +19,8 @@ export const loginUser = createAsyncThunk(
   }
 );
 
-export const registerUser = createAsyncThunk(
-  "auth/register",
+export const requestVerificationCode = createAsyncThunk(
+  "auth/requestVerificationCode",
   async ({ username, email, password }, { rejectWithValue }) => {
     try {
       const response = await axios.post(
@@ -27,11 +28,27 @@ export const registerUser = createAsyncThunk(
         { username, email, password },
         { withCredentials: true }
       );
+      return { email };
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message || "Verification code request failed"
+      );
+    }
+  }
+);
+
+export const verifyEmailCode = createAsyncThunk(
+  "auth/verifyEmailCode",
+  async ({ email, code }, { rejectWithValue }) => {
+    try {
+      const response = await axios.post(`${API_BASE}/verify-code`, {
+        email,
+        code,
+      }, { withCredentials: true });
       return response.data;
     } catch (error) {
-      console.log(error.response);
       return rejectWithValue(
-        error.response?.data?.message || "Registration failed "
+        error.response?.data?.message || "Code verification failed"
       );
     }
   }
