@@ -21,6 +21,16 @@ const userSchema = new mongoose.Schema({
     required:true,
     default:'user'
   },
+  isVerified: {
+  type: Boolean,
+  default: false,
+  },
+  verificationCode: {
+  type: String,
+  },
+  verificationCodeExpires: {
+  type: Date,
+  },
   purchasedTemplates: [
     {
       type: String,
@@ -40,6 +50,7 @@ const userSchema = new mongoose.Schema({
     type: Date,
     default: Date.now,
   },
+
   resetPasswordToken: String,
   resetPasswordExpires: Date,
 });

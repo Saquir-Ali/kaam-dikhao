@@ -17,6 +17,12 @@ exports.login = async (req, res) => {
         message: 'User does not exist'
       });
     }
+    if(!(user?.isVerified)){
+      return res.status(400).json({
+        success: false,
+        message: 'User is not verified '
+      });
+    }
 
     const isMatch = await user.matchPassword(password);
     if (!isMatch) {
@@ -53,46 +59,91 @@ exports.login = async (req, res) => {
     });
   }
 };
-
 exports.signup = async (req, res) => {
   const { username, email, password } = req.body;
   try {
-    const userExists = await User.findOne({ email });
-    if (userExists) return res.status(400).json({ message: 'User already exists' });
+    const existingUser = await User.findOne({ email });
+    if (existingUser) return res.status(400).json({ message: 'User already exists' });
 
-    const user = await User.create({ username, email, password, role: 'user' });
-    const token = generateToken(user._id);
+    const verificationCode = Math.floor(100000 + Math.random() * 900000).toString(); 
 
-    // Update SiteStats totalUsers count
-    let stats = await SiteStats.findOne();
-    if (!stats) {
-      stats = new SiteStats();
+    const verificationCodeExpires = Date.now() + 10 * 60 * 1000;
+
+    const tempUser = new User({
+      username,
+      email,
+      password,
+      verificationCode,
+      verificationCodeExpires,
+      isVerified: false
+    });
+
+    await tempUser.save();
+
+    const message = `Your verification code is: ${verificationCode}`;
+
+    await sendEmail({
+      to: email,
+      subject: 'Email Verification Code',
+      text: message
+    });
+
+    res.status(200).json({
+      success: true,
+      message: 'Verification code sent to email'
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+exports.verifyEmailCode = async (req, res) => {
+  const { email, code } = req.body;
+  try {
+    const user = await User.findOne({ email });
+
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    if (user.isVerified) return res.status(400).json({ message: 'User already verified' });
+
+    if (
+      user.verificationCode !== code ||
+      user.verificationCodeExpires < Date.now()
+    ) {
+      return res.status(400).json({ message: 'Invalid or expired verification code' });
     }
-    stats.totalUsers = (stats.totalUsers || 0) + 1;
-    await stats.save();
+
+    user.isVerified = true;
+    user.verificationCode = undefined;
+    user.verificationCodeExpires = undefined;
+
+    await user.save();
+
+    const token = generateToken(user._id);
 
     const options = {
       httpOnly: true,
-      expires: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'Strict'
+      sameSite: 'Strict',
+      maxAge: 90 * 24 * 60 * 60 * 1000
     };
 
     const userResponse = user.toObject();
     delete userResponse.password;
 
-    res.status(201)
+    res.status(200)
       .cookie('token', token, options)
       .json({
         success: true,
-        message: 'Signup successful',
+        message: 'Email verified and Login successful  ',
         user: userResponse,
         token
       });
+
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    res.status(500).json({ message: err.message });
   }
 };
+
 
 exports.logout = (req, res) => {
   res.cookie('token', '', {

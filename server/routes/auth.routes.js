@@ -1,9 +1,10 @@
 const express = require('express');
-const { signup, login, logout, checkLogin, forgotPassword, resetPassword } = require('../controllers/auth.controllers');
+const { signup, login, logout, checkLogin, forgotPassword, resetPassword, verifyEmailCode } = require('../controllers/auth.controllers');
 const { isAuthenticated } = require('../middlewares/auth.middleware');
 const router = express.Router();
 
 router.post('/signup', signup);
+router.post('/verify-code', verifyEmailCode);
 router.post('/login', login);
 router.get('/me',isAuthenticated,checkLogin);
 router.get('/logout', isAuthenticated , logout);
