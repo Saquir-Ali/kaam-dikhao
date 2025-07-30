@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import Loader from "./components/Common/Loader/Loader";
 import MiniLoader from "./components/Common/MiniLoader";
-import Template16 from "./data/templates/template16/Template16";
+// import Template16 from "./data/templates/template16/Template16";
 
 // Lazy load components
 const Home = lazy(() => import("./pages/Home"));
@@ -33,7 +33,7 @@ export default function App() {
         <Route path="/auth/*" element={<Suspense fallback={<Loader fullScreen={true} />}><AuthPage /></Suspense>} />
         <Route path="/dashboard/templates" element={<Suspense fallback={<Loader fullScreen={true} />}><Dashboard /></Suspense>} />
 
-        <Route path="/template16" element={<Suspense fallback={<Loader fullScreen={true} />}><Template16 /></Suspense>} />
+        {/* <Route path="/template16" element={<Suspense fallback={<Loader fullScreen={true} />}><Template16 /></Suspense>} /> */}
 
         {/* Routes with MiniLoader */}
         <Route path="/feedback" element={<Suspense fallback={<MiniLoader />}><FeedbackPage /></Suspense>} />
