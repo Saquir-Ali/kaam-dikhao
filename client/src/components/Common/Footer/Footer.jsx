@@ -115,17 +115,17 @@ const Footer = () => {
           <h3 className="footer-section-title">Resources</h3>
           <ul className="footer-links">
             <motion.li variants={itemVariants}>
-              <Link to="/legal/terms-policy" className="footer-link">
+              <Link to="/terms-policy" className="footer-link">
                 Terms Of Use
               </Link>
             </motion.li>
             <motion.li variants={itemVariants}>
-              <Link to="/legal/privacy-policy" className="footer-link">
+              <Link to="/privacy-policy" className="footer-link">
                 Privacy Policy
               </Link>
             </motion.li>
             <motion.li variants={itemVariants}>
-              <Link to="/legal/refund-policy" className="footer-link">
+              <Link to="/refund-policy" className="footer-link">
                 Refund Policy
               </Link>
             </motion.li>
