@@ -103,8 +103,8 @@ const Footer = () => {
               </Link>
             </motion.li>
             <motion.li variants={itemVariants}>
-              <Link to="/templates" className="footer-link">
-                Templates
+              <Link to="/contact-us" className="footer-link">
+                Contact Us
               </Link>
             </motion.li>
           </ul>

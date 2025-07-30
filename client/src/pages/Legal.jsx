@@ -13,6 +13,7 @@ const Legal = () => {
       <Route path="terms-policy" element={<TermsAndCondition />} />
       <Route path="privacy-policy" element={<PrivacyPolicy />} />
       <Route path="refund-policy" element={<RefundPolicy />} />
+      
     </Routes>
   );
 };
