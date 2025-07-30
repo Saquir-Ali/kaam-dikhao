@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import Loader from "./components/Common/Loader/Loader";
 import MiniLoader from "./components/Common/MiniLoader";
+import Template16 from "./data/templates/template16/Template16";
 
 // Lazy load components
 const Home = lazy(() => import("./pages/Home"));
@@ -15,6 +16,8 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 const FeedbackPage = lazy(() => import("./pages/FeedbackPage"));
 const ComingSoonPage = lazy(() => import("./pages/ComingSoonPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
+const DocumentationPage = lazy(() => import("./pages/Documentation"));
+
 const Legal = lazy(()=>import ("./pages/Legal"))
 
 export default function App() {
@@ -30,11 +33,13 @@ export default function App() {
         <Route path="/auth/*" element={<Suspense fallback={<Loader fullScreen={true} />}><AuthPage /></Suspense>} />
         <Route path="/dashboard/templates" element={<Suspense fallback={<Loader fullScreen={true} />}><Dashboard /></Suspense>} />
 
+        <Route path="/template16" element={<Suspense fallback={<Loader fullScreen={true} />}><Template16 /></Suspense>} />
+
         {/* Routes with MiniLoader */}
         <Route path="/feedback" element={<Suspense fallback={<MiniLoader />}><FeedbackPage /></Suspense>} />
         <Route path="/about" element={<Suspense fallback={<MiniLoader />}><AboutPage /></Suspense>} />
         <Route path="/blog" element={<Suspense fallback={<MiniLoader />}><ComingSoonPage /></Suspense>} />
-        <Route path="/docs" element={<Suspense fallback={<MiniLoader />}><ComingSoonPage /></Suspense>} />
+        <Route path="/docs" element={<Suspense fallback={<MiniLoader />}><DocumentationPage /></Suspense>} />
         <Route path="/legal/*" element={<Suspense fallback={<MiniLoader />}><Legal /></Suspense>} />
       </Routes>
 

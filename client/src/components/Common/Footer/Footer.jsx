@@ -56,7 +56,6 @@ const Footer = () => {
           <p className="footer-description">
             Build your stunning portfolio in minutes. Free, fast, and powerful.
           </p>
-
           <div className="flex justify-center md:justify-start gap-4 mt-6">
             <motion.a
               href={PLATFORM_LINKDIN}
@@ -100,7 +99,7 @@ const Footer = () => {
             </motion.li>
             <motion.li variants={itemVariants}>
               <Link to="/about" className="footer-link">
-                About
+                About Us
               </Link>
             </motion.li>
             <motion.li variants={itemVariants}>
@@ -111,22 +110,22 @@ const Footer = () => {
           </ul>
         </motion.div>
 
-        {/* Contact / Resources */}
+        {/* Resources: Policy links as real links */}
         <motion.div variants={itemVariants}>
           <h3 className="footer-section-title">Resources</h3>
           <ul className="footer-links">
             <motion.li variants={itemVariants}>
-              <Link to="legal/terms-policy" className="footer-link">
-                Terms and Conditions
+              <Link to="/legal/terms-policy" className="footer-link">
+                Terms Of Use
               </Link>
             </motion.li>
-              <motion.li variants={itemVariants}>
-              <Link to="legal/privacy-policy" className="footer-link">
+            <motion.li variants={itemVariants}>
+              <Link to="/legal/privacy-policy" className="footer-link">
                 Privacy Policy
               </Link>
             </motion.li>
             <motion.li variants={itemVariants}>
-              <Link to="legal/refund-policy" className="footer-link">
+              <Link to="/legal/refund-policy" className="footer-link">
                 Refund Policy
               </Link>
             </motion.li>
@@ -146,9 +145,7 @@ const Footer = () => {
         transition={{ delay: 0.8 }}
       >
         &copy; {currentYear} NextLayer. All rights reserved.
-        <span className="block mt-1 text-xs opacity-70">
-          Made with ❤️ in India
-        </span>
+        <span className="block mt-1 text-xs opacity-70">Made with ❤️ in India</span>
       </motion.div>
     </footer>
   );
