@@ -44,6 +44,7 @@ export default function App() {
         <Route path="/blog" element={<Suspense fallback={<MiniLoader />}><ComingSoonPage /></Suspense>} />
         <Route path="/docs" element={<Suspense fallback={<MiniLoader />}><DocumentationPage /></Suspense>} />
         <Route path="/*" element={<Suspense fallback={<MiniLoader />}><Legal /></Suspense>} />
+        
       </Routes>
 
       <ToastContainer position="bottom-right" />
