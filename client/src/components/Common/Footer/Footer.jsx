@@ -116,17 +116,17 @@ const Footer = () => {
           <ul className="footer-links">
             <motion.li variants={itemVariants}>
               <Link to="/terms-policy" className="footer-link">
-                Terms Of Use
+                Terms and Conditions 
               </Link>
             </motion.li>
             <motion.li variants={itemVariants}>
               <Link to="/privacy-policy" className="footer-link">
-                Privacy Policy
+                Privacy policy
               </Link>
             </motion.li>
             <motion.li variants={itemVariants}>
               <Link to="/refund-policy" className="footer-link">
-                Refund Policy
+                Refunds/Cancellations
               </Link>
             </motion.li>
             <motion.li variants={itemVariants}>
