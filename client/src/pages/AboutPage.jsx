@@ -1,11 +1,20 @@
 import React from "react";
-import { Link } from "react-router";
 import { ALI_PHOTO_URI, MOSIN_PHOTO_URI, PLATFORM_LINKDIN, PLATFORM_LOGO } from "../config/constantConfig";
+import { useEffect } from "react";
+
+function ScrollToTopOnMount() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+  return null;
+}
 
 
 const AboutPage = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 text-gray-100 font-inter px-4 py-10 sm:px-10">
+    <div>
+    <ScrollToTopOnMount />
       {/* About NextLayer */}
       <section className="max-w-6xl mx-auto bg-gray-850 p-8 sm:p-12 rounded-2xl shadow-2xl border border-gray-700 mb-16">
         <h1 className="text-center text-4xl sm:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-violet-500 mb-10">
@@ -141,6 +150,7 @@ const AboutPage = () => {
           ))}
         </div>
       </section>
+      </div>
     </div>
   );
 };

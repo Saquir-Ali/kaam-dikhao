@@ -27,10 +27,10 @@ const Contact14 = ({ email, social = [] }) => {
         transition={{ duration: 0.6 }}
       >
         <div className="flex items-center gap-3 mb-10">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
             Contact
           </h2>
-          <div className="flex-1 h-px bg-gradient-to-r from-purple-500/50 via-pink-500/50 to-blue-500/50" />
+          <div className="flex-1 h-px bg-gradient-to-r from-purple-500/50 to-blue-500/50" />
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -43,7 +43,7 @@ const Contact14 = ({ email, social = [] }) => {
             whileHover={{ y: -8, scale: 1.02 }}
           >
             {/* Glow effect */}
-            <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-500/20 to-pink-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-500/20 to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
             <h3 className="text-lg font-semibold text-white mb-3 relative z-10">
               Let's work together
@@ -54,7 +54,7 @@ const Contact14 = ({ email, social = [] }) => {
             </p>
             <div className="space-y-4 relative z-10">
               <div className="flex items-center gap-4">
-                <div className="p-3 rounded-full bg-gradient-to-r from-purple-500 to-pink-500">
+                <div className="p-3 rounded-full bg-gradient-to-r from-purple-500 to-blue-500">
                   <FiMail className="text-white" />
                 </div>
                 <div>
@@ -79,7 +79,7 @@ const Contact14 = ({ email, social = [] }) => {
             whileHover={{ y: -8, scale: 1.02 }}
           >
             {/* Glow effect */}
-            <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-500/20 to-pink-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-500/20 to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
             <h3 className="text-lg font-semibold text-white mb-3 relative z-10">
               Connect with me
@@ -100,7 +100,7 @@ const Contact14 = ({ email, social = [] }) => {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-4 rounded-lg bg-[rgba(42,42,42,0.7)] hover:bg-gradient-to-r from-purple-500 to-pink-500 transition-all text-gray-300 hover:text-white"
+                    className="p-4 rounded-lg bg-[rgba(42,42,42,0.7)] hover:bg-gradient-to-r from-purple-500 to-blue-500 transition-all text-gray-300 hover:text-white"
                     whileHover={{ y: -3 }}
                   >
                     <Icon className="text-xl" />

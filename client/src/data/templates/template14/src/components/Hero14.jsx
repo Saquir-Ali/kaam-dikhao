@@ -53,7 +53,7 @@ const Hero14 = ({ name, title, bio, social = [], resumeUrl = "#" }) => {
 
         {/* Name */}
         <motion.h1
-          className="text-4xl sm:text-5xl md:text-6xl font-extrabold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent leading-tight"
+          className="text-4xl sm:text-5xl md:text-6xl font-extrabold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent leading-tight"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
@@ -98,7 +98,7 @@ const Hero14 = ({ name, title, bio, social = [], resumeUrl = "#" }) => {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-200 hover:text-white transition-all p-2 rounded-full bg-[#1a1a1a] hover:bg-gradient-to-r from-purple-500 to-pink-500 shadow-md hover:shadow-purple-500/40"
+                className="text-gray-200 hover:text-white transition-all p-2 rounded-full bg-[#1a1a1a] hover:bg-gradient-to-r from-purple-500 to-blue-500 shadow-md hover:shadow-purple-500/40"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.9 }}
               >
@@ -114,7 +114,7 @@ const Hero14 = ({ name, title, bio, social = [], resumeUrl = "#" }) => {
             href={resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 text-sm sm:text-base font-bold text-white rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-md hover:shadow-purple-500/40 transition-all"
+            className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 text-sm sm:text-base font-bold text-white rounded-lg bg-gradient-to-r from-purple-600 hover:from-purple-500 hover:to-blue-500 shadow-md hover:shadow-purple-500/40 transition-all"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7 }}

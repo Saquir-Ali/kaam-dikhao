@@ -10,7 +10,7 @@ import TerminalContact12 from "./src/components/TerminalContact12";
 import TerminalFooter12 from "./src/components/TerminalFooter12";
 
 const defaultData = {
-  fullName: "visitor",
+  fullName: "User",
   title: "portfolio-terminal",
   prompt: "$",
   about: [
@@ -40,9 +40,9 @@ const defaultData = {
     },
   ],
   social: [
-    { platform: "github", url: "https://github.com/neo" },
-    { platform: "linkedin", url: "https://linkedin.com/in/neo" },
-    { platform: "email", url: "neo@aiwave.dev" },
+    { platform: "github", url: "https://github.com/" },
+    { platform: "linkedin", url: "https://linkedin.com/in/" },
+    { platform: "email", url: "user@gmail.com" },
   ],
 };
 

@@ -15,7 +15,7 @@ const navItems = [
   { id: "contact", label: "Contact", icon: <FiUser /> },
 ];
 
-const Header14 = () => {
+const Header14 = ({ name = "Username" }) => {
   return (
     <motion.header
       className="mt-10 md:mt-0 fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-5xl bg-[rgba(26,26,46,0.7)] backdrop-blur-lg border border-[rgba(255,255,255,0.1)] rounded-2xl px-4 py-2.5 flex justify-between items-center shadow-xl shadow-purple-500/10"
@@ -23,16 +23,16 @@ const Header14 = () => {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
-      {/* Logo */}
+      {/* Logo dot + username */}
       <motion.div
         className="flex items-center gap-2"
         whileHover={{ scale: 1.05 }}
         transition={{ type: "spring", stiffness: 300 }}
       >
-        <div className="w-3.5 h-3.5 rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 animate-pulse" />
-        <div className="text-lg font-bold tracking-wide bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent animate-gradient">
-          AJ
-        </div>
+        <div className="w-3.5 h-3.5 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 animate-pulse" />
+        <span className="text-lg font-bold tracking-wide bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent animate-gradient select-none">
+          {name}
+        </span>
       </motion.div>
 
       {/* Desktop Navigation */}
@@ -49,7 +49,7 @@ const Header14 = () => {
               {item.icon}
             </span>
             <span>{item.label}</span>
-            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-400 to-pink-400 transition-all group-hover:w-full" />
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-400 to-blue-400 transition-all group-hover:w-full" />
           </motion.a>
         ))}
       </nav>

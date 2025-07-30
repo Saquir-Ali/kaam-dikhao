@@ -1,7 +1,7 @@
-// Footer14.js
 import { motion } from "framer-motion";
+import { FiHeart } from "react-icons/fi";
 
-const Footer14 = ({ name }) => {
+const Footer14 = ({ name = "Your Name" }) => {
   const year = new Date().getFullYear();
 
   return (
@@ -13,14 +13,22 @@ const Footer14 = ({ name }) => {
       transition={{ duration: 0.5 }}
     >
       <div className="max-w-5xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <p>
-            © {year} <span className="text-white font-semibold">{name}</span>.
-            All rights reserved.
-          </p>
-          <div className="flex items-center gap-4">
-            <p className="text-xs text-gray-600">Designed with 💜 by {name}</p>
-          </div>
+        {/* Centered attribution line! */}
+        <div className="flex flex-wrap justify-center items-center gap-x-1 gap-y-1 font-mono text-xs sm:text-sm">
+          <span className="font-semibold">{name}&apos;s Portfolio — Made with</span>
+          <FiHeart className="inline text-pink-400 mx-1" aria-label="love" />
+          <span>
+            and{" "}
+            <a
+              href="https://nextlayer.so"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-cyan-400 underline hover:text-pink-400"
+              aria-label="Visit NextLayer website"
+            >
+              NextLayer
+            </a>
+          </span>
         </div>
       </div>
     </motion.footer>
