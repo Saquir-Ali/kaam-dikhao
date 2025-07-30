@@ -4,7 +4,6 @@ const generateToken = require('../utils/generateToken');
 const sendEmail = require('../utils/sendEmail');
 const crypto = require('crypto');
 const validatePassword = require('../utils/validatePassword');
-const { console } = require('inspector');
 
 exports.login = async (req, res) => {
   try {
@@ -151,12 +150,13 @@ exports.verifyEmailCode = async (req, res) => {
 
 
 exports.logout = (req, res) => {
-  res.cookie('token', '', {
+  res.clearCookie('token', {
     httpOnly: true,
-    expires: new Date(0),
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'Strict'
-  }).json({
+    secure: true, // Or conditionally use `process.env.NODE_ENV === 'production'`
+    sameSite: 'None' 
+  });
+
+  res.status(200).json({
     success: true,
     message: 'Logged out successfully'
   });
