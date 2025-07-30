@@ -115,19 +115,19 @@ const Footer = () => {
           <h3 className="footer-section-title">Resources</h3>
           <ul className="footer-links">
             <motion.li variants={itemVariants}>
-              <Link to="/terms-policy" className="footer-link">
+              <a href="https://merchant.razorpay.com/policy/QK2P2oMhfphxri/terms" className="footer-link">
                 Terms and Conditions 
-              </Link>
+              </a>
             </motion.li>
             <motion.li variants={itemVariants}>
-              <Link to="/privacy-policy" className="footer-link">
+              <a href="https://merchant.razorpay.com/policy/QK2P2oMhfphxri/privacy" className="footer-link">
                 Privacy policy
-              </Link>
+              </a>
             </motion.li>
             <motion.li variants={itemVariants}>
-              <Link to="/refund-policy" className="footer-link">
+              <a href="https://merchant.razorpay.com/policy/QK2P2oMhfphxri/refund" className="footer-link">
                 Refunds/Cancellations
-              </Link>
+              </a>
             </motion.li>
             <motion.li variants={itemVariants}>
               <Link to="/docs" className="footer-link">
