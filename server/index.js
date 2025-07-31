@@ -46,7 +46,7 @@ app.use('/api/user', require('./routes/user.routes'))
 app.use('/api/feedback', require('./routes/feedback.routes'))
 app.use('/api/stats', require('./routes/stats.routes'));
 app.use('/api', require('./routes/upload.routes'));
-
+app.use('/api', require('./routes/contact.routes'));
 // Keep the app awake by pinging itself every 5 minutes
 const urlToPing = process.env.RENDER_SERVICE_URL || 'https://nextlyaerin-backend.onrender.com'; // Put your actual render url here
 const pingInterval = 5 * 60 * 1000; // 5 minutes in milliseconds
