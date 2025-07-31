@@ -9,6 +9,7 @@ import submissionReducer from '../features/submission/submissionSlice'
 import expiredSubmissionsReducer from '../features/expiredSubmission/expiredSubmissionsSlice'
 import feedbackReducer from '../features/feedback/feedbackSlice'
 import statsReducer from '../features/stats/statsSlice'
+import contactReducer from '../features/contact/contactSlice'
 
 const store = configureStore({
   reducer: {
@@ -21,6 +22,7 @@ const store = configureStore({
     expiredSubmissions: expiredSubmissionsReducer,
     feedback: feedbackReducer,
     stats: statsReducer,
+    contact: contactReducer,
   },
 });
 

@@ -20,6 +20,8 @@ const ComingSoonPage = lazy(() => import("./pages/ComingSoonPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const DocumentationPage = lazy(() => import("./pages/Documentation"));
 
+const ContactUs = lazy(()=>import ("./pages/ContactUs"))
+
 // const Legal = lazy(()=>import ("./pages/Legal"))
 
 export default function App() {
@@ -43,8 +45,7 @@ export default function App() {
         <Route path="/about" element={<Suspense fallback={<MiniLoader />}><AboutPage /></Suspense>} />
         <Route path="/blog" element={<Suspense fallback={<MiniLoader />}><ComingSoonPage /></Suspense>} />
         <Route path="/docs" element={<Suspense fallback={<MiniLoader />}><DocumentationPage /></Suspense>} />
-        {/* <Route path="/*" element={<Suspense fallback={<MiniLoader />}><Legal /></Suspense>} /> */}
-
+        <Route path="/contact-us" element = {<Suspense fallback={<MiniLoader />}><ContactUs /></Suspense>} />
 
       </Routes>
 
