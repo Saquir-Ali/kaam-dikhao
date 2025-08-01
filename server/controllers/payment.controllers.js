@@ -5,7 +5,8 @@ const Purchase = require('../models/Purchase');
 const Template = require('../models/Template');
 const User = require('../models/Users');
 
-const isLive = process.env.RAZORPAY_MODE === 'live';
+// const isLive = process.env.RAZORPAY_MODE === 'live';
+const isLive = true;
 
 const razorpay = new Razorpay({
   key_id: isLive ? process.env.RAZORPAY_KEY_ID_LIVE : process.env.RAZORPAY_KEY_ID,
