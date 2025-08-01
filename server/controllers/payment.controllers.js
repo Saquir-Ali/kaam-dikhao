@@ -12,6 +12,9 @@ const razorpay = new Razorpay({
   key_secret: isLive ? process.env.RAZORPAY_KEY_SECRET_LIVE : process.env.RAZORPAY_KEY_SECRET
 });
 
+console.log("RAZORPAY_MODE:", process.env.RAZORPAY_MODE);
+console.log("Using key_id:", isLive ? process.env.RAZORPAY_KEY_ID_LIVE : process.env.RAZORPAY_KEY_ID);
+
 exports.createOrder = async (req, res) => {
   try {
     const { templateId, planDuration, amount } = req.body;
