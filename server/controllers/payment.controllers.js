@@ -103,7 +103,7 @@ exports.verifyPayment = async (req, res) => {
     return res.json({ success: true, message: 'Free template activated.' });
   }
 
-  const secret = isLive ? process.env.RAZORPAY_KEY_SECRET_LIVE : process.env.RAZORPAY_KEY_SECRET;
+  const secret = isProduction ? process.env.RAZORPAY_KEY_SECRET_LIVE : process.env.RAZORPAY_KEY_SECRET;
 
   const generatedSignature = crypto.createHmac('sha256',secret)
     .update(`${razorpay_order_id}|${razorpay_payment_id}`)
