@@ -1,13 +1,13 @@
+import { API } from "../../utils/apiRoutes";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const API_BASE = "https://nextlyaerin-backend.onrender.com/api/auth";
 export const loginUser = createAsyncThunk(
   "auth/login",
   async ({ email, password }, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        `${API_BASE}/login`,
+        `${API.auth}/login`,
         { email, password },
         { withCredentials: true }
       );
@@ -23,7 +23,7 @@ export const requestVerificationCode = createAsyncThunk(
   async ({ username, email, password }, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        `${API_BASE}/signup`,
+        `${API.auth}/signup`,
         { username, email, password },
         { withCredentials: true }
       );
@@ -40,7 +40,7 @@ export const verifyEmailCode = createAsyncThunk(
   "auth/verifyEmailCode",
   async ({ email, code }, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${API_BASE}/verify-code`, {
+      const response = await axios.post(`${API.auth}/verify-code`, {
         email,
         code,
       }, { withCredentials: true });
@@ -58,7 +58,7 @@ export const checkLogin = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const response = await axios.get(
-        `${API_BASE}/me`,
+        `${API.auth}/me`,
         {
           withCredentials: true,
         }
@@ -74,7 +74,7 @@ export const logoutUser = createAsyncThunk(
   "auth/logout",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${API_BASE}/logout`, {
+      const response = await axios.get(`${API.auth}/logout`, {
         withCredentials: true,
       });
       return response.data;
@@ -93,7 +93,7 @@ export const forgotPassword = createAsyncThunk(
   "auth/forgotPassword",
   async ({ email }, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${API_BASE}/forgot-password`, { email });
+      const response = await axios.post(`${API.auth}/forgot-password`, { email });
       return response.data;
     } catch (error) {
       return rejectWithValue(
@@ -109,7 +109,7 @@ export const resetPassword = createAsyncThunk(
   async ({ token, password }, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        `${API_BASE}/reset-password/${token}`,
+        `${API.auth}/reset-password/${token}`,
         { password }
       );
       return response.data;

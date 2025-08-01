@@ -1,7 +1,7 @@
+import { API } from "../../utils/apiRoutes";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const API_BASE = "https://nextlyaerin-backend.onrender.com/api/templates";
 
 export const submitForm = createAsyncThunk(
   "form/submit",
@@ -39,7 +39,7 @@ export const submitForm = createAsyncThunk(
         }
       }
       const response = await axios.post(
-        `${API_BASE}/${templateId}/submit`,
+        `${API.template}/${templateId}/submit`,
         dataToSubmit,
         {
           withCredentials: true,

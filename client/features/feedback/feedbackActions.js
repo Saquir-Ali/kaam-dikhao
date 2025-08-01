@@ -1,7 +1,7 @@
+import { API } from "../../utils/apiRoutes";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const API_BASE = "https://nextlyaerin-backend.onrender.com/api/feedback";
 
 // Submit feedback
 export const submitFeedback = createAsyncThunk(
@@ -9,7 +9,7 @@ export const submitFeedback = createAsyncThunk(
   async ({ rating, isSatisfied, comment }, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        API_BASE,
+        API.feedback,
         { rating, isSatisfied, comment },
         { withCredentials: true }
       );
