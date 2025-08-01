@@ -108,7 +108,7 @@ exports.verifyPayment = async (req, res) => {
   }
 
   // 🔁 Continue with payment verification for paid templates
-  const generatedSignature = crypto.createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
+  const generatedSignature = crypto.createHmac('sha256', process.env.RAZORPAY_KEY_SECRET_LIVE)
     .update(`${razorpay_order_id}|${razorpay_payment_id}`)
     .digest('hex');
 
