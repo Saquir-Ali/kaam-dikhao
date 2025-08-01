@@ -68,7 +68,7 @@ export const useRazorpayPayment = () => {
 
       return new Promise((resolve) => {
         const rzp = new window.Razorpay({
-          key: "rzp_test_9oG4cWnIVJXs7x",
+          key: process.env.REACT_APP_RAZORPAY_KEY_ID,
           amount: templateData.price * 100,
           currency: "INR",
           name: "Your App",
