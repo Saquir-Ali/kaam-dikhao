@@ -5,23 +5,20 @@ const Purchase = require('../models/Purchase');
 const Template = require('../models/Template');
 const User = require('../models/Users');
 
-// const isLive = process.env.RAZORPAY_MODE === 'live';
-const isLive = true;
 
+
+const isProduction = process.env.NODE_ENV === 'production';
 const razorpay = new Razorpay({
-  key_id: isLive ? process.env.RAZORPAY_KEY_ID_LIVE : process.env.RAZORPAY_KEY_ID,
-  key_secret: isLive ? process.env.RAZORPAY_KEY_SECRET_LIVE : process.env.RAZORPAY_KEY_SECRET
+  key_id: isProduction ? process.env.RAZORPAY_KEY_ID_LIVE : process.env.RAZORPAY_KEY_ID,
+  key_secret: isProduction ? process.env.RAZORPAY_KEY_SECRET_LIVE : process.env.RAZORPAY_KEY_SECRET
 });
 
-console.log("RAZORPAY_MODE:", process.env.RAZORPAY_MODE);
-console.log("Using key_id:", isLive ? process.env.RAZORPAY_KEY_ID_LIVE : process.env.RAZORPAY_KEY_ID);
 
 exports.createOrder = async (req, res) => {
   try {
     const { templateId, planDuration, amount } = req.body;
     console.log("amount", amount, "templateId", templateId, "planDuration", planDuration)
 
-    // Validate input
     if (!templateId || !planDuration || !amount) {
       return res.status(400).json({ success: false, message: 'Missing required fields' });
     }
@@ -87,7 +84,6 @@ exports.verifyPayment = async (req, res) => {
   const subscriptionEnd = new Date(now.setMonth(now.getMonth() + Number(planDuration)));
 
   if (free) {
-    // ✅ Skip signature check and Razorpay fields
     const purchase = new Purchase({
       user: userId,
       template: templateId,
@@ -107,8 +103,9 @@ exports.verifyPayment = async (req, res) => {
     return res.json({ success: true, message: 'Free template activated.' });
   }
 
-  // 🔁 Continue with payment verification for paid templates
-  const generatedSignature = crypto.createHmac('sha256', process.env.RAZORPAY_KEY_SECRET_LIVE)
+  const secret = isLive ? process.env.RAZORPAY_KEY_SECRET_LIVE : process.env.RAZORPAY_KEY_SECRET;
+
+  const generatedSignature = crypto.createHmac('sha256',secret)
     .update(`${razorpay_order_id}|${razorpay_payment_id}`)
     .digest('hex');
 
