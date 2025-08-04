@@ -5,7 +5,24 @@ import Lottie from "lottie-react";
 import animationData from "../../../assets/coding-lottie.json";
 import ParticleBackground from "../../../data/templates/template4/src/components/ParticleBackground";
 
-const Hero = ({trustedUser}) => {
+import {
+  TESTIMONIALS_PHOTO_1,
+  TESTIMONIALS_PHOTO_2,
+  TESTIMONIALS_PHOTO_3,
+  MOSIN_PHOTO_URI,
+  ALI_PHOTO_URI,
+} from "../../../config/constantConfig"; // Replace with actual path
+
+const TESTIMONIALS_PHOTOS = [
+  TESTIMONIALS_PHOTO_1,
+  TESTIMONIALS_PHOTO_2,
+  TESTIMONIALS_PHOTO_3,
+  MOSIN_PHOTO_URI,
+  ALI_PHOTO_URI,
+
+];
+
+const Hero = ({ trustedUser }) => {
   const isMobile = useMediaQuery({ maxWidth: 768 });
 
   const fadeInUp = {
@@ -79,18 +96,18 @@ const Hero = ({trustedUser}) => {
           >
             <div className="flex items-center">
               <div className="flex -space-x-2 mr-3">
-                {[1, 2, 3].map((i) => (
+                {TESTIMONIALS_PHOTOS.map((url, i) => (
                   <img
                     key={i}
-                    src={`https://randomuser.me/api/portraits/${i % 2 === 0 ? "women" : "men"
-                      }/${i * 10}.jpg`}
-                    alt="User"
-                    className="user-avatar"
+                    src={url}
+                    alt={`User ${i + 1}`}
+                    className="user-avatar w-8 h-8 rounded-full ring-2 ring-white shadow object-cover"
+                    loading="lazy"
                   />
                 ))}
               </div>
               <span>
-                Trusted by <span className="text-white">{trustedUser + "+" || "100+"}</span> creators
+                Trusted by <span className="text-white font-semibold">{trustedUser + "+" || "100+"}</span> creators
               </span>
             </div>
           </motion.div>

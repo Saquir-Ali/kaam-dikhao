@@ -18,12 +18,12 @@ const TerminalContact12 = ({ data = [] }) => {
       </p>
       {/* Branded Attribution */}
       <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-mono text-green-500">
-        <span>// Contact Section — Made with</span>
+        <span>// Made with</span>
         <FiHeart className="inline text-pink-400" aria-label="love" />
         <span>
           and{" "}
           <a
-            href="https://nextlayer.so"
+            href="https://nextlayertech.in"
             target="_blank"
             rel="noopener noreferrer"
             className="text-cyan-400 underline hover:text-pink-400"

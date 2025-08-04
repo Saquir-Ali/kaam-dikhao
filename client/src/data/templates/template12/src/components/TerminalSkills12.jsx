@@ -1,12 +1,12 @@
 const TerminalSkills12 = ({ data }) => {
   return (
-    <div>
+    <div className="max-w-3xl mx-auto overflow-auto px-2">
       <p className="text-green-600"># competency_matrix</p>
-      <table className="mt-2 ml-4">
+      <table className="mt-2 ml-4 max-w-full table-fixed">
         <tbody>
           {data.skills.map((skill, i) => (
             <tr key={i}>
-              <td className="pr-8 text-green-400">{skill.name}:</td>
+              <td className="pr-8 text-green-400 whitespace-nowrap">{skill.name}:</td>
               <td className="text-green-300">{skill.level}</td>
             </tr>
           ))}

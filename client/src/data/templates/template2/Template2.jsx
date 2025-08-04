@@ -11,7 +11,7 @@ const defaultData = {
   fullName: "Alex Johnson",
   title: "Senior Full Stack Developer",
   bio: "Passionate about building scalable web applications with modern technologies. Specializing in React, Node.js, and cloud architecture.",
-  email: "alex.johnson@example.com",
+  email: "johnson@example.com",
   skills: [
     { name: "React" },
     { name: "TypeScript" },
@@ -61,7 +61,7 @@ const defaultData = {
   social: [
     { platform: "github", url: "https://github.com/yourusername" },
     { platform: "linkedin", url: "https://linkedin.com/in/yourusername" },
-    { platform: "email", url: "mailto:alex.johnson@example.com" },
+    { platform: "email", url: "mailto:johnson@example.com" },
     { platform: "twitter", url: "https://twitter.com/username" },
   ],
 };

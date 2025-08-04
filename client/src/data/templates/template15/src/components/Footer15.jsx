@@ -22,7 +22,7 @@ const Footer15 = ({ name = "Anonymous" }) => {
               <span>
                 and{" "}
                 <a
-                  href="https://nextlayer.so"
+                  href="https://www.nextlayertech.in/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-neon-blue underline hover:text-neon-pink"

@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import * as FiIcons from "react-icons/fi"; // Dynamic icon import
 import { FaFileDownload, FaLink } from "react-icons/fa"; // Fallback icon
 
+const { FiHeart } = FiIcons;
+
 const platformIconMap = {
   github: FiIcons.FiGithub,
   linkedin: FiIcons.FiLinkedin,
@@ -9,7 +11,7 @@ const platformIconMap = {
   email: FiIcons.FiMail,
 };
 
-const Footer3 = ({ social = [], resumeUrl = "#", email }) => {
+const Footer3 = ({ social = [], resumeUrl = "#", email = "", name = "Your Name" }) => {
   const renderIcon = (platform) => {
     const key = platform.toLowerCase().trim();
     return platformIconMap[key] || FaLink;
@@ -33,14 +35,14 @@ const Footer3 = ({ social = [], resumeUrl = "#", email }) => {
               you!
             </p>
 
-            {email.toLowerCase() === "email" && (
+            {/* Fix logic here: show 'Say Hello' button if email is valid */}
+            {email && email.toLowerCase() !== "email" && (
               <motion.a
-                href={`mailto:${
-                  social.find((s) => s.platform.toLowerCase() === "email").url
-                }`}
+                href={`mailto:${email}`}
                 className="inline-flex items-center px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                aria-label="Send Email"
               >
                 <FiIcons.FiMail className="mr-2" />
                 Say Hello
@@ -79,6 +81,7 @@ const Footer3 = ({ social = [], resumeUrl = "#", email }) => {
                 className="inline-flex items-center px-6 py-3 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                aria-label="Download Resume"
               >
                 <FaFileDownload className="mr-2" />
                 Download Resume
@@ -87,10 +90,43 @@ const Footer3 = ({ social = [], resumeUrl = "#", email }) => {
           </div>
         </motion.div>
 
-        <div className="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
-          <p>© {new Date().getFullYear()} All rights reserved</p>
-          <p className="mt-2 text-sm">Built with React & Tailwind CSS</p>
-        </div>
+        {/* === Attribution Line from Footer4 with brand, heart icon & NextLayer link === */}
+        <motion.div
+          className="flex flex-col items-center gap-y-4 mt-12"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <motion.div
+            className="text-center w-full"
+          >
+            <p className="font-mono text-gray-400 flex flex-wrap justify-center items-center gap-x-1 gap-y-1 text-sm sm:text-base">
+              <span className="font-semibold">{name}&apos;s Portfolio — Made with</span>
+              <FiHeart className="text-pink-400 mx-1" aria-label="love" />
+              <span>
+                and{" "}
+                <a
+                  href="https://www.nextlayertech.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cyan-400 underline hover:text-pink-400"
+                  aria-label="Visit NextLayer website"
+                >
+                  NextLayer
+                </a>
+              </span>
+            </p>
+          </motion.div>
+
+          {/* Copyright */}
+          <motion.div
+            className="pt-8 border-t border-gray-700 text-center text-gray-500 text-xs sm:text-sm w-full"
+          >
+            <p>© {new Date().getFullYear()} All Rights Reserved</p>
+            <p className="mt-1 text-xs opacity-70">Built with React & Tailwind CSS</p>
+          </motion.div>
+        </motion.div>
       </div>
     </footer>
   );

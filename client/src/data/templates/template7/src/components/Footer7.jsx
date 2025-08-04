@@ -18,7 +18,7 @@ const Footer7 = ({ name = "Your Name" }) => {
             <span>
               and{" "}
               <a
-                href="https://yourwebsite.com"
+                href="https://www.nextlayertech.in/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-cyan-400 underline hover:text-pink-400"

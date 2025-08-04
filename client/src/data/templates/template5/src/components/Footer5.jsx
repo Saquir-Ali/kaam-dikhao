@@ -36,7 +36,7 @@ const Footer5 = ({ social = [], name = "Your Name" }) => {
             <span className="font-medium">
               and{" "}
               <a
-                href="https://yourwebsite.com"
+                href="https://www.nextlayertech.in/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-cyan-300 underline hover:text-pink-400"

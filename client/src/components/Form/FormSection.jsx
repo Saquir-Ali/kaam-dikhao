@@ -110,7 +110,7 @@ export default function FormSection({ formData, onChange }) {
       <form
         noValidate
         onSubmit={handleFormSubmit}
-        className="space-y-6 bg-gray-50 rounded-xl p-5 border border-gray-200 shadow-sm"
+        className="space-y-6 bg-gray-50 rounded-xl p-3 mb-5 border border-gray-200 shadow-sm"
       >
         <DynamicFormFields
           fields={template.fields}
@@ -148,14 +148,14 @@ export default function FormSection({ formData, onChange }) {
               rel="noopener noreferrer"
               className="text-blue-700 font-mono text-sm underline break-all"
             >
-              {`https://nextlyaerin-frontend.onrender.com/portfolio/${generatedUri}`}
+              {`https://nextlayertech.in/portfolio/${generatedUri}`}
             </a>
 
             <button
               type="button"
               onClick={() => {
                 navigator.clipboard.writeText(
-                  `https://nextlyaerin-frontend.onrender.com/portfolio/${generatedUri}`
+                  `https://nextlayertech.in/portfolio/${generatedUri}`
                 );
                 setCopied(true);
                 setTimeout(() => setCopied(false), 2000);
